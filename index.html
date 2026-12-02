@@ -3,164 +3,578 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Name</title>
-  <meta name="description" content="Personal website of Your Name.">
+  <title>your name ♥ UI/UX designer</title>
+  <meta name="description" content="UI/UX designer: four projects on one street. Knock to come in.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbfaf7;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6b6b70;
-      --accent: #3b6e4f;
-      --border: #e6e3dc;
+      --cream: #fdf6e3;
+      --navy: #22336e;
+      --navy-soft: #5a6aa0;
+      --nav-bg: #dfe9f5;
+      --blue: #6aa3e0;
+      --green: #3d8a4a;
+      --grass: #4d9a6c;
+      --orange: #e2643c;
+      --purple: #7b2f9e;
+      --magenta: #c53b8c;
+      --pink: #f2a6c9;
+      --yellow: #f2cf45;
+      --red: #e2463c;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #141514;
-        --surface: #1c1e1c;
-        --text: #ecece8;
-        --muted: #a0a29d;
-        --accent: #8cc7a1;
-        --border: #2c2f2c;
-      }
-    }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: "Figtree", system-ui, -apple-system, sans-serif;
+      color: var(--navy);
+      background: var(--cream);
     }
-    a { color: var(--accent); }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    a { color: inherit; }
 
-    /* Nav */
+    /* ---------- Nav ---------- */
     nav {
-      position: sticky; top: 0;
-      background: color-mix(in srgb, var(--bg) 85%, transparent);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      z-index: 10;
+      position: sticky; top: 0; z-index: 20;
+      background: var(--nav-bg);
     }
-    nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
-    nav .logo { font-weight: 700; text-decoration: none; color: var(--text); }
-    nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
-    nav ul a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
-    nav ul a:hover { color: var(--text); }
-
-    /* Hero */
-    .hero { padding: 96px 0 64px; }
-    .hero h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; }
-    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 560px; margin: 0 0 28px; }
-    .btn {
-      display: inline-block; padding: 10px 20px; border-radius: 8px;
-      background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 500;
+    .nav-inner {
+      max-width: 1360px; margin: 0 auto; padding: 0 48px;
+      height: 80px; display: flex; align-items: center; justify-content: space-between;
     }
-    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); margin-left: 8px; }
-
-    section { padding: 48px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.4rem; margin: 0 0 20px; }
-
-    /* Projects */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 20px; text-decoration: none; color: inherit; transition: transform .15s, border-color .15s;
+    .logo { font-size: 1.75rem; font-weight: 500; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .logo svg { width: 24px; height: 24px; }
+    .links { display: flex; align-items: center; gap: 40px; list-style: none; margin: 0; padding: 0; }
+    .links a { text-decoration: none; font-size: 1.4rem; color: var(--navy-soft); transition: color .2s; }
+    .links a:hover, .links a.active { color: var(--navy); }
+    .links .resume {
+      background: var(--navy); color: #fff; padding: 8px 36px;
+      border-radius: 6px 14px 8px 12px / 10px 6px 12px 8px;
+      margin-left: 22px; transition: transform .2s;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .tag { display: inline-block; margin-top: 12px; font-size: 0.8rem; color: var(--accent); }
+    .links .resume:hover { color: #fff; transform: rotate(-2deg) scale(1.04); }
 
-    /* Experience */
-    .item { display: grid; grid-template-columns: 140px 1fr; gap: 16px; margin-bottom: 20px; }
-    .item .when { color: var(--muted); font-size: 0.9rem; }
-    .item h3 { margin: 0; font-size: 1rem; }
-    .item p { margin: 4px 0 0; color: var(--muted); }
-    @media (max-width: 560px) {
-      .item { grid-template-columns: 1fr; gap: 2px; }
-      nav ul { gap: 14px; }
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden;
+      background-color: var(--cream);
+      background-image: radial-gradient(rgba(34, 51, 110, .08) 1px, transparent 1.4px);
+      background-size: 14px 14px;
     }
+    .hero-text { text-align: center; padding: 70px 24px 0; position: relative; z-index: 2; }
+    .hero h1 {
+      margin: 0; font-weight: 600; letter-spacing: -.01em;
+      font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15;
+    }
+    .hero p { margin: 14px 0 0; color: var(--navy-soft); font-size: clamp(1rem, 1.8vw, 1.5rem); letter-spacing: .01em; }
 
-    footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+    .cloud { position: absolute; z-index: 1; animation: drift 14s ease-in-out infinite alternate; }
+    .cloud.c1 { left: 4%; top: 28px; width: 170px; }
+    .cloud.c2 { right: 3%; top: 260px; width: 135px; animation-duration: 18s; animation-direction: alternate-reverse; }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(40px); } }
+
+    .street { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+    .street::-webkit-scrollbar { display: none; }
+    .street svg { display: block; width: 100%; min-width: 860px; height: auto; margin-top: 30px; }
+
+    /* Houses */
+    .house { cursor: pointer; outline: none; }
+    .house .lift { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+    .house:hover .lift, .house:focus-visible .lift { transform: translateY(-8px); }
+    .house:focus-visible .outline { stroke: var(--navy); stroke-width: 3; stroke-dasharray: 6 5; }
+    .door { transition: transform .45s ease; transform-box: fill-box; transform-origin: left center; }
+    .house:hover .door, .house:focus-visible .door, .house.knock .door { transform: scaleX(.18); }
+    .house.knock .lift { animation: knock .4s ease; }
+    @keyframes knock {
+      0%, 100% { transform: translateY(-8px) rotate(0); }
+      25% { transform: translateY(-8px) rotate(-.6deg); }
+      75% { transform: translateY(-8px) rotate(.6deg); }
+    }
+    .house text { pointer-events: none; }
+
+    /* Little details */
+    .bob { animation: bob 3s ease-in-out infinite; }
+    .bob.d1 { animation-delay: -1s; } .bob.d2 { animation-delay: -2s; }
+    @keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+    .swim { animation: swim 6s ease-in-out infinite alternate; }
+    @keyframes swim { to { transform: translateX(26px); } }
+    .vane { animation: vane 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes vane { 50% { transform: rotate(6deg); } }
+    .flower { transform-box: fill-box; transform-origin: bottom center; animation: sway 4s ease-in-out infinite; }
+    .flower:nth-child(2n) { animation-delay: -2s; }
+    @keyframes sway { 50% { transform: rotate(4deg); } }
+
+    #kid { transition-property: transform; transition-timing-function: ease-in-out; }
+    #kid .face { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
+    #kid.flip .face { transform: scaleX(-1); }
+    #kid .leg { transform-box: fill-box; transform-origin: top center; }
+    #kid.walking .leg.l { animation: step .35s ease-in-out infinite alternate; }
+    #kid.walking .leg.r { animation: step .35s ease-in-out infinite alternate-reverse; }
+    @keyframes step { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+
+    /* ---------- Sections ---------- */
+    main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 88px 0 24px; scroll-margin-top: 80px; }
+    section > h2 { font-size: 2.2rem; font-weight: 600; margin: 0 0 8px; }
+    section > .lead { color: var(--navy-soft); font-size: 1.15rem; margin: 0 0 36px; }
+
+    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .project {
+      background: #fff; border-radius: 14px 18px 12px 20px; overflow: hidden;
+      border: 3px solid var(--c); scroll-margin-top: 100px;
+      box-shadow: 6px 6px 0 var(--c); transition: transform .2s, box-shadow .2s;
+    }
+    .project:hover, .project:target { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--c); }
+    .project .roof { height: 90px; background: var(--c); position: relative; }
+    .project .roof::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .35) 1.2px, transparent 1.6px);
+      background-size: 14px 14px;
+    }
+    .project .body { padding: 22px 24px 26px; }
+    .project h3 { margin: 0 0 6px; font-size: 1.5rem; }
+    .project .meta { font-size: .9rem; color: var(--navy-soft); margin: 0 0 12px; }
+    .project p { margin: 0 0 16px; line-height: 1.55; }
+    .project .more { font-weight: 600; text-decoration: none; color: var(--c); }
+    .project .more:hover { text-decoration: underline; }
+
+    .about-grid { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
+    .portrait {
+      aspect-ratio: 1; border-radius: 50%; background: var(--pink);
+      display: grid; place-items: center; border: 4px solid var(--magenta);
+    }
+    .about-grid p { font-size: 1.15rem; line-height: 1.65; margin: 0 0 16px; }
+
+    .hi {
+      background: var(--green); color: #fff; border-radius: 18px 12px 20px 14px;
+      padding: 48px; text-align: center;
+      background-image: radial-gradient(rgba(255, 255, 255, .15) 1.2px, transparent 1.6px);
+      background-size: 14px 14px;
+    }
+    .hi h2 { margin: 0 0 10px; font-size: 2.2rem; }
+    .hi p { margin: 0 0 24px; font-size: 1.15rem; opacity: .9; }
+    .hi .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .hi a {
+      background: #fff; color: var(--green); text-decoration: none; font-weight: 600;
+      padding: 10px 24px; border-radius: 8px 14px 10px 12px; transition: transform .2s;
+    }
+    .hi a:hover { transform: rotate(-2deg) scale(1.05); }
+
+    footer { text-align: center; padding: 48px 24px; color: var(--navy-soft); }
+
+    @media (max-width: 760px) {
+      .nav-inner { padding: 0 16px; height: 64px; }
+      .logo { font-size: 1.25rem; }
+      .links { gap: 16px; }
+      .links a { font-size: 1rem; }
+      .links .resume { padding: 6px 14px; margin-left: 0; }
+      .cloud.c1 { width: 100px; top: 12px; } .cloud.c2 { display: none; }
+      .hero-text { padding-top: 44px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .portrait { width: 160px; }
+      .hi { padding: 32px 20px; }
+    }
+    @media (max-width: 480px) { .links li:not(:last-child) { display: none; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+
   <nav>
-    <div class="wrap">
-      <a class="logo" href="#">Your Name</a>
-      <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#contact">Contact</a></li>
+    <div class="nav-inner">
+      <a class="logo" href="#top">your name
+        <svg viewBox="-18 -6 36 36" aria-hidden="true"><path fill="currentColor" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/></svg>
+      </a>
+      <ul class="links">
+        <li><a href="#work" class="active">work</a></li>
+        <li><a href="#about">about</a></li>
+        <li><a href="#say-hi">say hi</a></li>
+        <li><a href="resume.pdf" class="resume">résumé</a></li>
       </ul>
     </div>
   </nav>
 
-  <main class="wrap">
-    <header class="hero">
-      <h1>Hi, I'm Your Name.</h1>
-      <p>A short one-line intro — what you study or do, and what you're excited about.</p>
-      <a class="btn" href="#projects">See my work</a>
-      <a class="btn ghost" href="#contact">Get in touch</a>
-    </header>
+  <header class="hero" id="top">
+    <svg class="cloud c1" viewBox="0 0 140 70" aria-hidden="true"><path fill="#9bbbe3" d="M22 64Q2 64 4 48Q6 32 24 34Q28 12 54 14Q74-2 94 16Q114 10 118 30Q138 32 136 50Q134 64 118 64Z"/></svg>
+    <svg class="cloud c2" viewBox="0 0 140 70" aria-hidden="true"><path fill="#8fb2e0" d="M22 64Q2 64 4 48Q6 32 24 34Q28 12 54 14Q74-2 94 16Q114 10 118 30Q138 32 136 50Q134 64 118 64Z"/></svg>
+
+    <div class="hero-text">
+      <h1>I design the connections communities need</h1>
+      <p>UI/UX designer · four projects on one street · knock to come in</p>
+    </div>
+
+    <div class="street">
+      <svg viewBox="0 0 1360 660" role="img" aria-labelledby="street-title">
+        <title id="street-title">An illustrated street. Each house is a project: Karp, Fenway Health, Securing Safe Food, sweetspot, and an about house.</title>
+        <defs>
+          <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/>
+            <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+
+          <!-- dotted solid fills -->
+          <pattern id="p-navy" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#22397f"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
+          <pattern id="p-orange" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e2643c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
+          <pattern id="p-purple" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#7b2f9e"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
+          <pattern id="p-magenta" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c53b8c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
+          <pattern id="p-pink" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2a6c9"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".4"/></pattern>
+          <pattern id="p-grass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#4d9a6c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".22"/></pattern>
+
+          <!-- textured walls -->
+          <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse">
+            <rect width="40" height="22" fill="#8dbde6"/>
+            <path d="M0 11q10-7 20 0t20 0" fill="none" stroke="#c2dcf4" stroke-width="2.4"/>
+          </pattern>
+          <pattern id="gingham-blue" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="#e6eefa"/>
+            <rect width="12" height="24" fill="#a9c4ea" opacity=".55"/>
+            <rect width="24" height="12" fill="#a9c4ea" opacity=".55"/>
+          </pattern>
+          <pattern id="gingham-green" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect width="24" height="24" fill="#eaf4d6"/>
+            <rect width="12" height="24" fill="#a6d47e" opacity=".6"/>
+            <rect width="24" height="12" fill="#a6d47e" opacity=".6"/>
+          </pattern>
+          <pattern id="brick" width="36" height="24" patternUnits="userSpaceOnUse">
+            <rect width="36" height="24" fill="#eea56b"/>
+            <path d="M0 .8H36M0 12.8H36M18 0V12M0 12V24M36 12V24" stroke="#f6c59a" stroke-width="1.6"/>
+          </pattern>
+          <pattern id="scallop" x="894" y="148" width="16" height="10" patternUnits="userSpaceOnUse">
+            <circle cx="8" cy="0" r="7" fill="#f2a6c9"/>
+          </pattern>
+
+          <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
+        </defs>
+
+        <!-- ===== Ground ===== -->
+        <rect y="458" width="1360" height="202" fill="url(#p-grass)"/>
+        <rect x="330" y="482" width="1030" height="34" fill="#ead9c2"/>
+
+        <!-- ===== Karp ===== -->
+        <a class="house" href="#karp" data-door="178" aria-label="Karp, read the case study">
+          <g class="lift">
+            <g class="vane">
+              <line x1="176" y1="24" x2="176" y2="76" stroke="#1d1d1f" stroke-width="4"/>
+              <ellipse cx="172" cy="22" rx="28" ry="9" fill="#5b9bd8"/>
+              <path d="M196 22 220 8V36Z" fill="#5b9bd8"/>
+            </g>
+            <g filter="url(#paper)">
+              <rect class="outline" x="44" y="150" width="268" height="310" fill="url(#waves)"/>
+              <path d="M64 70 298 68 322 164Q304 150 286 164T250 164T214 164T178 164T142 164T106 164T70 164T32 164Z" fill="url(#p-navy)"/>
+              <circle cx="112" cy="232" r="27" fill="#fff" stroke="#22397f" stroke-width="4"/>
+              <circle cx="240" cy="232" r="27" fill="#fff" stroke="#22397f" stroke-width="4"/>
+              <rect x="80" y="296" width="196" height="42" rx="3" fill="#fdf6e3"/>
+              <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#f7d58b"/>
+            </g>
+            <ellipse cx="110" cy="232" rx="11" ry="5" fill="#e88a4a"/><path d="M120 232l9-6v12Z" fill="#e88a4a"/>
+            <ellipse cx="238" cy="232" rx="11" ry="5" fill="#f0c93c"/><path d="M248 232l9-6v12Z" fill="#f0c93c"/>
+            <text x="178" y="325" text-anchor="middle" font-size="23" font-weight="500" fill="#22336e">Karp</text>
+            <g class="door">
+              <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#22397f"/>
+              <circle cx="198" cy="430" r="4.5" fill="#f2cf45"/>
+            </g>
+          </g>
+        </a>
+
+        <!-- ===== Fenway Health ===== -->
+        <a class="house" href="#fenway" data-door="531" aria-label="Fenway Health, read the case study">
+          <g class="lift">
+            <g filter="url(#paper)">
+              <rect class="outline" x="340" y="180" width="260" height="280" fill="url(#gingham-blue)"/>
+              <path d="M326 188Q336 104 470 86Q604 104 614 188Z" fill="url(#p-navy)"/>
+              <rect x="346" y="212" width="42" height="28" fill="#e2503c"/>
+              <rect x="388" y="212" width="42" height="28" fill="#ef8f3a"/>
+              <rect x="430" y="212" width="42" height="28" fill="#f2cf45"/>
+              <rect x="472" y="212" width="42" height="28" fill="#4ba35a"/>
+              <rect x="514" y="212" width="42" height="28" fill="#4a78c8"/>
+              <rect x="556" y="212" width="40" height="28" fill="#7a4fb0"/>
+              <rect x="357" y="262" width="120" height="102" fill="#fff" stroke="#22397f" stroke-width="4"/>
+              <rect x="490" y="262" width="94" height="56" fill="#fdf6e3" stroke="#22397f" stroke-width="4"/>
+              <rect x="352" y="390" width="150" height="34" fill="#22397f"/>
+              <path d="M508 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#f7d58b"/>
+            </g>
+            <use href="#heart" transform="translate(470 114)" fill="#e2463c"/>
+            <rect x="467" y="123" width="6" height="18" fill="#fff"/><rect x="461" y="129" width="18" height="6" fill="#fff"/>
+            <g fill="none" stroke="#22397f" stroke-width="2.5">
+              <rect x="368" y="272" width="28" height="24"/><rect x="403" y="272" width="28" height="24"/><rect x="438" y="272" width="28" height="24"/>
+              <rect x="368" y="302" width="28" height="24"/><rect x="403" y="302" width="28" height="24"/><rect x="438" y="302" width="28" height="24"/>
+              <rect x="368" y="332" width="28" height="24"/><rect x="403" y="332" width="28" height="24"/><rect x="438" y="332" width="28" height="24"/>
+            </g>
+            <circle cx="516" cy="282" r="6" fill="#f2b48c"/><rect x="509" y="289" width="14" height="12" fill="#22397f"/>
+            <circle cx="558" cy="282" r="6" fill="#f2b48c"/><rect x="551" y="289" width="14" height="12" fill="#22397f"/>
+            <rect x="500" y="300" width="74" height="5" fill="#b5835a"/>
+            <text x="427" y="413" text-anchor="middle" font-size="18" font-weight="600" fill="#fff">Fenway Health</text>
+            <g class="door">
+              <path d="M508 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#22397f"/>
+              <circle cx="543" cy="418" r="4" fill="#f2cf45"/>
+            </g>
+          </g>
+        </a>
+
+        <!-- ===== Securing Safe Food ===== -->
+        <a class="house" href="#safe-food" data-door="804" aria-label="Securing Safe Food, read the case study">
+          <g class="lift">
+            <g filter="url(#paper)">
+              <rect class="outline" x="625" y="192" width="255" height="268" fill="url(#gingham-green)"/>
+              <rect x="812" y="104" width="22" height="38" fill="#9a4a2a"/>
+              <path d="M660 152Q700 102 760 94Q820 102 852 152Z" fill="url(#p-orange)"/>
+              <path d="M612 200 628 180H882L898 200Z" fill="url(#p-orange)"/>
+              <g fill="#3d8a4a">
+                <path d="M632 250h30l-2 36h-26Z"/><path d="M692 250h30l-2 36h-26Z"/><path d="M752 250h30l-2 36h-26Z"/><path d="M812 250h30l-2 36h-26Z"/>
+              </g>
+              <g fill="#fff">
+                <path d="M662 250h30l-2 36h-26Z"/><path d="M722 250h30l-2 36h-26Z"/><path d="M782 250h30l-2 36h-26Z"/><path d="M842 250h32l-4 36h-26Z"/>
+              </g>
+              <rect x="650" y="300" width="96" height="66" fill="#fff" stroke="#3d8a4a" stroke-width="4"/>
+              <rect x="632" y="424" width="66" height="36" fill="#a8693e"/>
+              <rect x="704" y="424" width="66" height="36" fill="#a8693e"/>
+              <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#f7d58b"/>
+            </g>
+            <text x="755" y="172" text-anchor="middle" font-size="21" font-weight="600" fill="#2e5a1e">Securing Safe Food</text>
+            <use href="#heart" transform="translate(698 318) scale(.7)" fill="#e2463c"/>
+            <circle cx="646" cy="418" r="10" fill="#e2463c"/><circle cx="666" cy="414" r="10" fill="#e2463c"/><circle cx="686" cy="418" r="10" fill="#e2463c"/>
+            <circle cx="718" cy="418" r="10" fill="#ef8f3a"/><circle cx="738" cy="415" r="10" fill="#ef8f3a"/><ellipse cx="758" cy="414" rx="9" ry="12" fill="#8bc36a"/>
+            <g class="door">
+              <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#3d8a4a"/>
+              <circle cx="817" cy="414" r="4" fill="#f2cf45"/>
+            </g>
+          </g>
+        </a>
+
+        <!-- ===== sweetspot ===== -->
+        <a class="house" href="#sweetspot" data-door="1138" aria-label="sweetspot, read the case study">
+          <g class="lift">
+            <g filter="url(#paper)">
+              <rect class="outline" x="906" y="146" width="288" height="314" fill="url(#brick)"/>
+              <path d="M1156 46Q1176 12 1196 46Z" fill="#3d8a4a"/>
+              <rect x="1168" y="46" width="16" height="56" fill="#fff" stroke="#333" stroke-width="2"/>
+              <path d="M1158 120Q1176 92 1194 120Z" fill="#e2463c"/>
+              <path d="M894 120Q1050 110 1210 116V150H894Z" fill="url(#p-purple)"/>
+              <rect x="894" y="148" width="316" height="8" fill="url(#scallop)"/>
+              <rect x="934" y="190" width="152" height="120" fill="#f7e7a3" stroke="#6a2486" stroke-width="4"/>
+              <rect x="1106" y="190" width="80" height="66" fill="#3d8a4a"/>
+              <path d="M1024 410h60l-8 50h-44Z" fill="#e2643c"/>
+              <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#f7d58b"/>
+            </g>
+            <path d="M1176 58H1184M1168 70H1184M1168 82H1184M1168 94H1184" stroke="#333" stroke-width="2"/>
+            <text x="1018" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#6a2486">sweetspot</text>
+            <!-- person at desk -->
+            <circle cx="970" cy="222" r="11" fill="#f2b48c"/>
+            <path d="M959 220q2-14 14-12 8 2 8 10-10-6-22 2Z" fill="#3a2a22"/>
+            <rect x="958" y="234" width="24" height="28" rx="3" fill="#4a78c8"/>
+            <rect x="986" y="250" width="28" height="12" fill="#fff" stroke="#444" stroke-width="1.6"/>
+            <path d="M1028 230h14l-4 12h-6Z" fill="#3d8a4a"/><rect x="1033" y="242" width="4" height="20" fill="#3d8a4a"/>
+            <path d="M1050 220v42M1050 246h22v16M1072 230v32" stroke="#8a5a3a" stroke-width="4" fill="none"/>
+            <rect x="946" y="262" width="128" height="7" fill="#8a5a3a"/>
+            <path d="M954 269v36M1066 269v36" stroke="#8a5a3a" stroke-width="4"/>
+            <text x="1146" y="217" text-anchor="middle" font-size="19" font-weight="500" fill="#fff">sit</text>
+            <text x="1140" y="243" text-anchor="middle" font-size="19" font-weight="500" fill="#fff">here</text>
+            <use href="#heart" transform="translate(1173 230) scale(.38)" fill="#fff"/>
+            <!-- books -->
+            <rect x="930" y="440" width="80" height="20" fill="#4a78c8"/>
+            <rect x="936" y="423" width="70" height="17" fill="#e2463c"/>
+            <rect x="932" y="405" width="76" height="18" fill="#f2cf45"/>
+            <rect x="940" y="389" width="62" height="16" fill="#3d8a4a"/>
+            <!-- plant -->
+            <path d="M1054 410V368M1054 382l-12-14M1054 376l14-8" stroke="#2e6a3a" stroke-width="3" fill="none"/>
+            <ellipse cx="1054" cy="360" rx="14" ry="8" fill="#3d8a4a"/>
+            <ellipse cx="1036" cy="372" rx="13" ry="8" fill="#3d8a4a"/>
+            <ellipse cx="1072" cy="370" rx="14" ry="8" fill="#3d8a4a"/>
+            <g class="door">
+              <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#7b2f9e"/>
+              <circle cx="1154" cy="404" r="4.5" fill="#f2cf45"/>
+            </g>
+          </g>
+        </a>
+
+        <!-- ===== About ===== -->
+        <a class="house" href="#about" data-door="1280" aria-label="About me">
+          <g class="lift">
+            <g filter="url(#paper)">
+              <path class="outline" d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="url(#p-pink)"/>
+              <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="url(#p-magenta)"/>
+              <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#f7d58b"/>
+            </g>
+            <use href="#heart" transform="translate(1279 306) scale(1.05)" fill="#fff"/>
+            <text x="1280" y="384" text-anchor="middle" font-size="20" font-weight="500" fill="#8a2a6a">about</text>
+            <g class="door">
+              <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#b8307e"/>
+              <circle cx="1293" cy="436" r="3.5" fill="#f2cf45"/>
+            </g>
+          </g>
+        </a>
+
+        <!-- ===== Lamp posts ===== -->
+        <g aria-hidden="true">
+          <g transform="translate(326 0)"><line x1="0" y1="300" x2="0" y2="462" stroke="#1d1d1f" stroke-width="5"/><rect x="-10" y="284" width="20" height="24" rx="3" fill="#1d1d1f"/><circle cx="0" cy="296" r="6" fill="#f2cf45"/></g>
+          <g transform="translate(612 0)"><line x1="0" y1="300" x2="0" y2="462" stroke="#1d1d1f" stroke-width="5"/><rect x="-10" y="284" width="20" height="24" rx="3" fill="#1d1d1f"/><circle cx="0" cy="296" r="6" fill="#f2cf45"/></g>
+          <g transform="translate(1202 0)"><line x1="0" y1="300" x2="0" y2="462" stroke="#1d1d1f" stroke-width="5"/><rect x="-10" y="284" width="20" height="24" rx="3" fill="#1d1d1f"/><circle cx="0" cy="296" r="6" fill="#f2cf45"/></g>
+        </g>
+
+        <!-- ===== Pond ===== -->
+        <g aria-hidden="true">
+          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#9cc8ef" stroke="#6aa3e0" stroke-width="4" filter="url(#paper)"/>
+          <path d="M80 555q14-6 28 0M220 600q14-6 28 0M240 540q10-5 20 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>
+          <ellipse cx="52" cy="584" rx="18" ry="8" fill="#3d8a4a"/>
+          <ellipse cx="306" cy="572" rx="18" ry="8" fill="#3d8a4a"/><circle cx="306" cy="568" r="4" fill="#f2a6c9"/>
+          <ellipse cx="130" cy="608" rx="16" ry="7" fill="#3d8a4a"/>
+          <circle cx="222" cy="562" r="7" fill="#f2cf45" stroke="#c99a1a" stroke-width="2"/>
+          <circle cx="138" cy="590" r="7" fill="#f2cf45" stroke="#c99a1a" stroke-width="2"/>
+          <g class="swim"><ellipse cx="146" cy="560" rx="14" ry="6" fill="#ef8f3a"/><path d="M130 560l-10-7v14Z" fill="#ef8f3a"/></g>
+          <g class="swim" style="animation-delay:-3s"><ellipse cx="252" cy="522" rx="12" ry="5" fill="#ef8f3a"/><path d="M266 522l9-6v12Z" fill="#ef8f3a"/></g>
+          <g class="bob"><path d="M78 550h28l-5 9H83Z" fill="#a8693e"/><path d="M92 550V526l14 24Z" fill="#f2a6c9"/></g>
+          <g class="bob d1"><path d="M168 588h28l-5 9h-18Z" fill="#a8693e"/><path d="M182 588V562l14 26Z" fill="#f2cf45"/></g>
+          <g class="bob d2"><path d="M252 556h28l-5 9h-18Z" fill="#a8693e"/><path d="M266 556V530l14 26Z" fill="#9fcf74"/></g>
+        </g>
+
+        <!-- ===== Flowers ===== -->
+        <g aria-hidden="true">
+          <g class="flower"><line x1="440" y1="590" x2="440" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="440" cy="585" r="20" fill="#e8735a"/><circle cx="440" cy="585" r="9" fill="#f2a6c9"/></g>
+          <g class="flower"><line x1="580" y1="590" x2="580" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="580" cy="585" r="20" fill="#8fb0e0"/><circle cx="580" cy="585" r="9" fill="#f2cf45"/></g>
+          <g class="flower"><line x1="720" y1="590" x2="720" y2="650" stroke="#2e6a3a" stroke-width="4"/><path d="M698 580q0 26 22 26t22-26l-11 8-11-14-11 14Z" fill="#d8336a"/></g>
+          <g class="flower"><line x1="860" y1="590" x2="860" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="860" cy="585" r="20" fill="#f2a6c9"/><circle cx="860" cy="585" r="9" fill="#7b6fd0"/></g>
+          <g class="flower"><line x1="1000" y1="590" x2="1000" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="1000" cy="585" r="20" fill="#c9b83a"/><circle cx="1000" cy="585" r="9" fill="#f2a6c9"/></g>
+          <g class="flower"><line x1="1140" y1="590" x2="1140" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="1140" cy="585" r="20" fill="#e8735a"/><circle cx="1140" cy="585" r="5" fill="#e2463c"/></g>
+          <g class="flower"><line x1="1280" y1="590" x2="1280" y2="650" stroke="#2e6a3a" stroke-width="4"/><circle cx="1280" cy="585" r="20" fill="#f2a6c9"/><circle cx="1280" cy="585" r="9" fill="#ef8f3a"/></g>
+        </g>
+
+        <!-- ===== The little walker ===== -->
+        <g id="kid" style="transform: translateX(606px)" aria-hidden="true">
+          <g class="face">
+            <line class="leg l" x1="-6" y1="466" x2="-10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
+            <line class="leg r" x1="6" y1="466" x2="10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-12 432l-12 22M12 432l12 22" stroke="#f5b994" stroke-width="5" stroke-linecap="round"/>
+            <path d="M-10 428h20l12 42h-44Z" fill="#6aa3e0"/>
+            <circle cx="0" cy="412" r="16" fill="#f5b994"/>
+            <path d="M-16 410q0-18 16-18t16 18q-4-8-16-9-10 1-16 9Z" fill="#4a2e1f"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <section id="work">
+      <h2>work</h2>
+      <p class="lead">Four houses, four projects. Pull up a chair.</p>
+      <div class="projects">
+        <article class="project" id="karp" style="--c:#22397f">
+          <div class="roof"></div>
+          <div class="body">
+            <h3>Karp</h3>
+            <p class="meta">Role · Year · Tools</p>
+            <p>One or two sentences about the problem, who it was for, and what you designed.</p>
+            <a class="more" href="#">read the case study →</a>
+          </div>
+        </article>
+        <article class="project" id="fenway" style="--c:#4a78c8">
+          <div class="roof"></div>
+          <div class="body">
+            <h3>Fenway Health</h3>
+            <p class="meta">Role · Year · Tools</p>
+            <p>One or two sentences about the problem, who it was for, and what you designed.</p>
+            <a class="more" href="#">read the case study →</a>
+          </div>
+        </article>
+        <article class="project" id="safe-food" style="--c:#3d8a4a">
+          <div class="roof"></div>
+          <div class="body">
+            <h3>Securing Safe Food</h3>
+            <p class="meta">Role · Year · Tools</p>
+            <p>One or two sentences about the problem, who it was for, and what you designed.</p>
+            <a class="more" href="#">read the case study →</a>
+          </div>
+        </article>
+        <article class="project" id="sweetspot" style="--c:#7b2f9e">
+          <div class="roof"></div>
+          <div class="body">
+            <h3>sweetspot</h3>
+            <p class="meta">Role · Year · Tools</p>
+            <p>One or two sentences about the problem, who it was for, and what you designed.</p>
+            <a class="more" href="#">read the case study →</a>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section id="about">
-      <h2>About</h2>
-      <p>Write a few sentences about yourself here: your background, your interests, and what you're working on right now.</p>
-    </section>
-
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="grid">
-        <a class="card" href="https://github.com/ivy06-source/playtime-database">
-          <h3>Playtime Database</h3>
-          <p>Replace with a short description of this project.</p>
-          <span class="tag">JavaScript · Canvas</span>
-        </a>
-        <a class="card" href="#">
-          <h3>Project Two</h3>
-          <p>What it does and why you built it.</p>
-          <span class="tag">Tech · Used</span>
-        </a>
-        <a class="card" href="#">
-          <h3>Project Three</h3>
-          <p>What it does and why you built it.</p>
-          <span class="tag">Tech · Used</span>
-        </a>
+      <h2>about</h2>
+      <p class="lead">The little pink house at the end of the street.</p>
+      <div class="about-grid">
+        <div class="portrait">
+          <svg viewBox="-20 -8 40 40" width="45%" aria-hidden="true"><path fill="#fff" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/></svg>
+        </div>
+        <div>
+          <p>Hi! I'm <strong>your name</strong>, a UI/UX designer who cares about the spaces where people find each other: clinics, food pantries, study spots, and the apps that lead them there.</p>
+          <p>Add a few lines about where you study or work, what you're learning, and what you do when you're not designing.</p>
+        </div>
       </div>
     </section>
 
-    <section id="experience">
-      <h2>Experience</h2>
-      <div class="item">
-        <div class="when">2025 — Now</div>
-        <div><h3>Role · Organization</h3><p>One line about what you did.</p></div>
+    <section id="say-hi">
+      <div class="hi">
+        <h2>say hi ♥</h2>
+        <p>Door's always open. I'd love to hear what you're building.</p>
+        <div class="btns">
+          <a href="mailto:you@example.com">email me</a>
+          <a href="#">LinkedIn</a>
+          <a href="resume.pdf">résumé</a>
+        </div>
       </div>
-      <div class="item">
-        <div class="when">2024 — 2025</div>
-        <div><h3>Role · Organization</h3><p>One line about what you did.</p></div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <p>I'd love to hear from you. Reach me at <a href="mailto:you@example.com">you@example.com</a>,
-        or find me on <a href="https://github.com/ivy06-source">GitHub</a> and <a href="#">LinkedIn</a>.</p>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap">© <span id="year"></span> Your Name</div>
-  </footer>
+  <footer>made with ♥ and a lot of tiny rectangles · © <span id="year"></span> your name</footer>
 
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // The little walker strolls to whichever door you look at.
+    const kid = document.getElementById("kid");
+    let kidX = 606, stopTimer;
+    function walkTo(x) {
+      if (x === kidX) return;
+      const secs = Math.max(0.35, Math.abs(x - kidX) / 450);
+      kid.classList.toggle("flip", x < kidX);
+      kid.classList.add("walking");
+      kid.style.transitionDuration = secs + "s";
+      kid.style.transform = `translateX(${x}px)`;
+      kidX = x;
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => kid.classList.remove("walking"), secs * 1000);
+    }
+
+    // Knock to come in: wobble the house, open the door, then go inside.
+    document.querySelectorAll(".house").forEach((house) => {
+      const door = +house.dataset.door;
+      house.addEventListener("mouseenter", () => walkTo(door));
+      house.addEventListener("focus", () => walkTo(door));
+      house.addEventListener("click", (e) => {
+        e.preventDefault();
+        const target = document.querySelector(house.getAttribute("href"));
+        walkTo(door);
+        house.classList.add("knock");
+        setTimeout(() => {
+          house.classList.remove("knock");
+          target.scrollIntoView({ behavior: "smooth" });
+          history.replaceState(null, "", house.getAttribute("href"));
+        }, 450);
+      });
+    });
+
+    // Highlight the nav link for the section in view.
+    const navLinks = document.querySelectorAll(".links a:not(.resume)");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["work", "about", "say-hi"].forEach((id) => io.observe(document.getElementById(id)));
+  </script>
 </body>
 </html>
