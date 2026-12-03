@@ -7,25 +7,25 @@
   <meta name="description" content="Come inside. About [Your Name], UI/UX designer in Boston.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    .room-wrap { background: #f3d9c9; padding: 40px 16px 0; }
+    .room-wrap { background: #efeae3; padding: 48px 16px 0; }
     .room-head { text-align: center; max-width: 760px; margin: 0 auto 24px; }
-    .room-head h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 600; }
+    .room-head h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; letter-spacing: -.035em; }
     .room-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1.15rem; }
-    .room-head .skim { display: inline-block; margin-top: 8px; font-weight: 600; }
+    .room-head .skim { display: inline-block; margin-top: 10px; font-weight: 500; color: var(--blue); text-decoration: none; }
     .room { display: block; width: 100%; max-width: 1200px; height: auto; margin: 0 auto; }
 
     .obj { cursor: pointer; outline: none; }
-    .obj .art { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center bottom; }
+    .obj .art { transition: transform .3s cubic-bezier(.2, .8, .2, 1); transform-box: fill-box; transform-origin: center bottom; }
     .obj:hover .art, .obj:focus-visible .art { transform: translateY(-5px); }
     .obj .ring { fill: none; stroke: none; }
-    .obj:focus-visible .ring { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 8 6; }
+    .obj:focus-visible .ring { stroke: var(--blue); stroke-width: 3; }
     .obj .tag { opacity: 0; transition: opacity .2s; pointer-events: none; }
     .obj:hover .tag, .obj:focus-visible .tag { opacity: 1; }
     .tag rect { fill: var(--ink); }
-    .tag text { fill: #fff; font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .tag text { fill: #fff; font-size: 16px; font-weight: 500; text-anchor: middle; }
 
     .steam { animation: steam 3s ease-in-out infinite; }
     .steam.d { animation-delay: -1.5s; }
@@ -36,12 +36,12 @@
     @keyframes zzz { 0% { opacity: 0; transform: translate(0, 0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translate(10px, -16px); } }
 
     main { max-width: 1080px; margin: 0 auto; padding: 64px 24px 24px; }
-    main > h2 { font-size: 2rem; margin: 0 0 6px; }
+    main > h2 { font-size: 2rem; margin: 0 0 6px; letter-spacing: -.03em; }
     .lead { color: var(--ink-soft); font-size: 1.1rem; margin: 0 0 28px; }
     .things { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
     .thing {
-      background: #fff; border: 3px solid var(--c, var(--ink)); border-radius: 14px 18px 12px 20px;
-      box-shadow: 5px 5px 0 var(--c, var(--ink)); padding: 22px 24px; scroll-margin-top: 100px;
+      background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--c, var(--ink));
+      box-shadow: var(--shadow); padding: 24px 26px; scroll-margin-top: 100px;
     }
     .thing h3, dialog h2 { margin: 0 0 8px; font-size: 1.35rem; }
     .thing p, dialog p { margin: 0 0 12px; }
@@ -76,39 +76,16 @@
 
     <svg class="room" viewBox="0 0 1200 700" role="group" aria-label="My room. Each object opens a part of my story.">
       <defs>
-        <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7"/>
-          <feDisplacementMap in="SourceGraphic" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-        <pattern id="wallpaper" width="36" height="36" patternUnits="userSpaceOnUse">
-          <rect width="36" height="36" fill="#fbeee3"/><rect width="12" height="36" fill="#f6dccf"/>
-          <circle cx="24" cy="10" r="1.4" fill="#e9b9b0"/>
-        </pattern>
-        <pattern id="planks" width="160" height="30" patternUnits="userSpaceOnUse">
-          <rect width="160" height="30" fill="#d9a066"/>
-          <path d="M0 29.5H160M60 0V30" stroke="#c48a52" stroke-width="2"/>
-        </pattern>
-        <pattern id="gingham-pink" width="20" height="20" patternUnits="userSpaceOnUse">
-          <rect width="20" height="20" fill="#fde7ef"/>
-          <rect width="10" height="20" fill="#f2a6c9" opacity=".55"/><rect width="20" height="10" fill="#f2a6c9" opacity=".55"/>
-        </pattern>
-        <pattern id="gingham-blue" width="22" height="22" patternUnits="userSpaceOnUse">
-          <rect width="22" height="22" fill="#e6eefa"/>
-          <rect width="11" height="22" fill="#8fb2e0" opacity=".6"/><rect width="22" height="11" fill="#8fb2e0" opacity=".6"/>
-        </pattern>
-        <pattern id="rug" width="14" height="14" patternUnits="userSpaceOnUse">
-          <rect width="14" height="14" fill="#c53b8c"/><circle cx="4" cy="4" r="1.4" fill="#fff" opacity=".35"/>
-        </pattern>
         <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
       </defs>
 
       <!-- wall + floor -->
-      <rect width="1200" height="520" fill="url(#wallpaper)"/>
+      <rect width="1200" height="520" fill="#efeae3"/>
       <rect y="510" width="1200" height="14" fill="#a8693e"/>
-      <rect y="524" width="1200" height="176" fill="url(#planks)"/>
+      <rect y="524" width="1200" height="176" fill="#dcc2a0"/>
 
       <!-- door -->
-      <g filter="url(#paper)">
+      <g>
         <rect x="1018" y="214" width="136" height="310" fill="#f2a6c9"/>
         <rect x="1030" y="226" width="112" height="298" fill="#b8307e"/>
       </g>
@@ -125,8 +102,7 @@
 
       <!-- rug + napping cat -->
       <g aria-hidden="true">
-        <ellipse cx="620" cy="618" rx="240" ry="50" fill="#f2a6c9"/>
-        <ellipse cx="620" cy="618" rx="222" ry="40" fill="url(#rug)"/>
+                <ellipse cx="620" cy="618" rx="222" ry="40" fill="#c2417f"/>
         <g class="breathe">
           <path d="M556 612q-34 4-30-14 4-14 22-6" stroke="#ef8f3a" stroke-width="9" fill="none" stroke-linecap="round"/>
           <ellipse cx="604" cy="606" rx="54" ry="22" fill="#ef8f3a"/>
@@ -142,7 +118,7 @@
       <a class="obj" href="index.html" aria-label="Window: go back to the street">
         <g class="art">
           <rect class="ring" x="40" y="80" width="260" height="280" rx="10"/>
-          <rect x="60" y="100" width="220" height="230" fill="#fff" filter="url(#paper)"/>
+          <rect x="60" y="100" width="220" height="230" fill="#fff"/>
           <rect x="72" y="112" width="196" height="206" fill="#bcd8f2"/>
           <path d="M96 150q-10 0-9-8t10-6q2-10 14-9 10-6 18 4 10-2 11 8 8 2 7 11Z" fill="#fff" opacity=".9"/>
           <rect x="72" y="282" width="196" height="36" fill="#4d9a6c"/>
@@ -152,8 +128,8 @@
           <rect x="200" y="236" width="34" height="48" fill="#eea56b"/><rect x="198" y="232" width="38" height="7" fill="#7b2f9e"/>
           <rect x="240" y="258" width="22" height="26" fill="#f2a6c9"/><path d="M237 260l14-14 14 14Z" fill="#c53b8c"/>
           <path d="M170 112V318M72 215H268" stroke="#fff" stroke-width="8"/>
-          <path d="M52 92Q86 160 70 330H48Z" fill="url(#gingham-pink)"/>
-          <path d="M288 92Q254 160 270 330H292Z" fill="url(#gingham-pink)"/>
+          <path d="M52 92Q86 160 70 330H48Z" fill="#f6cfdf"/>
+          <path d="M288 92Q254 160 270 330H292Z" fill="#f6cfdf"/>
           <rect x="44" y="88" width="252" height="10" rx="5" fill="#a8693e"/>
         </g>
         <g class="tag" transform="translate(170 64)"><rect x="-88" y="-18" width="176" height="30" rx="15"/><text y="3">back to the street</text></g>
@@ -163,7 +139,7 @@
       <a class="obj" href="#bio" data-dialog="bio" aria-label="Framed photo: read my short bio">
         <g class="art">
           <rect class="ring" x="320" y="70" width="140" height="172" rx="10"/>
-          <rect x="332" y="82" width="116" height="148" fill="#22397f" filter="url(#paper)"/>
+          <rect x="332" y="82" width="116" height="148" fill="#22397f"/>
           <rect x="344" y="94" width="92" height="124" fill="#fde7ef"/>
           <path d="M360 218q0-36 30-36t30 36Z" fill="#6aa3e0"/>
           <circle cx="390" cy="150" r="22" fill="#f5b994"/>
@@ -178,7 +154,7 @@
       <a class="obj" href="#skills" data-dialog="skills" aria-label="Row of small frames: my skills and tools">
         <g class="art">
           <rect class="ring" x="486" y="100" width="296" height="96" rx="10"/>
-          <g filter="url(#paper)">
+          <g>
             <rect x="498" y="112" width="60" height="72" fill="#2f7a3d"/><rect x="570" y="112" width="60" height="72" fill="#e2643c"/>
             <rect x="642" y="112" width="60" height="72" fill="#7b2f9e"/><rect x="714" y="112" width="60" height="72" fill="#3a62b0"/>
           </g>
@@ -204,7 +180,7 @@
       <a class="obj" href="#interests" data-dialog="interests" aria-label="Bookshelf: my interests and hobbies">
         <g class="art">
           <rect class="ring" x="790" y="136" width="186" height="394" rx="10"/>
-          <rect x="802" y="150" width="162" height="372" fill="#a8693e" filter="url(#paper)"/>
+          <rect x="802" y="150" width="162" height="372" fill="#a8693e"/>
           <rect x="814" y="162" width="138" height="352" fill="#8a5530"/>
           <path d="M814 256H952M814 350H952M814 444H952" stroke="#a8693e" stroke-width="8"/>
           <g>
@@ -241,7 +217,7 @@
         <g class="art">
           <rect class="ring" x="960" y="376" width="72" height="168" rx="10"/>
           <rect x="992" y="446" width="10" height="92" fill="#8a5530"/>
-          <path d="M968 452v-34q0-28 29-28t29 28v34Z" fill="#3a62b0" filter="url(#paper)"/>
+          <path d="M968 452v-34q0-28 29-28t29 28v34Z" fill="#3a62b0"/>
           <rect x="976" y="412" width="40" height="14" fill="#fff" transform="rotate(-8 996 418)"/>
           <path d="M978 414l18 8 18-10" stroke="#e2463c" stroke-width="2" fill="none"/>
           <path d="M1026 400v-28h14v10h-10" fill="#e2463c" stroke="#e2463c" stroke-width="4" stroke-linejoin="round"/>
@@ -250,9 +226,9 @@
       </a>
 
       <!-- desk with gingham cloth -->
-      <g filter="url(#paper)">
+      <g>
         <path d="M384 470V548M736 470V548" stroke="#8a5530" stroke-width="12"/>
-        <path d="M356 404H764L774 476Q560 492 346 476Z" fill="url(#gingham-blue)"/>
+        <path d="M356 404H764L774 476Q560 492 346 476Z" fill="#e4ecf8"/>
         <rect x="356" y="398" width="408" height="10" fill="#6aa3e0"/>
       </g>
 

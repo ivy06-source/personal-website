@@ -7,7 +7,7 @@
   <meta name="description" content="[Your Name], UI/UX designer in Boston. Four projects on one street. Knock to come in.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <style>
     /* ---------- Hero ---------- */
@@ -16,9 +16,10 @@
       background-color: var(--cream); background-image: var(--dots); background-size: 14px 14px;
     }
     .hero-text { text-align: center; padding: 70px 24px 0; position: relative; z-index: 2; }
-    .hero h1 { margin: 0; font-weight: 600; letter-spacing: -.01em; font-size: clamp(1.8rem, 4.2vw, 3.2rem); line-height: 1.15; }
-    .hero .sub { margin: 14px 0 0; color: var(--ink-soft); font-size: clamp(1rem, 1.8vw, 1.5rem); }
-    .skim { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 1rem; }
+    .hero h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
+    .hero .sub { margin: 16px 0 0; color: var(--ink-soft); font-size: clamp(1rem, 1.5vw, 1.2rem); }
+    .skim { display: inline-block; margin-top: 14px; font-weight: 500; font-size: .95rem; color: var(--blue); text-decoration: none; }
+    .skim:hover { text-decoration: underline; }
 
     /* Sky: two identical halves so the clouds loop seamlessly (slowest layer). */
     .sky { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
@@ -48,16 +49,16 @@
     .motion-toggle {
       position: absolute; right: 16px; bottom: 14px; z-index: 7;
       display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 999px;
-      padding: 7px 16px 7px 12px; font: inherit; font-weight: 600; font-size: .95rem; cursor: pointer;
-      box-shadow: 3px 3px 0 var(--ink);
+      background: rgba(255, 255, 255, .9); color: var(--ink); border: 0; border-radius: 999px;
+      padding: 8px 16px 8px 13px; font: inherit; font-weight: 500; font-size: .875rem; cursor: pointer;
+      box-shadow: var(--shadow); backdrop-filter: blur(8px);
     }
-    .motion-toggle:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+    .motion-toggle:hover { background: #fff; box-shadow: var(--shadow-lift); }
     .motion-toggle svg { width: 14px; height: 14px; }
 
     .house { display: block; border-radius: 6px; }
     .house:focus-visible { outline-offset: 0; }
-    .house .lift { transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+    .house .lift { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
     .house:hover .lift, .house:focus-visible .lift, .lot.open .lift { transform: translateY(-8px); }
     .door { transition: transform .45s ease; transform-box: fill-box; transform-origin: left center; }
     .house:hover .door, .house:focus-visible .door, .lot.open .door, .house.knock .door { transform: scaleX(.18); }
@@ -73,13 +74,13 @@
 
     .card {
       position: absolute; z-index: 6; width: 280px;
-      background: #fff; border: 3px solid var(--c); border-radius: 14px 18px 12px 20px;
-      box-shadow: 5px 5px 0 var(--c); padding: 14px 16px 12px;
+      background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--c);
+      box-shadow: var(--shadow-lift); padding: 16px 18px 14px;
       pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% + 8px));
       transition: opacity .18s, transform .18s;
     }
     .card.show { opacity: 1; transform: translate(-50%, -100%); }
-    .card h3 { margin: 0 0 2px; font-size: 1.2rem; }
+    .card h3 { margin: 0 0 2px; font-size: 1.1rem; letter-spacing: -.01em; }
     .card p { margin: 0 0 10px; font-size: .98rem; }
     .card .hint { margin: 10px 0 0; font-size: .82rem; color: var(--ink-soft); }
 
@@ -106,34 +107,33 @@
     /* ---------- Sections ---------- */
     main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
     main section { padding: 88px 0 24px; scroll-margin-top: 80px; }
-    main section > h2 { font-size: 2.2rem; font-weight: 600; margin: 0 0 8px; }
+    main section > h2 { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 8px; }
     .lead { color: var(--ink-soft); font-size: 1.15rem; margin: 0 0 36px; }
 
     .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 0; }
     .project {
-      position: relative; background: #fff; border-radius: 14px 18px 12px 20px; overflow: hidden;
-      border: 3px solid var(--c); box-shadow: 6px 6px 0 var(--c); transition: transform .2s, box-shadow .2s;
+      position: relative; background: var(--surface); border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease;
     }
-    .project:hover, .project:focus-within { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--c); }
+    .project:hover, .project:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
     .project .roof {
-      height: 72px; background-color: var(--c);
-      background-image: radial-gradient(rgba(255, 255, 255, .35) 1.2px, transparent 1.6px); background-size: 14px 14px;
+      height: 6px; background: var(--c);
     }
-    .project .body { padding: 20px 22px 24px; }
-    .project h3 { margin: 0 0 6px; font-size: 1.45rem; }
+    .project .body { padding: 24px 26px 26px; }
+    .project p { color: #2e3654; }
+    .project h3 { margin: 0 0 6px; font-size: 1.3rem; letter-spacing: -.02em; }
     .project p { margin: 0 0 14px; }
     .project a { text-decoration: none; }
     .project a::after { content: ""; position: absolute; inset: 0; }   /* whole card is clickable */
-    .project .more { display: inline-block; margin-top: 16px; font-weight: 600; color: var(--c-ink, var(--c)); }
+    .project .more { display: inline-block; margin-top: 18px; font-weight: 500; font-size: .95rem; color: var(--c-ink, var(--c)); }
 
     .hi {
-      background-color: var(--green); color: #fff; border-radius: 18px 12px 20px 14px; padding: 48px; text-align: center;
-      background-image: radial-gradient(rgba(255, 255, 255, .15) 1.2px, transparent 1.6px); background-size: 14px 14px;
+      background: var(--ink); color: #fff; border-radius: 22px; padding: 56px 48px; text-align: center;
     }
-    .hi h2 { margin: 0 0 10px; font-size: 2.2rem; }
-    .hi p { margin: 0 0 24px; font-size: 1.15rem; }
+    .hi h2 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -.03em; }
+    .hi p { margin: 0 0 26px; font-size: 1.1rem; color: rgba(255, 255, 255, .82); }
     .hi .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .hi .btn { background: #fff; color: var(--green); }
+    .hi .btn { background: #fff; color: var(--ink); }
     .hi :focus-visible { outline-color: #fff; }
 
     /* ---------- Mobile: same looping street, smaller ---------- */
@@ -155,35 +155,7 @@
   <!-- Shared fills and textures for the street drawings -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="paper" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="4"/>
-        <feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <pattern id="p-navy" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#22397f"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
-      <pattern id="p-orange" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#e2643c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
-      <pattern id="p-purple" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#7b2f9e"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
-      <pattern id="p-magenta" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#c53b8c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".3"/></pattern>
-      <pattern id="p-pink" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#f2a6c9"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".4"/></pattern>
-      <pattern id="p-grass" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#4d9a6c"/><circle cx="4" cy="4" r="1.2" fill="#fff" opacity=".22"/></pattern>
-      <pattern id="waves" width="40" height="22" patternUnits="userSpaceOnUse">
-        <rect width="40" height="22" fill="#8dbde6"/>
-        <path d="M0 11q10-7 20 0t20 0" fill="none" stroke="#c2dcf4" stroke-width="2.4"/>
-      </pattern>
-      <pattern id="gingham-blue" width="24" height="24" patternUnits="userSpaceOnUse">
-        <rect width="24" height="24" fill="#e6eefa"/>
-        <rect width="12" height="24" fill="#a9c4ea" opacity=".55"/><rect width="24" height="12" fill="#a9c4ea" opacity=".55"/>
-      </pattern>
-      <pattern id="gingham-green" width="24" height="24" patternUnits="userSpaceOnUse">
-        <rect width="24" height="24" fill="#eaf4d6"/>
-        <rect width="12" height="24" fill="#a6d47e" opacity=".6"/><rect width="24" height="12" fill="#a6d47e" opacity=".6"/>
-      </pattern>
-      <pattern id="brick" width="36" height="24" patternUnits="userSpaceOnUse">
-        <rect width="36" height="24" fill="#eea56b"/>
-        <path d="M0 .8H36M0 12.8H36M18 0V12M0 12V24M36 12V24" stroke="#f6c59a" stroke-width="1.6"/>
-      </pattern>
-      <pattern id="scallop" x="894" y="148" width="16" height="10" patternUnits="userSpaceOnUse">
-        <circle cx="8" cy="0" r="7" fill="#f2a6c9"/>
-      </pattern>
+      <clipPath id="clip-karp"><circle cx="178" cy="226" r="47"/></clipPath>
       <path id="cloud" d="M22 64Q2 64 4 48Q6 32 24 34Q28 12 54 14Q74-2 94 16Q114 10 118 30Q138 32 136 50Q134 64 118 64Z"/>
       <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
       <g id="lamppost">
@@ -241,16 +213,14 @@
                   <ellipse cx="172" cy="22" rx="28" ry="9" fill="#5b9bd8"/>
                   <path d="M196 22 220 8V36Z" fill="#5b9bd8"/>
                 </g>
-                <g filter="url(#paper)">
-                  <rect x="44" y="150" width="268" height="310" fill="url(#waves)"/>
-                  <path d="M64 70 298 68 322 164Q304 150 286 164T250 164T214 164T178 164T142 164T106 164T70 164T32 164Z" fill="url(#p-navy)"/>
-                  <circle cx="112" cy="232" r="27" fill="#fff" stroke="#22397f" stroke-width="4"/>
-                  <circle cx="240" cy="232" r="27" fill="#fff" stroke="#22397f" stroke-width="4"/>
+                <g>
+                  <rect x="44" y="150" width="268" height="310" fill="#a9cbed"/>
+                  <path d="M64 70H298L322 164H32Z" fill="#22397f"/>
                   <rect x="80" y="296" width="196" height="42" rx="3" fill="#fdf6e3"/>
                   <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#f7d58b"/>
                 </g>
-                <ellipse cx="110" cy="232" rx="11" ry="5" fill="#e88a4a"/><path d="M120 232l9-6v12Z" fill="#e88a4a"/>
-                <ellipse cx="238" cy="232" rx="11" ry="5" fill="#f0c93c"/><path d="M248 232l9-6v12Z" fill="#f0c93c"/>
+                <circle cx="178" cy="226" r="52" fill="#fff" stroke="#22397f" stroke-width="5"/>
+                <image href="assets/img/karp.png" x="131" y="179" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-karp)"/>
                 <text x="178" y="325" text-anchor="middle" font-size="23" font-weight="600" fill="#22336e">Karp</text>
                 <g class="door">
                   <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#22397f"/>
@@ -274,38 +244,25 @@
           <a class="house" href="projects/fenway-health.html" aria-label="Fenway Health case study. One vetted database, so every patient gets the same quality of help.">
             <svg viewBox="324 0 292 460" aria-hidden="true" focusable="false">
               <g class="lift">
-                <g filter="url(#paper)">
-                  <rect x="340" y="180" width="260" height="280" fill="url(#gingham-blue)"/>
-                  <path d="M326 188Q336 104 470 86Q604 104 614 188Z" fill="url(#p-navy)"/>
+                <g>
+                  <rect x="340" y="180" width="260" height="280" fill="#e4ecf8"/>
+                  <path d="M326 188Q330 92 470 86Q610 92 614 188Z" fill="#22397f"/>
                   <rect x="346" y="212" width="42" height="28" fill="#e2503c"/>
                   <rect x="388" y="212" width="42" height="28" fill="#ef8f3a"/>
                   <rect x="430" y="212" width="42" height="28" fill="#f2cf45"/>
                   <rect x="472" y="212" width="42" height="28" fill="#4ba35a"/>
                   <rect x="514" y="212" width="42" height="28" fill="#4a78c8"/>
                   <rect x="556" y="212" width="40" height="28" fill="#7a4fb0"/>
-                  <rect x="357" y="262" width="120" height="104" fill="#fff" stroke="#22397f" stroke-width="4"/>
+                  <rect x="357" y="262" width="120" height="104" fill="#fff"/>
                   <rect x="490" y="262" width="96" height="58" fill="#fdf6e3" stroke="#22397f" stroke-width="4"/>
                   <rect x="350" y="388" width="152" height="36" fill="#22397f"/>
                   <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#f7d58b"/>
                 </g>
                 <use href="#heart" transform="translate(470 114)" fill="#e2463c"/>
                 <rect x="467" y="123" width="6" height="18" fill="#fff"/><rect x="461" y="129" width="18" height="6" fill="#fff"/>
-                <!-- the vetted database: neatly labeled drawers -->
-                <g stroke="#22397f" stroke-width="2">
-                  <rect x="366" y="270" width="48" height="26" fill="#eef3fb"/><rect x="420" y="270" width="48" height="26" fill="#eef3fb"/>
-                  <rect x="366" y="301" width="48" height="26" fill="#eef3fb"/><rect x="420" y="301" width="48" height="26" fill="#eef3fb"/>
-                  <rect x="366" y="332" width="48" height="26" fill="#eef3fb"/><rect x="420" y="332" width="48" height="26" fill="#eef3fb"/>
-                </g>
-                <g fill="#fff" stroke="#22397f" stroke-width="1.2">
-                  <rect x="380" y="275" width="20" height="7"/><rect x="434" y="275" width="20" height="7"/>
-                  <rect x="380" y="306" width="20" height="7"/><rect x="434" y="306" width="20" height="7"/>
-                  <rect x="380" y="337" width="20" height="7"/><rect x="434" y="337" width="20" height="7"/>
-                </g>
-                <g fill="#22397f">
-                  <circle cx="390" cy="289" r="2.5"/><circle cx="444" cy="289" r="2.5"/>
-                  <circle cx="390" cy="320" r="2.5"/><circle cx="444" cy="320" r="2.5"/>
-                  <circle cx="390" cy="351" r="2.5"/><circle cx="444" cy="351" r="2.5"/>
-                </g>
+                <!-- the vetted database: the admin dashboard -->
+                <image href="assets/img/fenway-health.png" x="360" y="265" width="114" height="98" preserveAspectRatio="xMidYMid meet"/>
+                <rect x="357" y="262" width="120" height="104" fill="none" stroke="#22397f" stroke-width="4"/>
                 <!-- two matching welcome desks -->
                 <circle cx="515" cy="282" r="6" fill="#f2b48c"/><rect x="508" y="289" width="14" height="11" rx="2" fill="#4a78c8"/>
                 <circle cx="561" cy="282" r="6" fill="#f2b48c"/><rect x="554" y="289" width="14" height="11" rx="2" fill="#4a78c8"/>
@@ -333,11 +290,11 @@
           <a class="house" href="projects/securing-safe-food.html" aria-label="Securing Safe Food case study. Allergen-free food, from manufacturers to pantries.">
             <svg viewBox="610 0 290 460" aria-hidden="true" focusable="false">
               <g class="lift">
-                <g filter="url(#paper)">
-                  <rect x="625" y="192" width="255" height="268" fill="url(#gingham-green)"/>
+                <g>
+                  <rect x="625" y="192" width="255" height="268" fill="#e3f0d6"/>
                   <rect x="812" y="104" width="22" height="38" fill="#9a4a2a"/>
-                  <path d="M660 152Q700 102 760 94Q820 102 852 152Z" fill="url(#p-orange)"/>
-                  <path d="M612 200 628 180H882L898 200Z" fill="url(#p-orange)"/>
+                  <path d="M660 152L756 96L852 152Z" fill="#e8734a"/>
+                  <path d="M612 200 628 180H882L898 200Z" fill="#e8734a"/>
                   <g fill="#3d8a4a">
                     <path d="M632 250h30l-2 36h-26Z"/><path d="M692 250h30l-2 36h-26Z"/><path d="M752 250h30l-2 36h-26Z"/><path d="M812 250h30l-2 36h-26Z"/>
                   </g>
@@ -373,32 +330,23 @@
           <a class="house" href="projects/sweetspot.html" aria-label="sweetspot case study. A quiet way for solo studiers to say you can sit here.">
             <svg viewBox="892 0 320 460" aria-hidden="true" focusable="false">
               <g class="lift">
-                <g filter="url(#paper)">
-                  <rect x="906" y="146" width="288" height="314" fill="url(#brick)"/>
+                <g>
+                  <rect x="906" y="146" width="288" height="314" fill="#f1b48a"/>
                   <!-- the sweetspot tool on the roof -->
                   <path d="M1156 46Q1176 12 1196 46Z" fill="#3d8a4a"/>
                   <rect x="1168" y="46" width="16" height="56" fill="#fff" stroke="#333" stroke-width="2"/>
                   <path d="M1158 120Q1176 92 1194 120Z" fill="#e2463c"/>
-                  <path d="M894 120Q1050 110 1210 116V150H894Z" fill="url(#p-purple)"/>
-                  <rect x="894" y="148" width="316" height="8" fill="url(#scallop)"/>
-                  <rect x="934" y="190" width="152" height="120" fill="#f7e7a3" stroke="#6a2486" stroke-width="4"/>
+                  <path d="M894 116H1210V150H894Z" fill="#6b3fa0"/>
+                  <rect x="934" y="190" width="152" height="120" fill="#f9f9f9"/>
                   <rect x="1104" y="190" width="84" height="66" fill="#2f7a3d"/>
                   <path d="M1024 410h60l-8 50h-44Z" fill="#e2643c"/>
                   <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#f7d58b"/>
                 </g>
                 <path d="M1168 58H1184M1168 70H1184M1168 82H1184M1168 94H1184" stroke="#333" stroke-width="2"/>
                 <text x="1018" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#6a2486">sweetspot</text>
-                <!-- a solo studier, signal up, empty chair across -->
-                <circle cx="966" cy="222" r="11" fill="#f2b48c"/>
-                <path d="M955 220q2-14 14-12 8 2 8 10-10-6-22 2Z" fill="#3a2a22"/>
-                <rect x="954" y="234" width="24" height="28" rx="3" fill="#4a78c8"/>
-                <rect x="980" y="250" width="26" height="12" fill="#fff" stroke="#444" stroke-width="1.6"/>
-                <path d="M1016 244q9-13 18 0Z" fill="#3d8a4a"/>
-                <rect x="1021" y="244" width="8" height="12" fill="#fff" stroke="#444" stroke-width="1.2"/>
-                <path d="M1017 262q8-9 16 0Z" fill="#e2463c"/>
-                <path d="M1066 218v44M1066 246h-20v16M1046 234v28" stroke="#8a5a3a" stroke-width="4" fill="none"/>
-                <rect x="944" y="262" width="96" height="7" fill="#8a5a3a"/>
-                <path d="M952 269v36M1032 269v36" stroke="#8a5a3a" stroke-width="4"/>
+                <!-- the sweetspot product render -->
+                <image href="assets/img/sweetspot.jpg" x="936" y="192" width="148" height="116" preserveAspectRatio="xMidYMid meet"/>
+                <rect x="934" y="190" width="152" height="120" fill="none" stroke="#6a2486" stroke-width="4"/>
                 <text x="1146" y="217" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">sit</text>
                 <text x="1138" y="243" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">here</text>
                 <use href="#heart" transform="translate(1172 230) scale(.38)" fill="#fff"/>
@@ -432,9 +380,9 @@
           <a class="house" href="about.html" aria-label="About me. Come inside and look around.">
             <svg viewBox="1203 0 154 460" aria-hidden="true" focusable="false">
               <g class="lift">
-                <g filter="url(#paper)">
-                  <path d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="url(#p-pink)"/>
-                  <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="url(#p-magenta)"/>
+                <g>
+                  <path d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="#f4b8d0"/>
+                  <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="#c2417f"/>
                   <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#f7d58b"/>
                 </g>
                 <use href="#heart" transform="translate(1279 306) scale(1.05)" fill="#fff"/>
@@ -459,10 +407,10 @@
       <!-- ===== Lawn: pond, sidewalk, flowers (moves a little faster) ===== -->
       <div class="lawn-track" id="lawnTrack">
       <svg class="lawn" viewBox="0 0 1424 200" aria-hidden="true" focusable="false">
-        <rect width="1424" height="200" fill="url(#p-grass)"/>
-        <rect y="20" width="1424" height="34" fill="#ead9c2"/>
+        <rect width="1424" height="200" fill="#6aa883"/>
+        <rect y="20" width="1424" height="34" fill="#e6e1d8"/>
         <g transform="translate(-20 -460)">
-          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#9cc8ef" stroke="#6aa3e0" stroke-width="4" filter="url(#paper)"/>
+          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#9cc8ef" stroke="#6aa3e0" stroke-width="4"/>
           <path d="M80 555q14-6 28 0M220 600q14-6 28 0M240 540q10-5 20 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>
           <ellipse cx="52" cy="584" rx="18" ry="8" fill="#3d8a4a"/>
           <ellipse cx="306" cy="572" rx="18" ry="8" fill="#3d8a4a"/><circle cx="306" cy="568" r="4" fill="#f2a6c9"/>
@@ -554,7 +502,7 @@
 
     <section id="say-hi">
       <div class="hi">
-        <h2>Say hi ♥</h2>
+        <h2>Say hi</h2>
         <p>The door's always open. I'd love to hear what you're building.</p>
         <div class="btns">
           <a class="btn" href="mailto:you@example.com">Email me</a>
@@ -565,7 +513,7 @@
     </section>
   </main>
 
-  <footer class="site-footer">Made with ♥ in Boston · © <span id="year"></span> [Your Name]</footer>
+  <footer class="site-footer">Made in Boston · © <span id="year"></span> [Your Name]</footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
