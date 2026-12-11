@@ -93,19 +93,17 @@
 
     <!-- Each .m tile is a placeholder. Drop an <img src="..." alt="..."> (or <video>) inside to fill it. -->
     <section class="quest rise" aria-labelledby="q1">
-      <h2 id="q1">Side Quest · [Project name]</h2>
-      <p>[One line: what you made and why.]</p>
-      <p>Made with: <a class="inline" href="#">[tool or link]</a></p>
-      <div class="collage c-3">
-        <div class="m land">[photo]</div>
-        <div class="m tall">[image]</div>
-        <div class="m tall">[image]</div>
+      <h2 id="q1">Play Garden</h2>
+      <p>A semester of my class's play moments, grown into a garden. Each flower is one moment, as tall as it was rewarding.</p>
+      <p>Built with Claude Code · <a class="inline" href="https://ivy06-source.github.io/playtime-database/" target="_blank" rel="noopener">Visit the garden ↗</a></p>
+      <div class="collage">
+        <div class="m garden" style="aspect-ratio: 1280 / 696">
+          <video src="assets/img/play-garden.mp4" poster="assets/img/play-garden-poster.jpg" autoplay muted loop playsinline aria-label="Screen recording of the Play Garden: pixel flowers grow along a timeline as the sky moves from day to night"></video>
+        </div>
       </div>
-      <div class="collage c-4">
-        <div class="m tall">[sketch]</div>
-        <div class="m tall">[sketch]</div>
-        <div class="m tall">[sketch]</div>
-        <div class="m tall">[sketch]</div>
+      <div class="collage c-even">
+        <div class="m" style="aspect-ratio: 1600 / 1131"><img src="assets/img/play-garden-sketch-1.jpg" alt="Hand-drawn sketch of the Play Garden: a flower for each moment, with a legend for humor, focus, joy, curiosity, challenge, and gratification" loading="lazy"></div>
+        <div class="m"><img src="assets/img/play-garden-sketch-2.jpg" alt="Sketch of the garden over time of day, with a detail card for a Zumba class moment" loading="lazy"></div>
       </div>
     </section>
 
@@ -168,6 +166,10 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: .1 });
     document.querySelectorAll("main .rise").forEach(el => io.observe(el));
+
+    // The garden recording loops silently; with reduced motion it waits for the viewer to press play.
+    const garden = document.querySelector(".garden video");
+    if (garden && matchMedia("(prefers-reduced-motion: reduce)").matches) { garden.removeAttribute("autoplay"); garden.pause(); garden.controls = true; }
 
     // Video tiles: if a tile holds a <video>, the button plays or pauses it.
     document.querySelectorAll(".m.video").forEach(tile => {
