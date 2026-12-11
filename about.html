@@ -7,7 +7,7 @@
   <meta name="description" content="About Lydia, a UI/UX designer in Boston.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=5">
   <style>
     /* ---------- Intro ---------- */
@@ -56,7 +56,40 @@
     .pill-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
     .pill-btn.ghost:hover { background: var(--ink); color: #fff; }
 
+    /* ---------- Experience / Education / Tools ---------- */
+    .cv { padding-block: 96px 24px; }
+    .cv-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .cv h2 { margin: 0 0 40px; font-size: 1.05rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px; }
+    .entry { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 28px; align-items: start; }
+    .logo-tile {
+      width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; overflow: hidden;
+      background: var(--c); color: #fff; font: 700 1.25rem var(--display); letter-spacing: .02em;
+    }
+    .logo-tile img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .entry h3 { margin: 4px 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+    .entry p { margin: 0; color: #2e3654; font-size: 1.02rem; }
+    .entry .when { margin-top: 4px; font: 500 .85rem var(--mono); color: var(--ink-soft); letter-spacing: .02em; }
+    .entry .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); vertical-align: 2px; }
+    .tools-row { margin-top: 80px; }
+    .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
+    .tool {
+      width: 72px; height: 72px; border-radius: 4px; display: grid; place-items: center; position: relative;
+      background: var(--c); color: var(--fg, #fff); font: 800 2.1rem/1 "Inter", sans-serif; letter-spacing: -.03em;
+      transition: transform .25s cubic-bezier(.2,.7,.2,1);
+    }
+    .tool:hover { transform: translateY(-4px); }
+    .tool svg { width: 34px; height: 52px; }
+    .tool.empty { background: transparent; box-shadow: inset 0 0 0 1.5px #c9c7c0; color: #9a9ca3; font: 500 .72rem var(--mono); border-radius: 8px; }
+    .tool::after {
+      content: attr(data-name); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+      font: 500 .72rem var(--mono); color: var(--ink-soft); white-space: nowrap; opacity: 0; transition: opacity .2s;
+    }
+    .tool:hover::after { opacity: 1; }
+
     @media (max-width: 900px) {
+      .cv-cols { grid-template-columns: minmax(0, 1fr); gap: 72px; }
+      .cv { padding-block: 64px 8px; }
       .intro { padding: 56px 0 64px; }
       .intro .wrap { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       .portrait { max-width: 320px; }
@@ -102,7 +135,69 @@
     <div class="wrap">
       <span class="dot" aria-hidden="true"></span>
       <span class="label">Now</span>
-      <p><strong>UI/UX intern at Sports Excitement.</strong> [What you're working on, who it's for, and one thing you've learned so far.]</p>
+      <p><strong>UI/UX Designer at Sports Excitement.</strong> [What you're working on, who it's for, and one thing you've learned so far.]</p>
+    </div>
+  </section>
+
+  <section class="cv wrap" aria-label="Experience, education, and tools">
+    <!-- Logo tiles show initials. To use a real logo, put <img src="assets/img/logo-name.png" alt=""> inside the tile instead of the letters. -->
+    <div class="cv-cols">
+      <div class="rise">
+        <h2>Experience</h2>
+        <ul class="entries">
+          <li class="entry">
+            <span class="logo-tile" style="--c:#e2463c" aria-hidden="true">SE</span>
+            <div>
+              <h3>Sports Excitement <span class="badge">Now</span></h3>
+              <p>UI/UX Designer</p>
+              <p class="when">[Month Year] – Present</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="logo-tile" style="--c:#1b2340" aria-hidden="true">AX</span>
+            <div>
+              <h3>Axon Enterprise</h3>
+              <p>Design Intern</p>
+              <p class="when">[Month Year] – [Month Year]</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="logo-tile" style="--c:#c8102e" aria-hidden="true">NU</span>
+            <div>
+              <h3>Northeastern University</h3>
+              <p>Communication and Graphic Design Co-op</p>
+              <p class="when">[Month Year] – [Month Year]</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="rise" style="--d:.12s">
+        <h2>Education</h2>
+        <ul class="entries">
+          <li class="entry">
+            <span class="logo-tile" style="--c:#c8102e" aria-hidden="true">NU</span>
+            <div>
+              <h3>Northeastern University</h3>
+              <p>[Degree and major]</p>
+              <p class="when">[Start year] – [End year]</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tools-row rise">
+      <h2>Tools</h2>
+      <ul class="tools">
+        <li class="tool" style="--c:#330000; --fg:#ff9a00" data-name="Illustrator"><span aria-hidden="true">Ai</span><span class="visually-hidden">Illustrator</span></li>
+        <li class="tool" style="--c:#49021f; --fg:#ff3366" data-name="InDesign"><span aria-hidden="true">Id</span><span class="visually-hidden">InDesign</span></li>
+        <li class="tool" style="--c:#000" data-name="Figma"><span class="visually-hidden">Figma</span>
+          <svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 1 9.5 0H19v19H9.5A9.5 9.5 0 0 1 0 9.5Z"/><path fill="#ff7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19V0Z"/><path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 1 9.5 19H19v19H9.5A9.5 9.5 0 0 1 0 28.5Z"/><circle fill="#1abcfe" cx="28.5" cy="28.5" r="9.5"/><path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 0 1-19 0Z"/></svg>
+        </li>
+        <li class="tool" style="--c:#d97757" data-name="Claude"><span class="visually-hidden">Claude</span>
+          <svg viewBox="-17 -17 34 34" style="width:40px;height:40px" fill="#fff" aria-hidden="true"><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(0)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(30)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(60)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(90)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(120)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(150)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(180)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(210)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(240)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(270)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(300)"/><rect x="-1.6" y="-15" width="3.2" height="11" rx="1.6" transform="rotate(330)"/></svg>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -116,16 +211,6 @@
           <li>Information architecture</li>
           <li>Prototyping</li>
           <li>Usability testing</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="row rise" aria-labelledby="tools-h">
-      <h2 id="tools-h">Tools</h2>
-      <div>
-        <ul class="chips">
-          <li>Figma</li>
-          <li>[add your tools]</li>
         </ul>
       </div>
     </section>
@@ -175,7 +260,7 @@
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: .15 });
-    document.querySelectorAll(".rows .rise").forEach(el => io.observe(el));
+    document.querySelectorAll(".rows .rise, .cv .rise").forEach(el => io.observe(el));
   </script>
 </body>
 </html>
