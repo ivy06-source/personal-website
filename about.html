@@ -60,7 +60,8 @@
       width: 72px; height: 72px; border-radius: 16px; display: grid; place-items: center; overflow: hidden;
       background: var(--c); color: #fff; font: 700 1.25rem var(--display); letter-spacing: .02em;
     }
-    .logo-tile img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+    .logo-tile img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .logo-tile.light { box-shadow: inset 0 0 0 1px var(--line); }
     .entry h3 { margin: 4px 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
     .entry p { margin: 0; color: #2e3654; font-size: 1.02rem; }
     .entry .when { margin-top: 4px; font: 500 .85rem var(--mono); color: var(--ink-soft); letter-spacing: .02em; }
@@ -135,13 +136,12 @@
   </section>
 
   <section class="cv wrap" aria-label="Experience, education, and tools">
-    <!-- Logo tiles show initials. To use a real logo, put <img src="assets/img/logo-name.png" alt=""> inside the tile instead of the letters. -->
     <div class="cv-cols">
       <div class="rise">
         <h2>Experience</h2>
         <ul class="entries">
           <li class="entry">
-            <span class="logo-tile" style="--c:#e2463c" aria-hidden="true">SE</span>
+            <span class="logo-tile light" style="--c:#fff"><img src="assets/img/logo-sports-excitement.png" alt="Sports Excitement logo"></span>
             <div>
               <h3>Sports Excitement <span class="badge">Now</span></h3>
               <p>UI/UX Designer</p>
@@ -149,7 +149,7 @@
             </div>
           </li>
           <li class="entry">
-            <span class="logo-tile" style="--c:#1b2340" aria-hidden="true">AX</span>
+            <span class="logo-tile" style="--c:#000"><img src="assets/img/logo-axon.png" alt="Axon Enterprise logo"></span>
             <div>
               <h3>Axon Enterprise</h3>
               <p>Design Intern</p>
@@ -157,7 +157,7 @@
             </div>
           </li>
           <li class="entry">
-            <span class="logo-tile" style="--c:#c8102e" aria-hidden="true">NU</span>
+            <span class="logo-tile light" style="--c:#f9f9f9"><img src="assets/img/logo-northeastern.png" alt="Northeastern University logo"></span>
             <div>
               <h3>Northeastern University</h3>
               <p>Communication and Graphic Design Co-op</p>
@@ -170,11 +170,19 @@
         <h2>Education</h2>
         <ul class="entries">
           <li class="entry">
-            <span class="logo-tile" style="--c:#c8102e" aria-hidden="true">NU</span>
+            <span class="logo-tile light" style="--c:#f9f9f9"><img src="assets/img/logo-northeastern.png" alt="Northeastern University logo"></span>
             <div>
               <h3>Northeastern University</h3>
               <p>[Degree and major]</p>
               <p class="when">[Start year] – [End year]</p>
+            </div>
+          </li>
+          <li class="entry">
+            <span class="logo-tile" style="--c:#fae84f"><img src="assets/img/logo-fhnw.png" alt="FHNW logo"></span>
+            <div>
+              <h3>FHNW, Northwestern Switzerland</h3>
+              <p>Summer study in Graphic Design at the University of Applied Sciences and Arts Northwestern Switzerland</p>
+              <p class="when">[Year]</p>
             </div>
           </li>
         </ul>
