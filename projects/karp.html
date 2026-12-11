@@ -27,69 +27,126 @@
     </div>
   </nav>
 
-  <header class="case-hero">
-    <div class="inner">
-      <a class="back" href="../index.html">← Back to the street</a>
-      <h1>Karp</h1>
-      <p class="tagline">Making it easy and rewarding to give back.</p>
-      <ul class="tags" aria-label="Tags"><li>Mobile app</li><li>Volunteering</li><li>[your role]</li></ul>
-    </div>
-  </header>
-
-  <main class="case" id="content" tabindex="-1">
-    <dl class="facts">
-      <div><dt>Role</dt><dd>[your role]</dd></div>
-      <div><dt>Timeline</dt><dd>[month year – month year]</dd></div>
-      <div><dt>Team</dt><dd>[who you worked with]</dd></div>
-      <div><dt>Tools</dt><dd>Figma, [add yours]</dd></div>
-    </dl>
-
-    <section aria-labelledby="overview">
-      <h2 id="overview"><span class="num">01</span>Overview</h2>
-      <p>Karp connects volunteers, organizations, and vendors. It makes giving back easy and rewarding.</p>
-      <div class="placeholder" role="img" aria-label="Placeholder for a hero image of the final design">[Hero image of the final design]</div>
-    </section>
-
-    <section aria-labelledby="problem">
-      <h2 id="problem"><span class="num">02</span>Problem</h2>
-      <p>[What made volunteering hard? Who felt it most: volunteers, organizations, or vendors?]</p>
-      <p><strong>How might we</strong> [write your design question here]?</p>
-    </section>
-
-    <section aria-labelledby="research">
-      <h2 id="research"><span class="num">03</span>Research</h2>
-      <p>[Who you talked to, and how. Interviews, surveys, observation, competitive review.]</p>
+  <div class="cs">
+    <nav class="cs-toc" aria-label="On this page">
       <ul>
-        <li>[Key insight one]</li>
-        <li>[Key insight two]</li>
-        <li>[Key insight three]</li>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#problem">Problem &amp; Solution</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#decisions">Design Decisions</a></li>
+        <li><a href="#iteration">Iteration</a></li>
+        <li><a href="#outcomes">Outcomes</a></li>
       </ul>
-      <div class="placeholder" role="img" aria-label="Placeholder for a research artifact">[Affinity map, persona, or journey map]</div>
-    </section>
-
-    <section aria-labelledby="process">
-      <h2 id="process"><span class="num">04</span>Process</h2>
-      <p>[How the idea took shape: sketches, wireframes, testing rounds, and what changed along the way.]</p>
-      <div class="placeholder" role="img" aria-label="Placeholder for sketches and wireframes">[Sketches → wireframes → prototype]</div>
-    </section>
-
-    <section aria-labelledby="final">
-      <h2 id="final"><span class="num">05</span>Final design</h2>
-      <p>[Walk through the key screens or features, and why each one works.]</p>
-      <div class="placeholder" role="img" aria-label="Placeholder for final design screens">[Final screens or photos]</div>
-    </section>
-
-    <section aria-labelledby="outcome">
-      <h2 id="outcome"><span class="num">06</span>Outcome</h2>
-      <p>[What happened: results, feedback, or metrics. What you'd do next, and what you learned.]</p>
-    </section>
-
-    <nav class="next" aria-label="More projects">
-      <a class="btn light" href="sweetspot.html">← sweetspot</a>
-      <a class="btn" href="fenway-health.html">Next: Fenway Health →</a>
     </nav>
-  </main>
 
-  <footer class="site-footer"><a href="../index.html">← Back to the street</a> · © [Your Name]</footer>
+    <main class="cs-main" id="content" tabindex="-1">
+      <section id="overview" aria-labelledby="overview-h">
+        <div class="cs-media cs-hero">
+          <img src="../assets/img/karp.png" alt="Karp app screens">
+        </div>
+        <h1 id="overview-h" class="cs-title">Karp</h1>
+        <p class="cs-lede">Karp connects volunteers, organizations, and vendors. It makes giving back easy and rewarding.</p>
+        <dl class="cs-meta">
+          <div><dt>Year</dt><dd>[2025]</dd></div>
+          <div><dt>Role</dt><dd>[your role]</dd></div>
+          <div><dt>Team</dt><dd>[who you worked with]</dd></div>
+          <div><dt>Tools</dt><dd>Figma, [add yours]</dd></div>
+        </dl>
+      </section>
+
+      <section id="problem" aria-labelledby="problem-h">
+        <h2 id="problem-h">The Problem</h2>
+        <p>[What made volunteering hard? Who felt it most: volunteers, organizations, or vendors?]</p>
+        <p><strong>How might we</strong> [write your design question here]?</p>
+        <div class="cs-media stripes" role="img" aria-label="Placeholder for a problem image">[Problem or context image]</div>
+        <h3>The Solution</h3>
+        <p>[One or two sentences on what you built and why it answers the question above.]</p>
+      </section>
+
+      <section id="process" aria-labelledby="process-h">
+        <h2 id="process-h">Process</h2>
+        <p>[Who you talked to, and how. Interviews, surveys, observation, competitive review.]</p>
+        <ul>
+          <li>[Key insight one]</li>
+          <li>[Key insight two]</li>
+          <li>[Key insight three]</li>
+        </ul>
+        <div class="cs-media stripes" role="img" aria-label="Placeholder for a research artifact">[Affinity map, persona, or journey map]</div>
+      </section>
+
+      <section id="decisions" aria-labelledby="decisions-h">
+        <div class="cs-carousel-head">
+          <h2 id="decisions-h">Key Design Decisions</h2>
+          <div class="cs-carousel-ctrl">
+            <button type="button" class="cs-arrow" data-dir="-1" aria-label="Previous decision">‹</button>
+            <span class="cs-count" aria-live="polite">01 / 03</span>
+            <button type="button" class="cs-arrow" data-dir="1" aria-label="Next decision">›</button>
+          </div>
+        </div>
+        <div class="cs-carousel">
+          <article class="cs-slide">
+            <h3>[Decision one]</h3>
+            <p>[What you chose, and the reason behind it.]</p>
+            <div class="cs-media cs-slot" role="img" aria-label="Placeholder for decision one image">[Decision image or video]</div>
+          </article>
+          <article class="cs-slide" hidden>
+            <h3>[Decision two]</h3>
+            <p>[What you chose, and the reason behind it.]</p>
+            <div class="cs-media cs-slot" role="img" aria-label="Placeholder for decision two image">[Decision image or video]</div>
+          </article>
+          <article class="cs-slide" hidden>
+            <h3>[Decision three]</h3>
+            <p>[What you chose, and the reason behind it.]</p>
+            <div class="cs-media cs-slot" role="img" aria-label="Placeholder for decision three image">[Decision image or video]</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="iteration" aria-labelledby="iteration-h">
+        <h2 id="iteration-h">Iteration</h2>
+        <p>[What changed between rounds, and what testing told you.]</p>
+        <div class="cs-media stripes" role="img" aria-label="Placeholder for an iteration image">[Iteration image]</div>
+        <h3 class="cs-sub">Wireframes</h3>
+        <div class="cs-media stripes tall" role="img" aria-label="Placeholder for wireframes">[Wireframes image]</div>
+      </section>
+
+      <section id="outcomes" aria-labelledby="outcomes-h">
+        <h2 id="outcomes-h">Outcomes</h2>
+        <p>[What happened: results, feedback, or metrics. What you'd do next, and what you learned.]</p>
+      </section>
+    </main>
+  </div>
+
+  <div class="cs-back">
+    <a href="../index.html#work"><span aria-hidden="true">←</span> Back to All Works</a>
+  </div>
+
+  <footer class="site-footer">© [Your Name]</footer>
+
+  <script>
+    // Scrollspy: mark the TOC link for the section in view.
+    const links = [...document.querySelectorAll('.cs-toc a')];
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    links.forEach(a => spy.observe(document.querySelector(a.hash)));
+    links[0].setAttribute('aria-current', 'true');
+
+    // Decisions carousel.
+    const slides = [...document.querySelectorAll('.cs-slide')];
+    const count = document.querySelector('.cs-count');
+    let i = 0;
+    const pad = n => String(n).padStart(2, '0');
+    const show = n => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.hidden = k !== i);
+      count.textContent = `${pad(i + 1)} / ${pad(slides.length)}`;
+    };
+    document.querySelectorAll('.cs-arrow').forEach(b => b.addEventListener('click', () => show(i + +b.dataset.dir)));
+    show(0);
+  </script>
 </body>
 </html>
