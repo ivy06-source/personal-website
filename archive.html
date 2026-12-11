@@ -10,40 +10,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css?v=6">
   <style>
-    .page-head { padding-block: 96px 56px; }
-    .page-head h1 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.05; }
-    .page-head p { margin: 16px 0 0; font-size: 1.15rem; color: var(--ink-soft); max-width: 56ch; }
-    .list { list-style: none; margin: 0 0 96px; padding: 0; border-top: 1px solid var(--line); }
-    .list > li { display: grid; grid-template-columns: 100px minmax(0, 1fr) 220px; gap: 24px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line); transition: padding .25s ease, background .25s; }
-    .list > li:hover { padding-left: 12px; }
-    .list .yr, .list .kind { font: 500 .85rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
-    .list .kind { text-align: right; }
-    .list h2 { margin: 0; font-family: "Source Serif 4", Georgia, serif; font-weight: 400; font-size: clamp(1.2rem, 2vw, 1.5rem); }
-    .list p { margin: 4px 0 0; color: var(--ink-soft); font-size: .95rem; }
-    .list .preview {
-      display: block; width: 100%; margin: 16px 0 10px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; cursor: zoom-in;
-      background: #fff; box-shadow: inset 0 0 0 1px var(--line);
+    .archive { padding-block: 120px 40px; }
+    .proj { padding-bottom: 120px; }
+    .proj h2 { margin: 0 0 6px; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
+    .proj > p { margin: 0 0 24px; color: var(--ink-soft); font-size: 1.05rem; }
+    .gallery { display: grid; gap: 12px; }
+    .g-row { display: flex; gap: 12px; }
+    .shot {
+      flex: var(--r) 1 0; aspect-ratio: var(--r); min-width: 0; padding: 0; border: 0; border-radius: 4px; overflow: hidden;
+      background: #fff; cursor: zoom-in; display: block;
     }
-    .list .preview img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-    .list .preview:hover img { transform: scale(1.02); }
-    .list .open { font: 500 .85rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink); }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .shot:hover img { transform: scale(1.02); }
     .board {
-      width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 12px;
+      width: min(1200px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: 8px;
       overflow: auto; background: #fff; box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
     }
-    .board::backdrop { background: rgba(20, 20, 20, .6); }
+    .board.tall { width: min(560px, calc(100vw - 32px)); }
+    .board::backdrop { background: rgba(20, 20, 20, .7); }
     .board img { display: block; width: 100%; height: auto; }
     .board .close {
-      position: sticky; top: 12px; float: right; margin: 12px 12px -48px 0; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+      position: sticky; top: 12px; float: right; margin: 12px 12px -52px 0; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
       border: 0; background: var(--ink); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer;
     }
-    .posters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 16px 0 10px; padding: 0; list-style: none; }
-    .posters .preview { margin: 0; aspect-ratio: 4 / 5; border-radius: 6px; }
-    .posters .preview img { height: 100%; object-fit: cover; }
-    .board.poster { width: min(560px, calc(100vw - 32px)); }
-    @media (max-width: 760px) { .posters { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 760px) { .list > li { grid-template-columns: 64px minmax(0, 1fr); } .list .kind { display: none; } }
-    @media (max-width: 760px) { .page-head { padding-block: 56px 40px; } }
+    @media (max-width: 760px) {
+      .archive { padding-block: 56px 24px; }
+      .proj { padding-bottom: 80px; }
+      .g-row { flex-wrap: wrap; }
+      .g-row .shot { flex-basis: 100%; }
+      .g-row.posters .shot { flex-basis: calc(50% - 6px); }
+    }
   </style>
 </head>
 <body>
@@ -62,61 +58,52 @@
     </div>
   </nav>
 
-  <header class="page-head wrap">
-    <h1 class="rise">Archive</h1>
-    <p class="rise" style="--d:.12s">Older work, class projects, and things that shaped how I design.</p>
-  </header>
+  <main class="wrap archive" id="content" tabindex="-1">
+    <h1 class="visually-hidden">Archive</h1>
 
-  <main class="wrap" id="content" tabindex="-1">
-    <ul class="list">
-      <li class="rise">
-        <span class="yr">2026</span>
-        <div>
-          <h2>Okapi Wildlife Reserve</h2>
-          <p>A brand identity for a UNESCO World Heritage Site in the DR Congo: mark, logotype, colors, and type, carried through print, signage in five languages, a website, ads, and a booklet. Made for ART 4550 at Northeastern.</p>
-          <button class="preview" type="button" data-board="assets/img/okapi-board.jpg" aria-label="Open the full Okapi Wildlife Reserve brand board">
-            <img src="assets/img/okapi-thumb.jpg" alt="Okapi Wildlife Reserve brand elements: okapi mark, OKAPI logotype, logo lockup, Helvetica Neue type, striped fifth element, and a forest green, brown, beige, and black palette">
-          </button>
-          <a class="open" href="assets/img/okapi-board.jpg" target="_blank" rel="noopener">View the full board ↗</a>
+    <section class="proj rise" aria-labelledby="okapi">
+      <h2 id="okapi">Okapi Wildlife Reserve</h2>
+      <p>Brand identity for a UNESCO World Heritage Site.</p>
+      <div class="gallery">
+        <div class="g-row">
+          <button class="shot" type="button" style="--r:1800/323" aria-label="Enlarge: Okapi mark, logotype, lockup, typography, and color palette"><img src="assets/img/okapi-identity.jpg" alt="Okapi mark, logotype, lockup, typography, and color palette" loading="lazy"></button>
         </div>
-        <span class="kind">Brand identity</span>
-      </li>
-      <li class="rise">
-        <span class="yr">2026</span>
-        <div>
-          <h2>UF1RST social media</h2>
-          <p>Instagram posts for UF1RST, Northeastern's first-generation student club: the Buddy mentorship program, a welcome meeting, a care-package drive for Rosie's Place, and a call for performers at the 1st Gen Brunch.</p>
-          <ul class="posters">
-            <li><button class="preview" type="button" data-board="assets/img/uf1rst-1.jpg" data-size="poster" aria-label="Open poster: Buddy Program Application now open"><img src="assets/img/uf1rst-1.jpg" alt="Buddy Program "Application now open" poster with two cartoon friends walking arm in arm" loading="lazy"></button></li>
-            <li><button class="preview" type="button" data-board="assets/img/uf1rst-2.jpg" data-size="poster" aria-label="Open poster: Buddy Program Speed Friending"><img src="assets/img/uf1rst-2.jpg" alt="Buddy Program "Speed Friending" poster with two people chatting over coffee" loading="lazy"></button></li>
-            <li><button class="preview" type="button" data-board="assets/img/uf1rst-3.jpg" data-size="poster" aria-label="Open poster: Welcome Meeting"><img src="assets/img/uf1rst-3.jpg" alt=""Welcome Meeting" poster: Thursday 09/17, eat, play, win, with Smiski toy boxes and a pizza drawing" loading="lazy"></button></li>
-            <li><button class="preview" type="button" data-board="assets/img/uf1rst-4.jpg" data-size="poster" aria-label="Open poster: Small Acts, Big Impact"><img src="assets/img/uf1rst-4.jpg" alt=""Small Acts, Big Impact" poster for Rosie's Place care packages, with a hand holding a bag of toiletries" loading="lazy"></button></li>
-            <li><button class="preview" type="button" data-board="assets/img/uf1rst-5.jpg" data-size="poster" aria-label="Open poster: 1st Gen Brunch: Performers Wanted"><img src="assets/img/uf1rst-5.jpg" alt=""1st Gen Brunch: Performers Wanted" poster with photos of dancers and singers on stage" loading="lazy"></button></li>
-          </ul>
+        <div class="g-row">
+          <button class="shot" type="button" style="--r:1800/417" aria-label="Enlarge: Letterhead, infographic, envelope, business card, website, and app icon"><img src="assets/img/okapi-stationery.jpg" alt="Letterhead, infographic, envelope, business card, website, and app icon" loading="lazy"></button>
         </div>
-        <span class="kind">Social media</span>
-      </li>
-      <li class="rise">
-        <span class="yr">[2024]</span>
-        <div><h2>[Project 2]</h2><p>[One line about it.]</p></div>
-        <span class="kind">[Visual design]</span>
-      </li>
-      <li class="rise">
-        <span class="yr">[2024]</span>
-        <div><h2>[Project 3]</h2><p>[One line about it.]</p></div>
-        <span class="kind">[Hackathon]</span>
-      </li>
-      <li class="rise">
-        <span class="yr">[2023]</span>
-        <div><h2>[Project 4]</h2><p>[One line about it.]</p></div>
-        <span class="kind">[Print]</span>
-      </li>
-    </ul>
+        <div class="g-row">
+          <button class="shot" type="button" style="--r:1800/565" aria-label="Enlarge: Branded delivery vans"><img src="assets/img/okapi-van.jpg" alt="Branded delivery vans" loading="lazy"></button>
+          <button class="shot" type="button" style="--r:1200/550" aria-label="Enlarge: Three New Yorker ads"><img src="assets/img/okapi-ads.jpg" alt="Three New Yorker ads" loading="lazy"></button>
+        </div>
+        <div class="g-row">
+          <button class="shot" type="button" style="--r:1800/338" aria-label="Enlarge: Booklet spreads"><img src="assets/img/okapi-booklet.jpg" alt="Booklet spreads" loading="lazy"></button>
+        </div>
+        <div class="g-row">
+          <button class="shot" type="button" style="--r:1800/793" aria-label="Enlarge: Site signs in five languages"><img src="assets/img/okapi-signs.jpg" alt="Site signs in five languages" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj rise" aria-labelledby="uf1rst">
+      <h2 id="uf1rst">UF1RST</h2>
+      <p>Social media for a first-gen student club.</p>
+      <div class="gallery">
+        <div class="g-row posters">
+          <button class="shot" type="button" style="--r:4/5" data-tall aria-label="Enlarge: Buddy Program application poster"><img src="assets/img/uf1rst-1.jpg" alt="Buddy Program application poster" loading="lazy"></button>
+          <button class="shot" type="button" style="--r:4/5" data-tall aria-label="Enlarge: Speed Friending poster"><img src="assets/img/uf1rst-2.jpg" alt="Speed Friending poster" loading="lazy"></button>
+        </div>
+        <div class="g-row posters">
+          <button class="shot" type="button" style="--r:4/5" data-tall aria-label="Enlarge: Welcome Meeting poster"><img src="assets/img/uf1rst-3.jpg" alt="Welcome Meeting poster" loading="lazy"></button>
+          <button class="shot" type="button" style="--r:4/5" data-tall aria-label="Enlarge: Rosie's Place care packages poster"><img src="assets/img/uf1rst-4.jpg" alt="Rosie's Place care packages poster" loading="lazy"></button>
+          <button class="shot" type="button" style="--r:4/5" data-tall aria-label="Enlarge: 1st Gen Brunch performers poster"><img src="assets/img/uf1rst-5.jpg" alt="1st Gen Brunch performers poster" loading="lazy"></button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <dialog class="board" id="board" aria-label="Full-size image">
     <button class="close" type="button" aria-label="Close">×</button>
-    <img alt="Full Okapi Wildlife Reserve brand board: mark, logotype, colors, letterhead, infographic, envelope, business card, website, app icon, delivery van, New Yorker ads, booklet, multilingual site signs, and strategic ideas">
+    <img alt="">
   </dialog>
 
   <footer class="foot" id="contact">
@@ -135,19 +122,19 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-    requestAnimationFrame(() => document.querySelector(".page-head").classList.add("in"));
-    const io = new IntersectionObserver(es => es.forEach(e => {
+        const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { threshold: .1 });
     document.querySelectorAll("main .rise").forEach(el => io.observe(el));
 
-    // Brand board viewer: the preview opens the full board in a dialog.
+    // Image viewer: any gallery image opens full size in a dialog.
     const board = document.getElementById("board"), boardImg = board.querySelector("img");
     board.querySelector(".close").addEventListener("click", () => board.close());
     board.addEventListener("click", e => { if (e.target === board) board.close(); });
-    document.querySelectorAll(".preview[data-board]").forEach(btn => btn.addEventListener("click", () => {
-      boardImg.src = btn.dataset.board; boardImg.alt = btn.querySelector("img").alt;
-      board.classList.toggle("poster", btn.dataset.size === "poster");
+    document.querySelectorAll(".shot").forEach(btn => btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      boardImg.src = img.src; boardImg.alt = img.alt;
+      board.classList.toggle("tall", btn.hasAttribute("data-tall"));
       board.showModal(); board.scrollTop = 0;
     }));
   </script>
