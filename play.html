@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play · Lydia</title>
+  <meta name="description" content="Side projects, sketches, and experiments by Lydia.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <style>
+    .page-head { padding-block: 96px 56px; }
+    .page-head h1 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1.05; }
+    .page-head p { margin: 16px 0 0; font-size: 1.15rem; color: var(--ink-soft); max-width: 56ch; }
+    .tiles { list-style: none; margin: 0; padding: 0 0 96px; columns: 3 300px; column-gap: 24px; }
+    .tiles li { break-inside: avoid; margin: 0 0 32px; }
+    .tile {
+      border-radius: 14px; display: grid; place-items: center; color: #8a8d97; font: 500 .85rem var(--mono); letter-spacing: .04em;
+      background: repeating-linear-gradient(135deg, #e3e2de 0 14px, #ebeae6 14px 28px); transition: transform .3s cubic-bezier(.2,.7,.2,1);
+    }
+    .tiles li:hover .tile { transform: translateY(-4px); }
+    .tiles h2 { margin: 14px 0 2px; font-size: 1.05rem; font-weight: 600; }
+    .tiles p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+    @media (max-width: 760px) { .page-head { padding-block: 56px 40px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to the content</a>
+
+  <nav class="topnav" aria-label="Main">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html"><i aria-hidden="true"></i>Lydia</a>
+      <ul class="center">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="play.html" aria-current="page">Play</a></li>
+        <li><a href="archive.html">Archive</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a class="resume" href="resume.pdf">Résumé</a>
+    </div>
+  </nav>
+
+  <header class="page-head wrap">
+    <h1 class="rise">Play</h1>
+    <p class="rise" style="--d:.12s">Side projects, sketches, and experiments. Things I make for fun.</p>
+  </header>
+
+  <main class="wrap" id="content" tabindex="-1">
+    <ul class="tiles">
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:4/5" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 1]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:1/1" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 2]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:16/10" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 3]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:1/1" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 4]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:4/5" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 5]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+        <li class="rise">
+          <div class="tile" style="aspect-ratio:16/10" role="img" aria-label="Placeholder image">[image]</div>
+          <h2>[Side project 6]</h2>
+          <p>[One line: what it is and what you tried.]</p>
+        </li>
+    </ul>
+  </main>
+
+  <footer class="foot" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Thanks for stopping by :)</h2>
+        <p>The door's always open. Reach me at <a href="mailto:you@example.com">you@example.com</a> · © <span id="year"></span> Lydia</p>
+      </div>
+      <span class="socials" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/your-profile" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v18H3V3Zm4.2 7.4H5.1V18h2.1v-7.6ZM6.15 6.9a1.22 1.22 0 1 0 0 2.44 1.22 1.22 0 0 0 0-2.44ZM18.9 13.6c0-2.2-1.2-3.4-3-3.4-1.3 0-2 .7-2.3 1.2v-1H11.5V18h2.1v-4.1c0-1.1.5-1.8 1.4-1.8.9 0 1.3.6 1.3 1.8V18h2.1v-4.4Z"/></svg></a>
+        <a href="https://www.instagram.com/your-profile" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    requestAnimationFrame(() => document.querySelector(".page-head").classList.add("in"));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .1 });
+    document.querySelectorAll("main .rise").forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
