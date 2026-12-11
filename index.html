@@ -147,6 +147,11 @@
       .hi { padding: 32px 20px; }
     }
     .cap-link { display: none; }
+
+    /* ---------- Storybook look ---------- */
+    .hero { background: linear-gradient(180deg, #fbebdf 0%, #f6dcc8 100%); }
+    .hero .sub { color: #5d5470; }
+
   </style>
 </head>
 <body>
@@ -159,9 +164,9 @@
       <path id="cloud" d="M22 64Q2 64 4 48Q6 32 24 34Q28 12 54 14Q74-2 94 16Q114 10 118 30Q138 32 136 50Q134 64 118 64Z"/>
       <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
       <g id="lamppost">
-        <line x1="0" y1="300" x2="0" y2="462" stroke="#1d1d1f" stroke-width="5"/>
-        <rect x="-10" y="284" width="20" height="24" rx="3" fill="#1d1d1f"/>
-        <circle cx="0" cy="296" r="6" fill="#f2cf45"/>
+        <line x1="0" y1="300" x2="0" y2="462" stroke="#56587a" stroke-width="5"/>
+        <rect x="-10" y="284" width="20" height="24" rx="3" fill="#56587a"/>
+        <circle cx="0" cy="296" r="6" fill="#efc96b"/>
       </g>
     </defs>
   </svg>
@@ -180,15 +185,15 @@
     </div>
   </nav>
 
-  <header class="hero" id="top">
+  <header class="hero paper" id="top">
     <div class="sky" id="sky" aria-hidden="true">
       <div class="sky-track" id="skyTrack">
-        <svg class="cloud a" viewBox="0 0 140 70"><use href="#cloud" fill="#9bbbe3"/></svg>
-        <svg class="cloud b" viewBox="0 0 140 70"><use href="#cloud" fill="#a9c6ea"/></svg>
-        <svg class="cloud c" viewBox="0 0 140 70"><use href="#cloud" fill="#8fb2e0"/></svg>
-        <svg class="cloud a2" viewBox="0 0 140 70"><use href="#cloud" fill="#9bbbe3"/></svg>
-        <svg class="cloud b2" viewBox="0 0 140 70"><use href="#cloud" fill="#a9c6ea"/></svg>
-        <svg class="cloud c2" viewBox="0 0 140 70"><use href="#cloud" fill="#8fb2e0"/></svg>
+        <svg class="cloud a" viewBox="0 0 140 70"><use href="#cloud" fill="#fffaf3"/></svg>
+        <svg class="cloud b" viewBox="0 0 140 70"><use href="#cloud" fill="#fdf3ea"/></svg>
+        <svg class="cloud c" viewBox="0 0 140 70"><use href="#cloud" fill="#fff6ee"/></svg>
+        <svg class="cloud a2" viewBox="0 0 140 70"><use href="#cloud" fill="#fffaf3"/></svg>
+        <svg class="cloud b2" viewBox="0 0 140 70"><use href="#cloud" fill="#fdf3ea"/></svg>
+        <svg class="cloud c2" viewBox="0 0 140 70"><use href="#cloud" fill="#fff6ee"/></svg>
       </div>
     </div>
 
@@ -209,22 +214,23 @@
             <svg viewBox="28 0 296 460" aria-hidden="true" focusable="false">
               <g class="lift">
                 <g class="vane">
-                  <line x1="176" y1="24" x2="176" y2="76" stroke="#1d1d1f" stroke-width="4"/>
-                  <ellipse cx="172" cy="22" rx="28" ry="9" fill="#5b9bd8"/>
-                  <path d="M196 22 220 8V36Z" fill="#5b9bd8"/>
+                  <line x1="176" y1="24" x2="176" y2="76" stroke="#56587a" stroke-width="4"/>
+                  <ellipse cx="172" cy="22" rx="28" ry="9" fill="#8fa9de"/>
+                  <path d="M196 22 220 8V36Z" fill="#8fa9de"/>
                 </g>
                 <g>
-                  <rect x="44" y="150" width="268" height="310" fill="#a9cbed"/>
-                  <path d="M64 70H298L322 164H32Z" fill="#22397f"/>
-                  <rect x="80" y="296" width="196" height="42" rx="3" fill="#fdf6e3"/>
+                  <rect x="44" y="150" width="268" height="310" fill="#a9b7e8"/>
+                  <path d="M64 70H298L322 164H32Z" fill="#5a6bb0"/>
+                  <rect x="80" y="296" width="196" height="42" rx="3" fill="#fbf3e4"/>
                   <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#f7d58b"/>
                 </g>
-                <circle cx="178" cy="226" r="52" fill="#fff" stroke="#22397f" stroke-width="5"/>
+                <circle cx="178" cy="226" r="52" fill="#fff" stroke="#5a6bb0" stroke-width="5"/>
                 <image href="assets/img/karp.png" x="131" y="179" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-karp)"/>
                 <text x="178" y="325" text-anchor="middle" font-size="23" font-weight="600" fill="#22336e">Karp</text>
+                <rect x="38" y="160" width="280" height="8" fill="#fbf3e4"/><rect x="44" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="56" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="68" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="80" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="92" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="104" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="116" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="128" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="140" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="152" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="164" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="176" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="188" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="200" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="212" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="224" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="236" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="248" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="260" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="272" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="284" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="296" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="308" y="168" width="6" height="4" fill="#fbf3e4"/>
                 <g class="door">
-                  <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#22397f"/>
-                  <circle cx="198" cy="430" r="4.5" fill="#f2cf45"/>
+                  <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#5a6bb0"/>
+                  <circle cx="198" cy="430" r="4.5" fill="#efc96b"/>
                 </g>
               </g>
             </svg>
@@ -245,32 +251,33 @@
             <svg viewBox="324 0 292 460" aria-hidden="true" focusable="false">
               <g class="lift">
                 <g>
-                  <rect x="340" y="180" width="260" height="280" fill="#e4ecf8"/>
-                  <path d="M326 188Q330 92 470 86Q610 92 614 188Z" fill="#22397f"/>
-                  <rect x="346" y="212" width="42" height="28" fill="#e2503c"/>
-                  <rect x="388" y="212" width="42" height="28" fill="#ef8f3a"/>
-                  <rect x="430" y="212" width="42" height="28" fill="#f2cf45"/>
-                  <rect x="472" y="212" width="42" height="28" fill="#4ba35a"/>
-                  <rect x="514" y="212" width="42" height="28" fill="#4a78c8"/>
-                  <rect x="556" y="212" width="40" height="28" fill="#7a4fb0"/>
+                  <rect x="340" y="180" width="260" height="280" fill="#d9d6ef"/>
+                  <path d="M326 188Q330 92 470 86Q610 92 614 188Z" fill="#5a6bb0"/>
+                  <rect x="346" y="212" width="42" height="28" fill="#e58a80"/>
+                  <rect x="388" y="212" width="42" height="28" fill="#eda36a"/>
+                  <rect x="430" y="212" width="42" height="28" fill="#efc96b"/>
+                  <rect x="472" y="212" width="42" height="28" fill="#9cc79a"/>
+                  <rect x="514" y="212" width="42" height="28" fill="#93abe0"/>
+                  <rect x="556" y="212" width="40" height="28" fill="#b29ad6"/>
                   <rect x="357" y="262" width="120" height="104" fill="#fff"/>
-                  <rect x="490" y="262" width="96" height="58" fill="#fdf6e3" stroke="#22397f" stroke-width="4"/>
-                  <rect x="350" y="388" width="152" height="36" fill="#22397f"/>
+                  <rect x="490" y="262" width="96" height="58" fill="#fbf3e4" stroke="#5a6bb0" stroke-width="4"/>
+                  <rect x="350" y="388" width="152" height="36" fill="#5a6bb0"/>
                   <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#f7d58b"/>
                 </g>
-                <use href="#heart" transform="translate(470 114)" fill="#e2463c"/>
+                <use href="#heart" transform="translate(470 114)" fill="#e07a6e"/>
                 <rect x="467" y="123" width="6" height="18" fill="#fff"/><rect x="461" y="129" width="18" height="6" fill="#fff"/>
                 <!-- the vetted database: the admin dashboard -->
                 <image href="assets/img/fenway-health.png" x="360" y="265" width="114" height="98" preserveAspectRatio="xMidYMid meet"/>
-                <rect x="357" y="262" width="120" height="104" fill="none" stroke="#22397f" stroke-width="4"/>
+                <rect x="357" y="262" width="120" height="104" fill="none" stroke="#5a6bb0" stroke-width="4"/>
                 <!-- two matching welcome desks -->
-                <circle cx="515" cy="282" r="6" fill="#f2b48c"/><rect x="508" y="289" width="14" height="11" rx="2" fill="#4a78c8"/>
-                <circle cx="561" cy="282" r="6" fill="#f2b48c"/><rect x="554" y="289" width="14" height="11" rx="2" fill="#4a78c8"/>
-                <rect x="497" y="299" width="36" height="14" fill="#b5835a"/><rect x="543" y="299" width="36" height="14" fill="#b5835a"/>
+                <circle cx="515" cy="282" r="6" fill="#f2b48c"/><rect x="508" y="289" width="14" height="11" rx="2" fill="#93abe0"/>
+                <circle cx="561" cy="282" r="6" fill="#f2b48c"/><rect x="554" y="289" width="14" height="11" rx="2" fill="#93abe0"/>
+                <rect x="497" y="299" width="36" height="14" fill="#c9a07e"/><rect x="543" y="299" width="36" height="14" fill="#c9a07e"/>
                 <text x="426" y="412" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">Fenway Health</text>
+                <rect x="336" y="186" width="268" height="7" fill="#fbf3e4"/><rect x="342" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="354" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="366" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="378" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="390" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="402" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="414" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="426" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="438" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="450" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="462" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="474" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="486" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="498" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="510" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="522" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="534" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="546" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="558" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="570" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="582" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="594" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="351" y="366" width="132" height="7" rx="2" fill="#fbf3e4"/><rect x="485" y="320" width="106" height="7" rx="2" fill="#fbf3e4"/>
                 <g class="door">
-                  <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#22397f"/>
-                  <circle cx="547" cy="418" r="4" fill="#f2cf45"/>
+                  <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#5a6bb0"/>
+                  <circle cx="547" cy="418" r="4" fill="#efc96b"/>
                 </g>
               </g>
             </svg>
@@ -291,28 +298,29 @@
             <svg viewBox="610 0 290 460" aria-hidden="true" focusable="false">
               <g class="lift">
                 <g>
-                  <rect x="625" y="192" width="255" height="268" fill="#e3f0d6"/>
-                  <rect x="812" y="104" width="22" height="38" fill="#9a4a2a"/>
-                  <path d="M660 152L756 96L852 152Z" fill="#e8734a"/>
-                  <path d="M612 200 628 180H882L898 200Z" fill="#e8734a"/>
-                  <g fill="#3d8a4a">
+                  <rect x="625" y="192" width="255" height="268" fill="#cfe0bf"/>
+                  <rect x="812" y="104" width="22" height="38" fill="#b97a62"/>
+                  <path d="M660 152L756 96L852 152Z" fill="#e0937a"/>
+                  <path d="M612 200 628 180H882L898 200Z" fill="#e0937a"/>
+                  <g fill="#86ad7c">
                     <path d="M632 250h30l-2 36h-26Z"/><path d="M692 250h30l-2 36h-26Z"/><path d="M752 250h30l-2 36h-26Z"/><path d="M812 250h30l-2 36h-26Z"/>
                   </g>
                   <g fill="#fff">
                     <path d="M662 250h30l-2 36h-26Z"/><path d="M722 250h30l-2 36h-26Z"/><path d="M782 250h30l-2 36h-26Z"/><path d="M842 250h32l-4 36h-26Z"/>
                   </g>
-                  <rect x="650" y="300" width="96" height="66" fill="#fff" stroke="#3d8a4a" stroke-width="4"/>
-                  <rect x="632" y="424" width="66" height="36" fill="#a8693e"/>
-                  <rect x="704" y="424" width="66" height="36" fill="#a8693e"/>
+                  <rect x="650" y="300" width="96" height="66" fill="#fff" stroke="#86ad7c" stroke-width="4"/>
+                  <rect x="632" y="424" width="66" height="36" fill="#c99772"/>
+                  <rect x="704" y="424" width="66" height="36" fill="#c99772"/>
                   <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#f7d58b"/>
                 </g>
                 <text x="755" y="172" text-anchor="middle" font-size="20" font-weight="600" fill="#2e5a1e">Securing Safe Food</text>
-                <use href="#heart" transform="translate(698 318) scale(.7)" fill="#e2463c"/>
-                <circle cx="646" cy="418" r="10" fill="#e2463c"/><circle cx="666" cy="414" r="10" fill="#e2463c"/><circle cx="686" cy="418" r="10" fill="#e2463c"/>
-                <circle cx="718" cy="418" r="10" fill="#ef8f3a"/><circle cx="738" cy="415" r="10" fill="#ef8f3a"/><ellipse cx="758" cy="414" rx="9" ry="12" fill="#8bc36a"/>
+                <use href="#heart" transform="translate(698 318) scale(.7)" fill="#e07a6e"/>
+                <circle cx="646" cy="418" r="10" fill="#e07a6e"/><circle cx="666" cy="414" r="10" fill="#e07a6e"/><circle cx="686" cy="418" r="10" fill="#e07a6e"/>
+                <circle cx="718" cy="418" r="10" fill="#eda36a"/><circle cx="738" cy="415" r="10" fill="#eda36a"/><ellipse cx="758" cy="414" rx="9" ry="12" fill="#a9cf8f"/>
+                <rect x="644" y="366" width="108" height="7" rx="2" fill="#fbf3e4"/>
                 <g class="door">
-                  <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#3d8a4a"/>
-                  <circle cx="817" cy="414" r="4" fill="#f2cf45"/>
+                  <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#86ad7c"/>
+                  <circle cx="817" cy="414" r="4" fill="#efc96b"/>
                 </g>
               </g>
             </svg>
@@ -331,36 +339,37 @@
             <svg viewBox="892 0 320 460" aria-hidden="true" focusable="false">
               <g class="lift">
                 <g>
-                  <rect x="906" y="146" width="288" height="314" fill="#f1b48a"/>
+                  <rect x="906" y="146" width="288" height="314" fill="#f2c49e"/>
                   <!-- the sweetspot tool on the roof -->
-                  <path d="M1156 46Q1176 12 1196 46Z" fill="#3d8a4a"/>
+                  <path d="M1156 46Q1176 12 1196 46Z" fill="#86ad7c"/>
                   <rect x="1168" y="46" width="16" height="56" fill="#fff" stroke="#333" stroke-width="2"/>
-                  <path d="M1158 120Q1176 92 1194 120Z" fill="#e2463c"/>
-                  <path d="M894 116H1210V150H894Z" fill="#6b3fa0"/>
+                  <path d="M1158 120Q1176 92 1194 120Z" fill="#e07a6e"/>
+                  <path d="M894 116H1210V150H894Z" fill="#9b86c8"/>
                   <rect x="934" y="190" width="152" height="120" fill="#f9f9f9"/>
-                  <rect x="1104" y="190" width="84" height="66" fill="#2f7a3d"/>
-                  <path d="M1024 410h60l-8 50h-44Z" fill="#e2643c"/>
+                  <rect x="1104" y="190" width="84" height="66" fill="#4e7d55"/>
+                  <path d="M1024 410h60l-8 50h-44Z" fill="#e0937a"/>
                   <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#f7d58b"/>
                 </g>
                 <path d="M1168 58H1184M1168 70H1184M1168 82H1184M1168 94H1184" stroke="#333" stroke-width="2"/>
-                <text x="1018" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#6a2486">sweetspot</text>
+                <text x="1018" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#6b4f9c">sweetspot</text>
                 <!-- the sweetspot product render -->
                 <image href="assets/img/sweetspot.jpg" x="936" y="192" width="148" height="116" preserveAspectRatio="xMidYMid meet"/>
-                <rect x="934" y="190" width="152" height="120" fill="none" stroke="#6a2486" stroke-width="4"/>
+                <rect x="934" y="190" width="152" height="120" fill="none" stroke="#6b4f9c" stroke-width="4"/>
                 <text x="1146" y="217" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">sit</text>
                 <text x="1138" y="243" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">here</text>
                 <use href="#heart" transform="translate(1172 230) scale(.38)" fill="#fff"/>
-                <rect x="930" y="440" width="80" height="20" fill="#4a78c8"/>
-                <rect x="936" y="423" width="70" height="17" fill="#e2463c"/>
-                <rect x="932" y="405" width="76" height="18" fill="#f2cf45"/>
-                <rect x="940" y="389" width="62" height="16" fill="#3d8a4a"/>
-                <path d="M1054 410V368M1054 382l-12-14M1054 376l14-8" stroke="#2e6a3a" stroke-width="3" fill="none"/>
-                <ellipse cx="1054" cy="360" rx="14" ry="8" fill="#3d8a4a"/>
-                <ellipse cx="1036" cy="372" rx="13" ry="8" fill="#3d8a4a"/>
-                <ellipse cx="1072" cy="370" rx="14" ry="8" fill="#3d8a4a"/>
+                <rect x="930" y="440" width="80" height="20" fill="#93abe0"/>
+                <rect x="936" y="423" width="70" height="17" fill="#e07a6e"/>
+                <rect x="932" y="405" width="76" height="18" fill="#efc96b"/>
+                <rect x="940" y="389" width="62" height="16" fill="#86ad7c"/>
+                <path d="M1054 410V368M1054 382l-12-14M1054 376l14-8" stroke="#6f9a68" stroke-width="3" fill="none"/>
+                <ellipse cx="1054" cy="360" rx="14" ry="8" fill="#86ad7c"/>
+                <ellipse cx="1036" cy="372" rx="13" ry="8" fill="#86ad7c"/>
+                <ellipse cx="1072" cy="370" rx="14" ry="8" fill="#86ad7c"/>
+                <rect x="900" y="150" width="300" height="7" fill="#fbf3e4"/><rect x="906" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="918" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="930" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="942" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="954" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="966" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="978" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="990" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1002" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1014" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1026" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1038" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1050" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1062" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1074" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1086" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1098" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1110" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1122" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1134" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1146" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1158" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1170" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1182" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1194" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="928" y="310" width="164" height="8" rx="2" fill="#fbf3e4"/><rect x="1100" y="256" width="92" height="6" rx="2" fill="#fbf3e4"/>
                 <g class="door">
-                  <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#7b2f9e"/>
-                  <circle cx="1154" cy="404" r="4.5" fill="#f2cf45"/>
+                  <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#8f78c0"/>
+                  <circle cx="1154" cy="404" r="4.5" fill="#efc96b"/>
                 </g>
               </g>
             </svg>
@@ -381,15 +390,16 @@
             <svg viewBox="1203 0 154 460" aria-hidden="true" focusable="false">
               <g class="lift">
                 <g>
-                  <path d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="#f4b8d0"/>
-                  <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="#c2417f"/>
+                  <path d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="#f3c7d0"/>
+                  <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="#d98ca6"/>
                   <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#f7d58b"/>
                 </g>
                 <use href="#heart" transform="translate(1279 306) scale(1.05)" fill="#fff"/>
                 <text x="1280" y="386" text-anchor="middle" font-size="21" font-weight="600" fill="#6e1f55">about</text>
+                <rect x="1250" y="398" width="60" height="6" rx="2" fill="#fbf3e4"/>
                 <g class="door">
-                  <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#b8307e"/>
-                  <circle cx="1293" cy="436" r="3.5" fill="#f2cf45"/>
+                  <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#d07e9c"/>
+                  <circle cx="1293" cy="436" r="3.5" fill="#efc96b"/>
                 </g>
               </g>
             </svg>
@@ -407,30 +417,30 @@
       <!-- ===== Lawn: pond, sidewalk, flowers (moves a little faster) ===== -->
       <div class="lawn-track" id="lawnTrack">
       <svg class="lawn" viewBox="0 0 1424 200" aria-hidden="true" focusable="false">
-        <rect width="1424" height="200" fill="#6aa883"/>
-        <rect y="20" width="1424" height="34" fill="#e6e1d8"/>
+        <rect width="1424" height="200" fill="#aac79b"/>
+        <rect y="20" width="1424" height="34" fill="#ecdcc4"/>
         <g transform="translate(-20 -460)">
-          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#9cc8ef" stroke="#6aa3e0" stroke-width="4"/>
+          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#bcd5ef" stroke="#93b4e0" stroke-width="4"/>
           <path d="M80 555q14-6 28 0M220 600q14-6 28 0M240 540q10-5 20 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>
-          <ellipse cx="52" cy="584" rx="18" ry="8" fill="#3d8a4a"/>
-          <ellipse cx="306" cy="572" rx="18" ry="8" fill="#3d8a4a"/><circle cx="306" cy="568" r="4" fill="#f2a6c9"/>
-          <ellipse cx="130" cy="608" rx="16" ry="7" fill="#3d8a4a"/>
-          <circle cx="222" cy="562" r="7" fill="#f2cf45" stroke="#c99a1a" stroke-width="2"/>
-          <circle cx="138" cy="590" r="7" fill="#f2cf45" stroke="#c99a1a" stroke-width="2"/>
-          <g class="swim"><ellipse cx="146" cy="560" rx="14" ry="6" fill="#ef8f3a"/><path d="M130 560l-10-7v14Z" fill="#ef8f3a"/></g>
-          <g class="swim" style="animation-delay:-3s"><ellipse cx="252" cy="530" rx="12" ry="5" fill="#ef8f3a"/><path d="M266 530l9-6v12Z" fill="#ef8f3a"/></g>
-          <g class="bob"><path d="M78 550h28l-5 9H83Z" fill="#a8693e"/><path d="M92 550V526l14 24Z" fill="#f2a6c9"/></g>
-          <g class="bob d1"><path d="M168 588h28l-5 9h-18Z" fill="#a8693e"/><path d="M182 588V562l14 26Z" fill="#f2cf45"/></g>
-          <g class="bob d2"><path d="M252 556h28l-5 9h-18Z" fill="#a8693e"/><path d="M266 556V530l14 26Z" fill="#9fcf74"/></g>
+          <ellipse cx="52" cy="584" rx="18" ry="8" fill="#86ad7c"/>
+          <ellipse cx="306" cy="572" rx="18" ry="8" fill="#86ad7c"/><circle cx="306" cy="568" r="4" fill="#f0b9cc"/>
+          <ellipse cx="130" cy="608" rx="16" ry="7" fill="#86ad7c"/>
+          <circle cx="222" cy="562" r="7" fill="#efc96b" stroke="#d4ad55" stroke-width="2"/>
+          <circle cx="138" cy="590" r="7" fill="#efc96b" stroke="#d4ad55" stroke-width="2"/>
+          <g class="swim"><ellipse cx="146" cy="560" rx="14" ry="6" fill="#eda36a"/><path d="M130 560l-10-7v14Z" fill="#eda36a"/></g>
+          <g class="swim" style="animation-delay:-3s"><ellipse cx="252" cy="530" rx="12" ry="5" fill="#eda36a"/><path d="M266 530l9-6v12Z" fill="#eda36a"/></g>
+          <g class="bob"><path d="M78 550h28l-5 9H83Z" fill="#c99772"/><path d="M92 550V526l14 24Z" fill="#f0b9cc"/></g>
+          <g class="bob d1"><path d="M168 588h28l-5 9h-18Z" fill="#c99772"/><path d="M182 588V562l14 26Z" fill="#efc96b"/></g>
+          <g class="bob d2"><path d="M252 556h28l-5 9h-18Z" fill="#c99772"/><path d="M266 556V530l14 26Z" fill="#b8d69a"/></g>
         </g>
         <g>
-          <g class="flower"><line x1="440" y1="130" x2="440" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="440" cy="125" r="20" fill="#e8735a"/><circle cx="440" cy="125" r="9" fill="#f2a6c9"/></g>
-          <g class="flower"><line x1="600" y1="130" x2="600" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="600" cy="125" r="20" fill="#8fb0e0"/><circle cx="600" cy="125" r="9" fill="#f2cf45"/></g>
-          <g class="flower"><line x1="760" y1="130" x2="760" y2="192" stroke="#2e6a3a" stroke-width="4"/><path d="M738 120q0 26 22 26t22-26l-11 8-11-14-11 14Z" fill="#d8336a"/></g>
-          <g class="flower"><line x1="920" y1="130" x2="920" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="920" cy="125" r="20" fill="#f2a6c9"/><circle cx="920" cy="125" r="9" fill="#7b6fd0"/></g>
-          <g class="flower"><line x1="1080" y1="130" x2="1080" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="1080" cy="125" r="20" fill="#c9b83a"/><circle cx="1080" cy="125" r="9" fill="#f2a6c9"/></g>
-          <g class="flower"><line x1="1240" y1="130" x2="1240" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="1240" cy="125" r="20" fill="#e8735a"/><circle cx="1240" cy="125" r="5" fill="#e2463c"/></g>
-          <g class="flower"><line x1="1390" y1="130" x2="1390" y2="192" stroke="#2e6a3a" stroke-width="4"/><circle cx="1390" cy="125" r="20" fill="#f2a6c9"/><circle cx="1390" cy="125" r="9" fill="#ef8f3a"/></g>
+          <g class="flower"><line x1="440" y1="130" x2="440" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="440" cy="125" r="20" fill="#e89a88"/><circle cx="440" cy="125" r="9" fill="#f0b9cc"/></g>
+          <g class="flower"><line x1="600" y1="130" x2="600" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="600" cy="125" r="20" fill="#a6bbe6"/><circle cx="600" cy="125" r="9" fill="#efc96b"/></g>
+          <g class="flower"><line x1="760" y1="130" x2="760" y2="192" stroke="#6f9a68" stroke-width="4"/><path d="M738 120q0 26 22 26t22-26l-11 8-11-14-11 14Z" fill="#e0839a"/></g>
+          <g class="flower"><line x1="920" y1="130" x2="920" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="920" cy="125" r="20" fill="#f0b9cc"/><circle cx="920" cy="125" r="9" fill="#9d93d8"/></g>
+          <g class="flower"><line x1="1080" y1="130" x2="1080" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1080" cy="125" r="20" fill="#d8c878"/><circle cx="1080" cy="125" r="9" fill="#f0b9cc"/></g>
+          <g class="flower"><line x1="1240" y1="130" x2="1240" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1240" cy="125" r="20" fill="#e89a88"/><circle cx="1240" cy="125" r="5" fill="#e07a6e"/></g>
+          <g class="flower"><line x1="1390" y1="130" x2="1390" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1390" cy="125" r="20" fill="#f0b9cc"/><circle cx="1390" cy="125" r="9" fill="#eda36a"/></g>
         </g>
       </svg>
       </div>
@@ -441,9 +451,9 @@
           <line class="leg l" x1="-6" y1="466" x2="-10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
           <line class="leg r" x1="6" y1="466" x2="10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
           <path d="M-12 432l-12 22M12 432l12 22" stroke="#f5b994" stroke-width="5" stroke-linecap="round"/>
-          <path d="M-10 428h20l12 42h-44Z" fill="#6aa3e0"/>
+          <path d="M-10 428h20l12 42h-44Z" fill="#93b4e0"/>
           <circle cx="0" cy="412" r="16" fill="#f5b994"/>
-          <path d="M-16 410q0-18 16-18t16 18q-4-8-16-9-10 1-16 9Z" fill="#4a2e1f"/>
+          <path d="M-16 410q0-18 16-18t16 18q-4-8-16-9-10 1-16 9Z" fill="#6b4a38"/>
         </g>
       </svg>
 

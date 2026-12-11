@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    .room-wrap { background: #efeae3; padding: 48px 16px 0; }
+    .room-wrap { position: relative; background: #f6e6c8; padding: 48px 16px 0; }
     .room-head { text-align: center; max-width: 760px; margin: 0 auto 24px; }
     .room-head h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; letter-spacing: -.035em; }
     .room-head p { margin: 8px 0 0; color: var(--ink-soft); font-size: 1.15rem; }
@@ -48,6 +48,7 @@
     .thing ul, dialog ul { margin: 0 0 12px; padding-left: 20px; }
     .row-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
     dialog .content > h3 { font-size: 1.6rem; margin: 0 0 10px; padding-right: 36px; }
+
   </style>
 </head>
 <body>
@@ -67,213 +68,235 @@
     </div>
   </nav>
 
-  <header class="room-wrap">
+  <header class="room-wrap paper">
     <div class="room-head">
       <h1>Come on in.</h1>
       <p>Click anything in the room to look closer.</p>
       <a class="skim" href="#things">Rather read a list? Skip ahead ↓</a>
     </div>
 
-    <svg class="room" viewBox="0 0 1200 700" role="group" aria-label="My room. Each object opens a part of my story.">
+    <svg class="room" viewBox="0 0 1200 760" role="group" aria-label="My room. Each object opens a part of my story.">
       <defs>
         <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
+        <g id="daisy"><circle r="7" fill="#fffaf3"/><circle r="2.6" fill="#efc96b"/></g>
       </defs>
 
-      <!-- wall + floor -->
-      <rect width="1200" height="520" fill="#efeae3"/>
-      <rect y="510" width="1200" height="14" fill="#a8693e"/>
-      <rect y="524" width="1200" height="176" fill="#dcc2a0"/>
+      <!-- wall, baseboard, floor -->
+      <rect width="1200" height="560" fill="#f6e6c8"/>
+      <rect y="552" width="1200" height="10" fill="#e8cfa6"/>
+      <rect y="562" width="1200" height="198" fill="#d7a48c"/>
+      <path d="M0 604H1200M0 656H1200M0 714H1200" stroke="#c78f78" stroke-width="2"/>
+      <path d="M160 562v42M520 604v52M880 562v42M300 656v58M1040 656v58M640 714v46" stroke="#c78f78" stroke-width="2"/>
 
-      <!-- door -->
-      <g>
-        <rect x="1018" y="214" width="136" height="310" fill="#f2a6c9"/>
-        <rect x="1030" y="226" width="112" height="298" fill="#b8307e"/>
-      </g>
-      <use href="#heart" transform="translate(1086 262) scale(.9)" fill="#f2a6c9"/>
-      <circle cx="1126" cy="390" r="6" fill="#f2cf45"/>
-
-      <!-- plant by the window -->
+      <!-- pendant lamp (cozy detail) -->
       <g aria-hidden="true">
-        <path d="M300 470h56l-8 52h-40Z" fill="#e2643c"/>
-        <path d="M328 470V410M328 440l-22-22M328 430l24-20M328 452l-16-6" stroke="#2e6a3a" stroke-width="4" fill="none"/>
-        <ellipse cx="328" cy="402" rx="16" ry="10" fill="#3d8a4a"/><ellipse cx="300" cy="414" rx="16" ry="9" fill="#3d8a4a"/>
-        <ellipse cx="356" cy="406" rx="16" ry="9" fill="#3d8a4a"/><ellipse cx="308" cy="446" rx="12" ry="7" fill="#4d9a6c"/>
+        <path d="M1120 0V112" stroke="#8a7a6a" stroke-width="2"/>
+        <path d="M1086 150q34-52 68 0Z" fill="#efc96b"/>
+        <ellipse cx="1120" cy="152" rx="22" ry="6" fill="#fff3c4"/>
       </g>
 
-      <!-- rug + napping cat -->
+      <!-- small taped doodle (decor) -->
       <g aria-hidden="true">
-                <ellipse cx="620" cy="618" rx="222" ry="40" fill="#c2417f"/>
-        <g class="breathe">
-          <path d="M556 612q-34 4-30-14 4-14 22-6" stroke="#ef8f3a" stroke-width="9" fill="none" stroke-linecap="round"/>
-          <ellipse cx="604" cy="606" rx="54" ry="22" fill="#ef8f3a"/>
-          <path d="M584 600q10-6 22 0M600 612q10-6 22 0" stroke="#d6762e" stroke-width="3" fill="none"/>
+        <rect x="64" y="304" width="150" height="112" fill="#fffaf3" transform="rotate(-2 139 360)"/>
+        <rect x="68" y="296" width="40" height="14" fill="#f2a9c0" opacity=".85" transform="rotate(-14 88 303)"/>
+        <rect x="172" y="294" width="40" height="14" fill="#f2a9c0" opacity=".85" transform="rotate(12 192 301)"/>
+        <path d="M92 372l26-24 26 24Z" fill="#e07a6e"/><rect x="98" y="372" width="40" height="30" fill="#fbe3ea" stroke="#e07a6e" stroke-width="2"/>
+        <rect x="112" y="384" width="12" height="18" fill="#e07a6e"/>
+        <circle cx="180" cy="360" r="18" fill="#9cc79a"/><rect x="176" y="372" width="8" height="30" fill="#a87a58"/>
+        <path d="M76 404h130" stroke="#86ad7c" stroke-width="4" stroke-linecap="round"/>
+        <path d="M164 326l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#7f9ad6"/>
+      </g>
+
+      <!-- gold frame with a pressed flower (decor) -->
+      <g aria-hidden="true">
+        <rect x="896" y="306" width="160" height="150" rx="6" fill="#d4ad55"/>
+        <rect x="910" y="320" width="132" height="122" fill="#fbf6ee"/>
+        <path d="M976 430V372" stroke="#6f9a68" stroke-width="3"/>
+        <ellipse cx="962" cy="402" rx="12" ry="6" fill="#86ad7c" transform="rotate(-30 962 402)"/>
+        <ellipse cx="990" cy="392" rx="12" ry="6" fill="#86ad7c" transform="rotate(30 990 392)"/>
+        <g fill="#f0b9cc"><circle cx="976" cy="356" r="9"/><circle cx="964" cy="366" r="9"/><circle cx="988" cy="366" r="9"/><circle cx="970" cy="378" r="9"/><circle cx="982" cy="378" r="9"/></g>
+        <circle cx="976" cy="368" r="6" fill="#efc96b"/>
+      </g>
+
+      <!-- ===== taped print: skills and tools ===== -->
+      <a class="obj" href="#skills" data-dialog="skills" aria-label="Taped print: my skills and tools">
+        <g class="art">
+          <rect class="ring" x="56" y="54" width="248" height="212" rx="10"/>
+          <rect x="70" y="72" width="220" height="180" fill="#cfe0bf"/>
+          <rect x="70" y="162" width="220" height="90" fill="#d9c8ee"/>
+          <g fill="#fffaf3"><circle cx="125" cy="117" r="31"/><circle cx="235" cy="117" r="31"/><circle cx="125" cy="207" r="31"/><circle cx="235" cy="207" r="31"/></g>
+          <g fill="none" stroke="#5a6bb0" stroke-width="3" stroke-linecap="round">
+            <circle cx="121" cy="113" r="10"/><path d="M128 120l9 9" stroke-width="4"/>
+            <rect x="221" y="99" width="28" height="36"/><path d="M225 107h20M225 115h14M225 123h20"/>
+            <rect x="114" y="187" width="22" height="40" rx="4"/>
+            <path d="M221 221q6-30 30-30"/>
+          </g>
+          <circle cx="125" cy="221" r="2" fill="#5a6bb0"/>
+          <circle cx="221" cy="221" r="3.5" fill="#5a6bb0"/><circle cx="251" cy="191" r="3.5" fill="#5a6bb0"/>
+          <rect x="64" y="62" width="46" height="16" fill="#f2a9c0" opacity=".85" transform="rotate(-12 87 70)"/>
+          <rect x="250" y="62" width="46" height="16" fill="#b29ad6" opacity=".85" transform="rotate(12 273 70)"/>
         </g>
-        <circle cx="660" cy="600" r="18" fill="#ef8f3a"/>
-        <path d="M646 588l2-16 10 10ZM672 588l-2-16-10 10Z" fill="#ef8f3a"/>
-        <path d="M652 600q4 3 8 0M664 600q4 3 8 0" stroke="#5a3a20" stroke-width="2" fill="none"/>
-        <text class="zzz" x="684" y="576" font-size="18" font-weight="700" fill="#22336e">z</text>
-      </g>
+        <g class="tag" transform="translate(180 290)"><rect x="-82" y="-18" width="164" height="30" rx="15"/><text y="3">skills and tools</text></g>
+      </a>
+
+      <!-- ===== wooden frame: photo of me ===== -->
+      <a class="obj" href="#bio" data-dialog="bio" aria-label="Framed photo of me: read my short bio">
+        <g class="art">
+          <rect class="ring" x="320" y="40" width="240" height="210" rx="10"/>
+          <rect x="334" y="54" width="212" height="182" rx="4" fill="#a8714e"/>
+          <rect x="348" y="68" width="184" height="154" fill="#f6c9d3"/>
+          <g fill="#fbe3ea"><circle cx="372" cy="92" r="20"/><circle cx="398" cy="80" r="14"/><circle cx="508" cy="96" r="22"/><circle cx="488" cy="78" r="12"/><circle cx="514" cy="132" r="12"/></g>
+          <path d="M384 222q0-52 56-52t56 52Z" fill="#93abe0"/>
+          <path d="M398 196h84M392 210h96" stroke="#fffaf3" stroke-width="5"/>
+          <path d="M406 156q-4 40-16 48h28Z M474 156q4 40 16 48h-28Z" fill="#6b4a38"/>
+          <circle cx="440" cy="138" r="30" fill="#f5c6a5"/>
+          <path d="M408 140q0-42 32-42t32 42q-8-24-32-26-24 2-32 26Z" fill="#6b4a38"/>
+          <circle cx="428" cy="138" r="3" fill="#3b3550"/><circle cx="452" cy="138" r="3" fill="#3b3550"/>
+          <circle cx="421" cy="150" r="5" fill="#f0a4a8" opacity=".7"/><circle cx="459" cy="150" r="5" fill="#f0a4a8" opacity=".7"/>
+          <path d="M432 152q8 7 16 0" stroke="#8a4a40" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="tag" transform="translate(440 274)"><rect x="-50" y="-18" width="100" height="30" rx="15"/><text y="3">about me</text></g>
+      </a>
 
       <!-- ===== window: back to the street ===== -->
       <a class="obj" href="index.html" aria-label="Window: go back to the street">
         <g class="art">
-          <rect class="ring" x="40" y="80" width="260" height="280" rx="10"/>
-          <rect x="60" y="100" width="220" height="230" fill="#fff"/>
-          <rect x="72" y="112" width="196" height="206" fill="#bcd8f2"/>
-          <path d="M96 150q-10 0-9-8t10-6q2-10 14-9 10-6 18 4 10-2 11 8 8 2 7 11Z" fill="#fff" opacity=".9"/>
-          <rect x="72" y="282" width="196" height="36" fill="#4d9a6c"/>
-          <rect x="82" y="240" width="34" height="44" fill="#8dbde6"/><path d="M78 242h42l-6-16H84Z" fill="#22397f"/>
-          <rect x="122" y="246" width="34" height="38" fill="#e6eefa"/><path d="M118 248q4-18 21-20 17 2 21 20Z" fill="#22397f"/>
-          <rect x="162" y="248" width="32" height="36" fill="#eaf4d6"/><path d="M160 250q8-14 18-14t18 14Z" fill="#e2643c"/>
-          <rect x="200" y="236" width="34" height="48" fill="#eea56b"/><rect x="198" y="232" width="38" height="7" fill="#7b2f9e"/>
-          <rect x="240" y="258" width="22" height="26" fill="#f2a6c9"/><path d="M237 260l14-14 14 14Z" fill="#c53b8c"/>
-          <path d="M170 112V318M72 215H268" stroke="#fff" stroke-width="8"/>
-          <path d="M52 92Q86 160 70 330H48Z" fill="#f6cfdf"/>
-          <path d="M288 92Q254 160 270 330H292Z" fill="#f6cfdf"/>
-          <rect x="44" y="88" width="252" height="10" rx="5" fill="#a8693e"/>
+          <rect class="ring" x="590" y="50" width="240" height="232" rx="10"/>
+          <rect x="604" y="64" width="212" height="196" rx="6" fill="#fbf6ee"/>
+          <rect x="616" y="76" width="188" height="172" fill="#bcd5ef"/>
+          <path d="M650 120q-10 0-9-8t10-6q2-10 14-9 10-6 18 4 10-2 11 8 8 2 7 11Z" fill="#fffaf3"/>
+          <rect x="616" y="222" width="188" height="26" fill="#aac79b"/>
+          <rect x="624" y="186" width="30" height="38" fill="#a9b7e8"/><path d="M620 188h38l-6-14h-26Z" fill="#5a6bb0"/>
+          <rect x="660" y="192" width="30" height="32" fill="#d9d6ef"/><path d="M656 194q4-16 19-18 15 2 19 18Z" fill="#5a6bb0"/>
+          <rect x="696" y="194" width="30" height="30" fill="#cfe0bf"/><path d="M693 196l18-14 18 14Z" fill="#e0937a"/>
+          <rect x="732" y="184" width="32" height="40" fill="#f2c49e"/><rect x="730" y="180" width="36" height="6" fill="#9b86c8"/>
+          <rect x="770" y="204" width="24" height="20" fill="#f3c7d0"/><path d="M767 206l15-14 15 14Z" fill="#d98ca6"/>
+          <path d="M710 76V248M616 162H804" stroke="#fbf6ee" stroke-width="7"/>
+          <rect x="596" y="258" width="228" height="10" rx="3" fill="#e8cfa6"/>
         </g>
-        <g class="tag" transform="translate(170 64)"><rect x="-88" y="-18" width="176" height="30" rx="15"/><text y="3">back to the street</text></g>
+        <g class="tag" transform="translate(710 306)"><rect x="-88" y="-18" width="176" height="30" rx="15"/><text y="3">back to the street</text></g>
       </a>
 
-      <!-- ===== framed photo: bio ===== -->
-      <a class="obj" href="#bio" data-dialog="bio" aria-label="Framed photo: read my short bio">
+      <!-- ===== framed letter: contact ===== -->
+      <a class="obj" href="#contact" data-dialog="contact" aria-label="Framed letter: my contact info and links">
         <g class="art">
-          <rect class="ring" x="320" y="70" width="140" height="172" rx="10"/>
-          <rect x="332" y="82" width="116" height="148" fill="#22397f"/>
-          <rect x="344" y="94" width="92" height="124" fill="#fde7ef"/>
-          <path d="M360 218q0-36 30-36t30 36Z" fill="#6aa3e0"/>
-          <circle cx="390" cy="150" r="22" fill="#f5b994"/>
-          <path d="M366 150q0-30 24-30t24 30q-6-14-24-16-16 2-24 16Z" fill="#4a2e1f"/>
-          <path d="M382 156q8 6 16 0" stroke="#5a3a20" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          <circle cx="382" cy="146" r="2.2" fill="#22336e"/><circle cx="398" cy="146" r="2.2" fill="#22336e"/>
+          <rect class="ring" x="860" y="68" width="216" height="194" rx="10"/>
+          <rect x="874" y="82" width="188" height="166" rx="4" fill="#a8714e"/>
+          <rect x="888" y="96" width="160" height="138" fill="#fbf6ee"/>
+          <rect x="918" y="118" width="100" height="66" rx="3" fill="#fffaf3" stroke="#c9a07e" stroke-width="2"/>
+          <path d="M918 120l50 36 50-36" stroke="#c9a07e" stroke-width="2" fill="none"/>
+          <rect x="992" y="124" width="20" height="22" fill="#f0b9cc"/>
+          <use href="#heart" transform="translate(1002 129) scale(.3)" fill="#e07a6e"/>
+          <text x="968" y="214" text-anchor="middle" font-size="19" font-weight="600" fill="#6b4f9c">say hi</text>
         </g>
-        <g class="tag" transform="translate(390 270)"><rect x="-50" y="-18" width="100" height="30" rx="15"/><text y="3">about me</text></g>
+        <g class="tag" transform="translate(968 286)"><rect x="-58" y="-18" width="116" height="30" rx="15"/><text y="3">contact me</text></g>
       </a>
 
-      <!-- ===== skill frames ===== -->
-      <a class="obj" href="#skills" data-dialog="skills" aria-label="Row of small frames: my skills and tools">
+      <!-- ===== floating shelf: interests ===== -->
+      <a class="obj" href="#interests" data-dialog="interests" aria-label="Shelf: my interests and hobbies">
         <g class="art">
-          <rect class="ring" x="486" y="100" width="296" height="96" rx="10"/>
-          <g>
-            <rect x="498" y="112" width="60" height="72" fill="#2f7a3d"/><rect x="570" y="112" width="60" height="72" fill="#e2643c"/>
-            <rect x="642" y="112" width="60" height="72" fill="#7b2f9e"/><rect x="714" y="112" width="60" height="72" fill="#3a62b0"/>
-          </g>
-          <rect x="506" y="120" width="44" height="56" fill="#fdf6e3"/><rect x="578" y="120" width="44" height="56" fill="#fdf6e3"/>
-          <rect x="650" y="120" width="44" height="56" fill="#fdf6e3"/><rect x="722" y="120" width="44" height="56" fill="#fdf6e3"/>
-          <!-- research -->
-          <circle cx="524" cy="144" r="10" fill="none" stroke="#22336e" stroke-width="3.5"/><path d="M531 151l9 10" stroke="#22336e" stroke-width="4" stroke-linecap="round"/>
-          <!-- wireframing -->
-          <rect x="586" y="130" width="28" height="36" fill="none" stroke="#22336e" stroke-width="2.5"/>
-          <path d="M590 138h20M590 146h14M590 154h20" stroke="#22336e" stroke-width="2.5"/>
-          <!-- prototyping -->
-          <rect x="661" y="128" width="22" height="40" rx="4" fill="none" stroke="#22336e" stroke-width="2.5"/><circle cx="672" cy="162" r="2" fill="#22336e"/>
-          <path d="M666 140l6 6 6-6" stroke="#22336e" stroke-width="2" fill="none"/>
-          <!-- design tools: pen + curve -->
-          <path d="M730 164q6-30 30-30" stroke="#22336e" stroke-width="2.5" fill="none"/>
-          <circle cx="730" cy="164" r="3" fill="#22336e"/><circle cx="760" cy="134" r="3" fill="#22336e"/>
-          <path d="M736 144l8-8 4 4-8 8Z" fill="#e2463c"/>
+          <rect class="ring" x="410" y="290" width="400" height="140" rx="10"/>
+          <path d="M466 400q-20-2-18-34 2-26 18-36 16 10 18 36 2 32-18 34Z" fill="#9fd3c7"/>
+          <path d="M466 332V286M466 306l-16-12M466 298l14-14" stroke="#6f9a68" stroke-width="3" fill="none"/>
+          <ellipse cx="448" cy="292" rx="9" ry="5" fill="#86ad7c"/><ellipse cx="482" cy="282" rx="9" ry="5" fill="#86ad7c"/><ellipse cx="466" cy="280" rx="6" ry="9" fill="#86ad7c"/>
+          <rect x="510" y="318" width="30" height="82" rx="3" fill="#aac79b"/><use href="#heart" transform="translate(525 346) scale(.3)" fill="#fffaf3"/>
+          <rect x="542" y="326" width="28" height="74" rx="3" fill="#e0937a"/><path d="M548 344h16M548 382h16" stroke="#fffaf3" stroke-width="2"/>
+          <rect x="572" y="334" width="24" height="66" rx="3" fill="#efc96b"/>
+          <rect x="624" y="306" width="150" height="94" fill="#fffaf3" stroke="#e2d4bd" stroke-width="2"/>
+          <text x="699" y="332" text-anchor="middle" font-size="16" font-weight="700" fill="#5a6bb0">things I love</text>
+          <circle cx="664" cy="366" r="14" fill="#f0b9cc"/><circle cx="664" cy="366" r="6" fill="#fffaf3"/>
+          <path d="M700 352v24a6 6 0 1 1-4-5.6V354l16-4v20a6 6 0 1 1-4-5.6V356" fill="#7f9ad6"/>
+          <path d="M736 380l12-22 12 22Z" fill="#86ad7c"/>
+          <rect x="420" y="400" width="380" height="16" rx="4" fill="#b97a62"/>
+          <path d="M448 416v14h16M772 416v14h-16" stroke="#a87a58" stroke-width="5" fill="none"/>
         </g>
-        <g class="tag" transform="translate(634 222)"><rect x="-82" y="-18" width="164" height="30" rx="15"/><text y="3">skills and tools</text></g>
+        <g class="tag" transform="translate(610 270)"><rect x="-76" y="-18" width="152" height="30" rx="15"/><text y="3">what I love</text></g>
       </a>
 
-      <!-- ===== bookshelf: interests ===== -->
-      <a class="obj" href="#interests" data-dialog="interests" aria-label="Bookshelf: my interests and hobbies">
-        <g class="art">
-          <rect class="ring" x="790" y="136" width="186" height="394" rx="10"/>
-          <rect x="802" y="150" width="162" height="372" fill="#a8693e"/>
-          <rect x="814" y="162" width="138" height="352" fill="#8a5530"/>
-          <path d="M814 256H952M814 350H952M814 444H952" stroke="#a8693e" stroke-width="8"/>
-          <g>
-            <rect x="820" y="194" width="16" height="58" fill="#e2463c"/><rect x="838" y="204" width="14" height="48" fill="#f2cf45"/>
-            <rect x="854" y="188" width="18" height="64" fill="#3a62b0"/><rect x="874" y="198" width="14" height="54" fill="#f2a6c9"/>
-            <path d="M892 252l10-56 14 3-10 53Z" fill="#3d8a4a"/>
-            <circle cx="934" cy="236" r="12" fill="#ef8f3a"/><rect x="924" y="244" width="20" height="8" fill="#e2643c"/>
-          </g>
-          <g>
-            <rect x="820" y="290" width="18" height="56" fill="#7b2f9e"/><rect x="840" y="300" width="14" height="46" fill="#8dbde6"/>
-            <rect x="856" y="286" width="16" height="60" fill="#e2643c"/><rect x="874" y="296" width="18" height="50" fill="#f2cf45"/>
-            <rect x="894" y="292" width="14" height="54" fill="#3d8a4a"/>
-            <rect x="914" y="320" width="34" height="26" fill="#fff" stroke="#22336e" stroke-width="2"/>
-            <use href="#heart" transform="translate(931 326) scale(.32)" fill="#e2463c"/>
-          </g>
-          <g>
-            <rect x="820" y="380" width="44" height="18" fill="#3a62b0"/><rect x="824" y="398" width="38" height="16" fill="#f2a6c9"/>
-            <rect x="818" y="414" width="48" height="26" fill="#f2cf45"/>
-            <rect x="874" y="384" width="16" height="56" fill="#e2463c"/><rect x="892" y="390" width="14" height="50" fill="#fff"/>
-            <rect x="908" y="380" width="18" height="60" fill="#7b2f9e"/><rect x="928" y="392" width="16" height="48" fill="#3d8a4a"/>
-          </g>
-          <g>
-            <path d="M836 512h36l-4-34h-28Z" fill="#e2643c"/><path d="M854 478v-16M854 470l-10-8M854 466l10-8" stroke="#2e6a3a" stroke-width="3"/>
-            <rect x="896" y="472" width="48" height="40" rx="6" fill="#fdf6e3" stroke="#22336e" stroke-width="2"/>
-            <circle cx="920" cy="492" r="10" fill="none" stroke="#22336e" stroke-width="2"/>
-          </g>
-          <path d="M836 150q8-30 22-30t20 30Z" fill="#3d8a4a"/><rect x="850" y="138" width="18" height="12" fill="#e2643c"/>
-        </g>
-        <g class="tag" transform="translate(883 112)"><rect x="-76" y="-18" width="152" height="30" rx="15"/><text y="3">what I love</text></g>
-      </a>
-
-      <!-- ===== mailbox: contact ===== -->
-      <a class="obj" href="#contact" data-dialog="contact" aria-label="Mailbox: my contact info and links">
-        <g class="art">
-          <rect class="ring" x="960" y="376" width="72" height="168" rx="10"/>
-          <rect x="992" y="446" width="10" height="92" fill="#8a5530"/>
-          <path d="M968 452v-34q0-28 29-28t29 28v34Z" fill="#3a62b0"/>
-          <rect x="976" y="412" width="40" height="14" fill="#fff" transform="rotate(-8 996 418)"/>
-          <path d="M978 414l18 8 18-10" stroke="#e2463c" stroke-width="2" fill="none"/>
-          <path d="M1026 400v-28h14v10h-10" fill="#e2463c" stroke="#e2463c" stroke-width="4" stroke-linejoin="round"/>
-        </g>
-        <g class="tag" transform="translate(996 352)"><rect x="-44" y="-18" width="88" height="30" rx="15"/><text y="3">say hi</text></g>
-      </a>
-
-      <!-- desk with gingham cloth -->
-      <g>
-        <path d="M384 470V548M736 470V548" stroke="#8a5530" stroke-width="12"/>
-        <path d="M356 404H764L774 476Q560 492 346 476Z" fill="#e4ecf8"/>
-        <rect x="356" y="398" width="408" height="10" fill="#6aa3e0"/>
-      </g>
-
-      <!-- mug + lamp (cozy details) -->
+      <!-- chairs -->
       <g aria-hidden="true">
-        <path d="M676 370h30v28q0 6-6 6h-18q-6 0-6-6Z" fill="#f2cf45"/>
-        <path d="M706 378q12 0 12 9t-12 9" stroke="#f2cf45" stroke-width="5" fill="none"/>
-        <use href="#heart" transform="translate(691 380) scale(.3)" fill="#e2463c"/>
-        <path class="steam" d="M686 362q-6-8 0-14t0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path class="steam d" d="M698 362q-6-8 0-14t0-14" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <rect x="724" y="392" width="34" height="8" rx="3" fill="#22397f"/>
-        <path d="M741 392V318" stroke="#22397f" stroke-width="5"/>
-        <path d="M716 326l14-38h22l14 38Z" fill="#3d8a4a"/>
-        <ellipse cx="741" cy="330" rx="18" ry="5" fill="#f7d58b" opacity=".9"/>
+        <path d="M60 650v96M190 650v96" stroke="#c9a07e" stroke-width="8" stroke-linecap="round"/>
+        <rect x="28" y="500" width="176" height="114" rx="24" fill="#b3bd74"/>
+        <rect x="18" y="604" width="206" height="52" rx="16" fill="#f0b9cc"/>
+        <path d="M18 622H224M18 640H224M60 604v52M100 604v52M140 604v52M180 604v52" stroke="#e48fa4" stroke-width="2.5" opacity=".7"/>
+
+        <path d="M1010 650v96M1140 650v96" stroke="#c9a07e" stroke-width="8" stroke-linecap="round"/>
+        <rect x="996" y="500" width="176" height="114" rx="24" fill="#b3bd74"/>
+        <rect x="976" y="604" width="206" height="52" rx="16" fill="#9fd3c7"/>
+        <use href="#daisy" x="1000" y="630"/><use href="#daisy" x="1034" y="618"/><use href="#daisy" x="1066" y="640"/>
+        <use href="#daisy" x="1098" y="622"/><use href="#daisy" x="1132" y="640"/><use href="#daisy" x="1160" y="620"/>
+
+        <path d="M520 560V494q0-30 30-30h100q30 0 30 30v66Z" fill="#d79a63"/>
+        <rect x="572" y="482" width="56" height="12" rx="6" fill="#f6e6c8"/>
       </g>
 
-      <!-- ===== clipboard: résumé ===== -->
-      <a class="obj" href="#resume" data-dialog="resume" aria-label="Clipboard: view or download my résumé">
-        <g class="art">
-          <rect class="ring" x="378" y="300" width="88" height="112" rx="10"/>
-          <rect x="388" y="318" width="68" height="84" rx="5" fill="#b5835a" transform="rotate(-6 422 360)"/>
-          <rect x="396" y="328" width="52" height="66" fill="#fff" transform="rotate(-6 422 360)"/>
-          <rect x="408" y="312" width="28" height="12" rx="3" fill="#9aa3b5" transform="rotate(-6 422 360)"/>
-          <g transform="rotate(-6 422 360)" stroke="#8fb2e0" stroke-width="2.5">
-            <path d="M402 350h40M402 360h32M402 370h40M402 380h24"/>
-          </g>
-          <text x="420" y="345" font-size="9" font-weight="700" fill="#22336e" text-anchor="middle" transform="rotate(-6 422 360)">résumé</text>
+      <!-- napping cat on the daisy cushion -->
+      <g aria-hidden="true">
+        <g class="breathe">
+          <path d="M1036 600q-30 6-28-10 2-12 18-6" stroke="#eda36a" stroke-width="9" fill="none" stroke-linecap="round"/>
+          <ellipse cx="1080" cy="592" rx="50" ry="20" fill="#eda36a"/>
+          <path d="M1062 586q10-6 20 0M1076 598q10-6 20 0" stroke="#d98f55" stroke-width="3" fill="none"/>
         </g>
-        <g class="tag" transform="translate(422 282)"><rect x="-46" y="-18" width="92" height="30" rx="15"/><text y="3">résumé</text></g>
+        <circle cx="1132" cy="586" r="17" fill="#eda36a"/>
+        <path d="M1118 576l2-15 10 10ZM1146 576l-2-15-10 10Z" fill="#eda36a"/>
+        <path d="M1124 588q4 3 8 0M1136 588q4 3 8 0" stroke="#6b4a38" stroke-width="2" fill="none"/>
+        <text class="zzz" x="1154" y="562" font-size="18" font-weight="700" fill="#5a6bb0">z</text>
+      </g>
+
+      <!-- round wooden table -->
+      <g aria-hidden="true">
+        <rect x="470" y="650" width="260" height="110" fill="#d99c66"/>
+        <path d="M496 650v110M522 650v110M548 650v110M574 650v110M600 650v110M626 650v110M652 650v110M678 650v110M704 650v110" stroke="#c98f5c" stroke-width="2"/>
+        <ellipse cx="600" cy="622" rx="384" ry="80" fill="#c98f5c"/>
+        <ellipse cx="600" cy="610" rx="384" ry="80" fill="#e5b07a"/>
+      </g>
+
+      <!-- mug, latte, plant, spoon (cozy details) -->
+      <g aria-hidden="true">
+        <path class="steam" d="M500 524q-6-8 0-14t0-14" stroke="#fffaf3" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path class="steam d" d="M514 524q-6-8 0-14t0-14" stroke="#fffaf3" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="507" cy="584" rx="40" ry="9" fill="#f0b9cc"/>
+        <path d="M480 532h54v40q0 10-10 10h-34q-10 0-10-10Z" fill="#e07a6e"/>
+        <path d="M534 542q16 0 16 12t-16 12" stroke="#e07a6e" stroke-width="6" fill="none"/>
+        <use href="#heart" transform="translate(507 546) scale(.5)" fill="#fffaf3"/>
+        <ellipse cx="560" cy="664" rx="44" ry="9" fill="#9fd3c7"/>
+        <path d="M532 614h56l-4 44q-1 6-7 6h-34q-6 0-7-6Z" fill="#c98f5c"/>
+        <path d="M533 614h54l-1 16h-52Z" fill="#f3e4cf"/>
+        <circle cx="552" cy="618" r="2" fill="#c98f5c"/><circle cx="566" cy="620" r="2" fill="#c98f5c"/>
+        <path d="M410 676l34-44" stroke="#a87a58" stroke-width="5" stroke-linecap="round"/><ellipse cx="448" cy="626" rx="6" ry="9" fill="#a87a58" transform="rotate(38 448 626)"/>
+        <path d="M880 600h44l-6 34h-32Z" fill="#e0937a"/>
+        <path d="M902 600v-30M902 584l-14-12M902 578l14-14" stroke="#6f9a68" stroke-width="3" fill="none"/>
+        <ellipse cx="886" cy="570" rx="10" ry="6" fill="#86ad7c"/><ellipse cx="918" cy="562" rx="10" ry="6" fill="#86ad7c"/><ellipse cx="902" cy="560" rx="7" ry="10" fill="#86ad7c"/>
+      </g>
+
+      <!-- ===== paper on the table: résumé ===== -->
+      <a class="obj" href="#resume" data-dialog="resume" aria-label="Paper on the table: view or download my résumé">
+        <g class="art">
+          <rect class="ring" x="232" y="540" width="186" height="134" rx="10"/>
+          <g transform="rotate(-10 325 606)">
+            <rect x="256" y="560" width="140" height="94" fill="#fffaf3" stroke="#e2d4bd" stroke-width="2"/>
+            <text x="270" y="584" font-size="16" font-weight="700" fill="#5a6bb0">résumé</text>
+            <rect x="270" y="594" width="44" height="40" fill="#bcd5ef"/>
+            <path d="M324 598h58M324 608h48M324 618h58M324 628h40M270 644h112" stroke="#c9c2d8" stroke-width="3"/>
+          </g>
+        </g>
+        <g class="tag" transform="translate(325 520)"><rect x="-46" y="-18" width="92" height="30" rx="15"/><text y="3">résumé</text></g>
       </a>
 
       <!-- ===== laptop: Sports Excitement ===== -->
       <a class="obj" href="#now" data-dialog="now" aria-label="Laptop: my current work as a UI/UX intern at Sports Excitement">
         <g class="art">
-          <rect class="ring" x="486" y="296" width="172" height="116" rx="10"/>
-          <rect x="506" y="308" width="132" height="86" rx="6" fill="#22397f"/>
-          <rect x="514" y="316" width="116" height="70" fill="#dfe9f5"/>
-          <rect x="522" y="324" width="60" height="38" fill="#4d9a6c"/>
-          <path d="M552 324v38M522 343h60" stroke="#fff" stroke-width="1.6"/><circle cx="552" cy="343" r="7" fill="none" stroke="#fff" stroke-width="1.6"/>
-          <rect x="590" y="326" width="32" height="6" fill="#3a62b0"/><rect x="590" y="338" width="24" height="6" fill="#8fb2e0"/>
-          <rect x="590" y="350" width="28" height="6" fill="#8fb2e0"/>
-          <rect x="522" y="370" width="40" height="9" rx="4" fill="#e2643c"/>
-          <path d="M494 394h156l-8 10H502Z" fill="#9aa3b5"/>
+          <rect class="ring" x="630" y="454" width="232" height="152" rx="10"/>
+          <rect x="652" y="466" width="188" height="118" rx="8" fill="#5a6bb0"/>
+          <rect x="662" y="476" width="168" height="98" fill="#e8eefa"/>
+          <rect x="672" y="486" width="80" height="54" fill="#9cc79a"/>
+          <path d="M712 486v54M672 513h80" stroke="#fffaf3" stroke-width="1.6"/><circle cx="712" cy="513" r="9" fill="none" stroke="#fffaf3" stroke-width="1.6"/>
+          <rect x="762" y="488" width="56" height="8" rx="4" fill="#7f9ad6"/><rect x="762" y="502" width="40" height="8" rx="4" fill="#bcd5ef"/>
+          <rect x="762" y="516" width="48" height="8" rx="4" fill="#bcd5ef"/>
+          <rect x="672" y="550" width="56" height="12" rx="6" fill="#e0937a"/>
+          <path d="M636 584h220l-14 16H650Z" fill="#b8bccb"/>
         </g>
-        <g class="tag" transform="translate(572 276)"><rect x="-82" y="-18" width="164" height="30" rx="15"/><text y="3">what I'm doing now</text></g>
+        <g class="tag" transform="translate(746 434)"><rect x="-82" y="-18" width="164" height="30" rx="15"/><text y="3">what I'm doing now</text></g>
       </a>
     </svg>
   </header>
