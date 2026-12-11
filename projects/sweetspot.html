@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site.css?v=3">
+  <link rel="stylesheet" href="../assets/site.css?v=4">
 </head>
 <body style="--c:#7b2f9e">
   <a class="skip-link" href="#content">Skip to the case study</a>
@@ -122,16 +122,17 @@
   <footer class="site-footer">© Lydia</footer>
 
   <script>
-    // Scrollspy: mark the TOC link for the section in view.
+    // Scrollspy: highlight the last section whose top has passed 35% of the viewport.
     const links = [...document.querySelectorAll('.cs-toc a')];
-    const spy = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (!e.isIntersecting) return;
-        links.forEach(a => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id));
-      });
-    }, { rootMargin: '-30% 0px -60% 0px' });
-    links.forEach(a => spy.observe(document.querySelector(a.hash)));
-    links[0].setAttribute('aria-current', 'true');
+    const secs = links.map(a => document.querySelector(a.hash));
+    const spy = () => {
+      const line = innerHeight * .35;
+      let k = 0;
+      secs.forEach((s, j) => { if (s.getBoundingClientRect().top <= line) k = j; });
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) k = secs.length - 1;
+      links.forEach((a, j) => a.toggleAttribute('aria-current', j === k));
+    };
+    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
 
     // Decisions carousel.
     const slides = [...document.querySelectorAll('.cs-slide')];
