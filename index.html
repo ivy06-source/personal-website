@@ -11,12 +11,8 @@
   <link rel="stylesheet" href="assets/site.css?v=7">
   <style>
 
-    /* ---------- Loader: a fairy writes the name in sparkle dust ---------- */
-    .loader {
-      position: fixed; inset: 0; z-index: 200; cursor: pointer;
-      background: radial-gradient(120% 90% at 50% 40%, #2c2a5a 0%, #1b1a3a 55%, #121127 100%);
-      transition: opacity .7s ease, visibility .7s;
-    }
+    /* ---------- Loader: a koi pond; a ripple opens onto the page ---------- */
+    .loader { position: fixed; inset: 0; z-index: 200; cursor: pointer; background: #0d3640; transition: opacity .5s ease, visibility .5s; }
     .loader canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .loader.done { opacity: 0; visibility: hidden; }
 
@@ -164,109 +160,173 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Loader: once per visit, a fairy flies in, writes "Lydia" in sparkle dust, and the dust settles into the page.
+    // Loader: once per visit, koi swim through a pond, "Lydia" ripples onto the water, and a widening ripple opens onto the page.
     const loader = document.getElementById("loader");
+    const hero = document.querySelector(".hero");
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const seen = sessionStorage.getItem("seenLoader");
     let revealed = false;
     const reveal = () => {
       if (revealed) return; revealed = true;
-      loader.classList.add("done"); document.querySelector(".hero").classList.add("in");
+      hero.classList.add("in"); loader.classList.add("done");
+      setTimeout(() => loader.remove(), 600);
     };
-    if (reduce || seen) { loader.remove(); reveal(); }
-    else { sessionStorage.setItem("seenLoader", "1"); fairyIntro(); }
+    if (reduce || seen) { loader.remove(); hero.classList.add("in"); revealed = true; }
+    else { sessionStorage.setItem("seenLoader", "1"); koiPond(); }
 
-    function fairyIntro() {
+    function koiPond() {
       const cv = loader.querySelector("canvas"), ctx = cv.getContext("2d");
       const dpr = Math.min(devicePixelRatio || 1, 2);
-      let W, H;
-      const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-      size();
-      const COLORS = ["#ffe9a8", "#ffd1ec", "#cfe0ff", "#fff6d6", "#e8d4ff"];
-      const pick = a => a[Math.random() * a.length | 0];
-      const ease = t => 1 - Math.pow(1 - t, 3);
+      const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       loader.addEventListener("click", reveal);
       addEventListener("keydown", reveal, { once: true });
 
-      // Wait briefly for the rounded font so the name is drawn in it, then sample the letter shapes.
-      Promise.race([document.fonts.load('700 100px "Quicksand"'), new Promise(r => setTimeout(r, 600))]).then(start);
+      const S = Math.min(W, H) / 900 + .45;                 // koi scale for the screen size
+      const DROP = 650, OPEN = 2300, END = 3300;
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      const clamp = t => Math.max(0, Math.min(1, t));
 
-      function start() {
-        const fs = Math.min(W * .22, 170);
-        const off = document.createElement("canvas"), o = off.getContext("2d");
-        off.width = W; off.height = H;
+      // Three koi, each on a gentle curve across the pond (cubic bezier, seconds → 0..1).
+      const bez = (p, u) => { const v = 1 - u; return { x: v*v*v*p[0][0] + 3*v*v*u*p[1][0] + 3*v*u*u*p[2][0] + u*u*u*p[3][0], y: v*v*v*p[0][1] + 3*v*v*u*p[1][1] + 3*v*u*u*p[2][1] + u*u*u*p[3][1] }; };
+      const koi = [
+        { path: [[-.15, .78], [.25, .95], [.45, .35], [1.15, .45]], dur: 3600, len: 150, body: "#fbf3e6", spots: ["#e8542a", "#f08a3c"], seed: 1 },
+        { path: [[1.15, .2], [.7, .02], [.45, .6], [-.15, .7]], dur: 3900, len: 125, body: "#f4762f", spots: ["#fbf3e6", "#1d1d1f"], seed: 2 },
+        { path: [[.3, 1.15], [.15, .55], [.85, .55], [.72, -.15]], dur: 3400, len: 105, body: "#f6c14a", spots: ["#fbf3e6"], seed: 3 },
+      ].map(k => ({ ...k, path: k.path.map(([x, y]) => [x * W, y * H]) }));
+
+      const pads = [[.12, .2, 46, true], [.86, .76, 58, false], [.8, .14, 34, false], [.2, .86, 38, false]].map(([x, y, r, bloom], i) => ({ x: x * W, y: y * H, r: r * S, bloom, rot: i * 1.7 }));
+      const rings = [{ x: cx, y: cy, born: DROP }, { x: cx, y: cy, born: DROP + 260 }, { x: cx, y: cy, born: DROP + 560 }];
+
+      let word = null;
+      Promise.race([document.fonts.load('700 100px "Quicksand"'), new Promise(r => setTimeout(r, 500))]).then(() => {
+        const fs = Math.min(W * .2, 150), off = document.createElement("canvas"), o = off.getContext("2d");
+        off.width = Math.ceil(fs * 4) * dpr; off.height = Math.ceil(fs * 1.6) * dpr; o.scale(dpr, dpr);
         o.font = `700 ${fs}px "Quicksand", "Inter", sans-serif`; o.textAlign = "center"; o.textBaseline = "middle";
-        o.fillText("Lydia", W / 2, H / 2);
-        const img = o.getImageData(0, 0, W, H).data, step = W < 600 ? 4 : 5, pts = [];
-        for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (img[(y * W + x) * 4 + 3] > 128) pts.push({ x: x + (Math.random() - .5) * step, y: y + (Math.random() - .5) * step });
-        pts.sort((a, b) => a.x - b.x);
-        const left = pts.length ? pts[0].x : W * .3, right = pts.length ? pts[pts.length - 1].x : W * .7, mid = H / 2;
+        o.fillStyle = "#fbf3e6"; o.fillText("Lydia", fs * 2, fs * .8);
+        word = { img: off, w: fs * 4, h: fs * 1.6 };
+      });
 
-        // Fairy path: swoop in, glide across the name while writing it, then zip away.
-        const T1 = 700, T2 = 1600, T3 = 2200, SETTLE = 2350, END = 3200;
-        const fairyAt = t => {
-          if (t < T1) { const k = ease(t / T1), a = { x: -40, y: H * .8 }, c = { x: W * .25, y: H * .1 }, b = { x: left - 30, y: mid };
-            return { x: (1 - k) ** 2 * a.x + 2 * (1 - k) * k * c.x + k * k * b.x, y: (1 - k) ** 2 * a.y + 2 * (1 - k) * k * c.y + k * k * b.y }; }
-          if (t < T2) { const k = (t - T1) / (T2 - T1); return { x: left - 30 + k * (right - left + 60), y: mid + Math.sin(k * Math.PI * 6) * fs * .3 }; }
-          const k = ease(Math.min(1, (t - T2) / (T3 - T2)));
-          return { x: right + 30 + k * (W + 80 - right), y: mid - k * (mid + 80) };
-        };
-
-        const dust = [], letters = []; let next = 0, t0 = performance.now(), last = t0;
-        function frame(now) {
-          const t = now - t0, dt = Math.min(50, now - last) / 1000; last = now;
-          ctx.clearRect(0, 0, W, H);
-          ctx.globalCompositeOperation = "lighter";
-          const f = fairyAt(t), flying = t < T3;
-
-          // Trail of falling sparkles behind the fairy.
-          if (flying) for (let i = 0; i < 3; i++) dust.push({ x: f.x, y: f.y, vx: (Math.random() - .5) * 40, vy: (Math.random() - .7) * 40, life: 1, decay: .7 + Math.random() * .6, r: .8 + Math.random() * 1.8, c: pick(COLORS) });
-
-          // While gliding across, each point of the name is released from the fairy as she passes it.
-          while (next < pts.length && t >= T1 && pts[next].x <= f.x) {
-            const p = pts[next++]; letters.push({ sx: f.x, sy: f.y, x: f.x, y: f.y, tx: p.x, ty: p.y, born: t, vy: 0, a: 1, r: 1 + Math.random() * 1.3, c: pick(COLORS), ph: Math.random() * 6 });
-          }
-          if (t >= T2) while (next < pts.length) { const p = pts[next++]; letters.push({ sx: p.x, sy: p.y, x: p.x, y: p.y, tx: p.x, ty: p.y, born: t, vy: 0, a: 1, r: 1.2, c: pick(COLORS), ph: Math.random() * 6 }); }
-
-          for (let i = dust.length - 1; i >= 0; i--) {
-            const d = dust[i]; d.vy += 60 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.life -= d.decay * dt;
-            if (d.life <= 0) { dust.splice(i, 1); continue; }
-            spark(d.x, d.y, d.r, d.c, d.life);
-          }
-          for (const p of letters) {
-            if (t < SETTLE) { const k = ease(Math.min(1, (t - p.born) / 380)); p.x = p.sx + (p.tx - p.sx) * k; p.y = p.sy + (p.ty - p.sy) * k; }
-            else { p.vy += (40 + p.r * 30) * dt; p.y += p.vy * dt; p.x += Math.sin(t / 300 + p.ph) * .3; p.a = Math.max(0, p.a - .9 * dt); }
-            spark(p.x, p.y, p.r, p.c, p.a * (.65 + .35 * Math.sin(t / 120 + p.ph)));
-          }
-          if (flying) drawFairy(f, t);
-          ctx.globalCompositeOperation = "source-over";
-
-          if (t >= SETTLE) reveal();
-          if (t < END && !(revealed && t < SETTLE)) requestAnimationFrame(frame); else if (t >= END) loader.remove();
+      function water(t) {
+        const g = ctx.createRadialGradient(cx, cy * .8, 0, cx, cy, Math.hypot(cx, cy));
+        g.addColorStop(0, "#1a5a63"); g.addColorStop(.6, "#0f3f49"); g.addColorStop(1, "#0a2c35");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        // drifting light on the water
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < 6; i++) {
+          const x = (i * 0.21 + t / 9000) % 1.2 * W - .1 * W, y = (Math.sin(i * 2.3) * .5 + .5) * H, r = (120 + i * 30) * S;
+          const l = ctx.createRadialGradient(x, y, 0, x, y, r);
+          l.addColorStop(0, "rgba(120,200,200,.07)"); l.addColorStop(1, "rgba(120,200,200,0)");
+          ctx.fillStyle = l; ctx.fillRect(x - r, y - r, r * 2, r * 2);
         }
-        requestAnimationFrame(frame);
-        loader.addEventListener("transitionend", () => loader.remove(), { once: true });
+        ctx.globalCompositeOperation = "source-over";
       }
 
-      function spark(x, y, r, c, a) {
-        if (a <= 0) return;
-        ctx.globalAlpha = a; ctx.fillStyle = c;
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
-        if (r > 1.9) { ctx.globalAlpha = a * .6; ctx.fillRect(x - r * 2.5, y - .4, r * 5, .8); ctx.fillRect(x - .4, y - r * 2.5, .8, r * 5); }
+      function drawKoi(k, t) {
+        const N = 14, len = k.len * S, at = u => bez(k.path, u), u0 = t / k.dur, du = (len / N) / 1400 * (1600 / k.dur) * 1.6;
+        const spine = [];
+        for (let i = 0; i <= N; i++) {
+          const p = at(u0 - i * du), q = at(u0 - i * du + .001), ang = Math.atan2(q.y - p.y, q.x - p.x);
+          const wig = Math.sin(t / 140 + k.seed - i * .55) * (i / N) * 7 * S;        // tail sways as it swims
+          spine.push({ x: p.x - Math.sin(ang) * wig, y: p.y + Math.cos(ang) * wig, ang });
+        }
+        const width = i => (i < 3 ? .55 + i * .15 : 1 - Math.pow((i - 3) / (N - 3), 1.4) * .85) * len * .13;
+        const outline = () => {
+          ctx.beginPath();
+          spine.forEach((p, i) => { const w = width(i); ctx.lineTo(p.x + Math.cos(p.ang + 1.57) * w, p.y + Math.sin(p.ang + 1.57) * w); });
+          for (let i = N; i >= 0; i--) { const p = spine[i], w = width(i); ctx.lineTo(p.x - Math.cos(p.ang + 1.57) * w, p.y - Math.sin(p.ang + 1.57) * w); }
+          ctx.closePath();
+        };
+        // shadow on the pond floor
+        ctx.save(); ctx.translate(10 * S, 14 * S); ctx.fillStyle = "rgba(0,20,25,.28)"; outline(); ctx.fill(); ctx.restore();
+        // fins
+        const tail = spine[N], fin = Math.sin(t / 140 + k.seed) * .35;
+        ctx.fillStyle = k.body; ctx.globalAlpha = .75;
+        for (const s of [-1, 1]) {
+          ctx.beginPath(); ctx.ellipse(tail.x - Math.cos(tail.ang + s * .5 + fin) * len * .1, tail.y - Math.sin(tail.ang + s * .5 + fin) * len * .1, len * .13, len * .05, tail.ang + s * .5 + fin, 0, 7); ctx.fill();
+          const h = spine[3];
+          ctx.beginPath(); ctx.ellipse(h.x + Math.cos(h.ang + s * 1.9) * len * .13, h.y + Math.sin(h.ang + s * 1.9) * len * .13, len * .08, len * .035, h.ang + s * 2.3 + fin * s, 0, 7); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        // body with patches
+        ctx.save(); outline(); ctx.fillStyle = k.body; ctx.fill(); ctx.clip();
+        k.spots.forEach((c, j) => {
+          for (let m = 0; m < 2; m++) {
+            const p = spine[(2 + j * 4 + m * 5) % (N - 2)];
+            ctx.fillStyle = c; ctx.beginPath();
+            ctx.ellipse(p.x + Math.cos(p.ang + 1.57) * (m ? -1 : 1) * len * .04, p.y + Math.sin(p.ang + 1.57) * (m ? -1 : 1) * len * .04, len * .13, len * .08, p.ang + j, 0, 7); ctx.fill();
+          }
+        });
+        ctx.restore();
+        // eyes
+        ctx.fillStyle = "#14171a";
+        const h = spine[1];
+        for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(h.x + Math.cos(h.ang + s * 1.3) * len * .055, h.y + Math.sin(h.ang + s * 1.3) * len * .055, 1.6 * S, 0, 7); ctx.fill(); }
+      }
+
+      function drawPad(p, t) {
+        const bob = Math.sin(t / 700 + p.rot) * 2;
+        ctx.save(); ctx.translate(p.x, p.y + bob); ctx.rotate(p.rot + t / 9000);
+        ctx.fillStyle = "rgba(0,20,25,.25)"; ctx.beginPath(); ctx.arc(6, 8, p.r, 0, 7); ctx.fill();
+        ctx.fillStyle = "#3f8a55"; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, p.r, .25, Math.PI * 2 - .05); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(170,220,150,.35)"; ctx.lineWidth = 1.2;
+        for (let i = 1; i < 7; i++) { ctx.beginPath(); ctx.moveTo(0, 0); const a = .25 + i * .85; ctx.lineTo(Math.cos(a) * p.r * .85, Math.sin(a) * p.r * .85); ctx.stroke(); }
+        if (p.bloom) {
+          for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; ctx.fillStyle = i % 2 ? "#f7b8cf" : "#fcd8e5"; ctx.beginPath(); ctx.ellipse(Math.cos(a) * p.r * .22, Math.sin(a) * p.r * .22, p.r * .3, p.r * .12, a, 0, 7); ctx.fill(); }
+          ctx.fillStyle = "#f6c94a"; ctx.beginPath(); ctx.arc(0, 0, p.r * .1, 0, 7); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawWord(t) {
+        if (!word || t < DROP + 150) return;
+        const k = clamp((t - DROP - 150) / 700), wob = (1 - k) * 10 + 1.2;    // wobbles like a reflection, then settles
+        ctx.globalAlpha = ease(k) * .95;
+        const x0 = cx - word.w / 2, y0 = cy - word.h / 2, band = 3;
+        for (let y = 0; y < word.h; y += band) {
+          const dx = Math.sin(y / 9 + t / 110) * wob;
+          ctx.drawImage(word.img, 0, y * dpr, word.img.width, band * dpr, x0 + dx, y0 + y, word.w, band);
+        }
         ctx.globalAlpha = 1;
       }
-      function drawFairy(f, t) {
-        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 34);
-        g.addColorStop(0, "rgba(255,247,214,.95)"); g.addColorStop(.25, "rgba(255,210,236,.45)"); g.addColorStop(1, "rgba(255,210,236,0)");
-        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, 34, 0, 7); ctx.fill();
-        const flap = .35 + .65 * Math.abs(Math.sin(t / 45));
-        ctx.fillStyle = "rgba(207,224,255,.55)";
-        for (const s of [-1, 1]) {
-          ctx.beginPath(); ctx.ellipse(f.x + s * 7, f.y - 6, 9 * flap, 5, s * -.6, 0, 7); ctx.fill();
-          ctx.beginPath(); ctx.ellipse(f.x + s * 5, f.y + 2, 6 * flap, 3.5, s * .5, 0, 7); ctx.fill();
+
+      function drawRings(t) {
+        ctx.lineWidth = 1.5 * S;
+        for (const r of rings) {
+          const a = t - r.born; if (a < 0) continue;
+          const rad = a * .32 * S, alpha = Math.max(0, .55 - a / 2600);
+          if (alpha <= 0) continue;
+          ctx.strokeStyle = `rgba(220,245,240,${alpha})`;
+          ctx.beginPath(); ctx.ellipse(r.x, r.y, rad, rad * .9, 0, 0, 7); ctx.stroke();
         }
-        ctx.fillStyle = "#fffbe8"; ctx.beginPath(); ctx.arc(f.x, f.y, 3.2, 0, 7); ctx.fill();
+        // the falling drop
+        if (t > DROP - 250 && t < DROP) { const k = (t - DROP + 250) / 250; ctx.fillStyle = "rgba(230,250,248,.9)"; ctx.beginPath(); ctx.arc(cx, cy - (1 - k) * 30, 3 * S * (1 - k * .5), 0, 7); ctx.fill(); }
       }
+
+      const t0 = performance.now();
+      function frame(now) {
+        if (revealed) return;
+        const t = now - t0;
+        loader.style.background = "transparent";
+        water(t);
+        koi.forEach(k => drawKoi(k, t));
+        drawRings(t);
+        drawWord(t);
+        pads.forEach(p => drawPad(p, t));
+
+        // The last ripple widens into a hole that opens onto the page.
+        if (t >= OPEN) {
+          if (!hero.classList.contains("in")) hero.classList.add("in");
+          const k = ease(clamp((t - OPEN) / (END - OPEN))), r = k * Math.hypot(cx, cy) * 1.05;
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = `rgba(220,245,240,${.8 * (1 - k)})`; ctx.lineWidth = 3 * S;
+          ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, 7); ctx.stroke();
+        }
+        if (t < END) requestAnimationFrame(frame); else { revealed = true; loader.remove(); }
+      }
+      requestAnimationFrame(frame);
     }
 
     // Project cards rise in as they scroll into view.
