@@ -7,8 +7,10 @@
   <meta name="description" content="Lydia, a UI/UX designer in Boston designing the connections communities need.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=9">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css?v=11">
   <style>
 
     /* ---------- Loader: a fairy writes the name in sparkle dust ---------- */
@@ -25,7 +27,7 @@
     .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
     .hero h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4.4vw, 4.1rem); line-height: 1.18; letter-spacing: -.02em; }
     .hero h1 .line { display: flex; align-items: center; flex-wrap: wrap; column-gap: .25em; }
-    .hero h1 .soft { color: #bf7f87; }
+    .hero h1 .soft { color: #a3a3a3; }
     /* Greeting types itself out in different languages */
     .hello { display: inline-flex; align-items: center; }
     .greet { display: inline-flex; align-items: center; color: var(--blue); font-weight: 700; }
@@ -112,28 +114,28 @@
       <ul class="grid">
         <li class="rise">
           <a href="projects/karp.html">
-            <div class="shot" style="--c:#22397f"><img class="contain" src="assets/img/karp.png" alt=""></div>
+            <div class="shot" style="--c:#8f1d2c"><img class="contain" src="assets/img/karp.png" alt=""></div>
             <h2>Karp</h2>
             <p>Making it easy and rewarding to give back, for volunteers, organizations, and vendors.</p>
           </a>
         </li>
         <li class="rise">
           <a href="projects/fenway-health.html">
-            <div class="shot" style="--c:#3a62b0"><img class="contain" src="assets/img/fenway-health.png" alt=""></div>
+            <div class="shot" style="--c:#c4162f"><img class="contain" src="assets/img/fenway-health.png" alt=""></div>
             <h2>Fenway Health</h2>
             <p>One vetted database, so every patient gets the same quality of help.</p>
           </a>
         </li>
         <li class="rise">
           <a href="projects/securing-safe-food.html">
-            <div class="shot" style="--c:#2f7a3d"><span class="word" aria-hidden="true">Securing Safe Food</span></div>
+            <div class="shot" style="--c:#d6404a"><span class="word" aria-hidden="true">Securing Safe Food</span></div>
             <h2>Securing Safe Food</h2>
             <p>Allergen-free food, from manufacturers to pantries.</p>
           </a>
         </li>
         <li class="rise">
           <a href="projects/sweetspot.html">
-            <div class="shot" style="--c:#7b2f9e"><img src="assets/img/sweetspot.jpg" alt=""></div>
+            <div class="shot" style="--c:#a3192b"><img class="contain" src="assets/img/sweetspot.jpg" alt=""></div>
             <h2>sweetspot</h2>
             <p>A quiet way for solo studiers to say “you can sit here.”</p>
           </a>
@@ -184,13 +186,13 @@
       addEventListener("keydown", reveal, { once: true });
 
       // Wait briefly for the rounded font so the name is drawn in it, then sample the letter shapes.
-      Promise.race([document.fonts.load('700 100px "Quicksand"'), new Promise(r => setTimeout(r, 600))]).then(start);
+      Promise.race([document.fonts.load('700 100px "Satoshi"'), new Promise(r => setTimeout(r, 600))]).then(start);
 
       function start() {
         const fs = Math.min(W * .22, 170);
         const off = document.createElement("canvas"), o = off.getContext("2d");
         off.width = W; off.height = H;
-        o.font = `700 ${fs}px "Quicksand", "Inter", sans-serif`; o.textAlign = "center"; o.textBaseline = "middle";
+        o.font = `700 ${fs}px "Satoshi", system-ui, sans-serif`; o.textAlign = "center"; o.textBaseline = "middle";
         o.fillText("Lydia", W / 2, H / 2);
         const img = o.getImageData(0, 0, W, H).data, step = W < 600 ? 4 : 5, pts = [];
         for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (img[(y * W + x) * 4 + 3] > 128) pts.push({ x: x + (Math.random() - .5) * step, y: y + (Math.random() - .5) * step });
