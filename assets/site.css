@@ -1,12 +1,12 @@
 /* Shared styles for every page. Clean, flat, and calm. Text colors meet WCAG AA. */
 :root {
-  --bg: #fbf5f3;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --cream: #fbf5f3;
+  --cream: #ffffff;
   --ink: #3b0f17;          /* primary text: deep wine */
   --ink-soft: #7d4650;     /* secondary text */
   --line: #eedad5;
-  --nav-bg: rgba(251, 245, 243, .88);
+  --nav-bg: rgba(255, 255, 255, .88);
   --navy: #8f1d2c;
   --blue: #c4162f;  /* accent: crimson */
   --green: #2f7a3d;
@@ -144,7 +144,7 @@ img, svg { max-width: 100%; }
 }
 
 /* ---------- Shared: new-design building blocks ---------- */
-:root { --bg: #fbf5f3; --nav-bg: rgba(251, 245, 243, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Quicksand", "Inter", sans-serif; }
+:root { --bg: #ffffff; --nav-bg: rgba(255, 255, 255, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Quicksand", "Inter", sans-serif; }
 body { background: var(--bg); }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
 .socials { display: inline-flex; gap: .55em; margin-left: .3em; }
