@@ -144,7 +144,7 @@ img, svg { max-width: 100%; }
 }
 
 /* ---------- Shared: new-design building blocks ---------- */
-:root { --bg: #f9f9f9; --nav-bg: rgba(249, 249, 249, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Big Shoulders Display", "Inter", sans-serif; }
+:root { --bg: #f9f9f9; --nav-bg: rgba(249, 249, 249, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Quicksand", "Inter", sans-serif; }
 body { background: var(--bg); }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
 .socials { display: inline-flex; gap: .55em; margin-left: .3em; }
