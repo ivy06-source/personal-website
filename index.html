@@ -4,704 +4,199 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>[Your Name] · UI/UX designer</title>
-  <meta name="description" content="[Your Name], UI/UX designer in Boston. Four projects on one street. Knock to come in.">
+  <meta name="description" content="[Your Name], a UI/UX designer in Boston designing the connections communities need.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/site.css">
   <style>
+    :root { --bg: #f5f5f3; --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Big Shoulders Display", "Inter", sans-serif; }
+    body { background: var(--bg); }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
+
+    /* ---------- Loader ---------- */
+    .loader {
+      position: fixed; inset: 0; z-index: 200; display: grid; place-items: center;
+      background: var(--bg); color: var(--blue); font-family: var(--display); font-size: 1.4rem; letter-spacing: .04em;
+      transition: opacity .5s ease, visibility .5s;
+    }
+    .loader.done { opacity: 0; visibility: hidden; }
+    .loader .dots::after { content: ""; animation: dots 1s steps(4) infinite; }
+    @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
     /* ---------- Hero ---------- */
-    .hero {
-      position: relative; overflow: hidden;
-      background-color: var(--cream); background-image: var(--dots); background-size: 14px 14px;
+    .hero { padding: 120px 0 110px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .hero h1 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: 1.14; letter-spacing: -.005em; }
+    .hero h1 .line { display: flex; align-items: center; flex-wrap: wrap; column-gap: .25em; }
+    .hero h1 .soft { color: #9a9ca3; }
+    .pill {
+      display: inline-block; height: .82em; width: 3.4em; border-radius: 10px; overflow: hidden; flex: none;
+      background: repeating-linear-gradient(135deg, #e3e2de 0 10px, #ebeae6 10px 20px);
+      position: relative; transform: translateY(.04em);
     }
-    .hero-text { text-align: center; padding: 70px 24px 0; position: relative; z-index: 2; }
-    .hero h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 700; }
-    .hero .sub { margin: 16px 0 0; color: var(--ink-soft); font-size: clamp(1rem, 1.5vw, 1.2rem); }
-    .skim { display: inline-block; margin-top: 14px; font-weight: 500; font-size: .95rem; color: var(--blue); text-decoration: none; }
-    .skim:hover { text-decoration: underline; }
+    .pill img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+    .pill:hover img { transform: scale(1.06); }
+    .pill .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 500 .8rem var(--mono); color: #8a8d97; letter-spacing: .04em; }
+    .socials { display: inline-flex; gap: .55em; margin-left: .3em; }
+    .socials a { display: grid; place-items: center; width: .5em; height: .5em; color: var(--ink); transition: transform .2s, color .2s; }
+    .socials a:hover { transform: translateY(-3px); color: var(--blue); }
+    .socials svg { width: 100%; height: 100%; }
+    .creds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; }
+    .creds li { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; font-size: .95rem; font-weight: 500; text-transform: uppercase; letter-spacing: .01em; }
+    .creds b { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; color: #fff; font: 600 .62rem var(--mono); background: var(--c); }
 
-    /* Sky: two identical halves so the clouds loop seamlessly (slowest layer). */
-    .sky { position: absolute; inset: 0; overflow: hidden; z-index: 0; pointer-events: none; }
-    .sky-track { position: absolute; top: 0; left: 0; width: 200%; height: 100%; will-change: transform; }
-    .cloud { position: absolute; }
-    .cloud.a { left: 2%; top: 28px; width: 170px; }
-    .cloud.b { left: 24%; top: 120px; width: 100px; }
-    .cloud.c { left: 38%; top: 250px; width: 135px; }
-    .cloud.a2 { left: 52%; top: 28px; width: 170px; }
-    .cloud.b2 { left: 74%; top: 120px; width: 100px; }
-    .cloud.c2 { left: 88%; top: 250px; width: 135px; }
-
-    /* ---------- Street ---------- */
-    /* The street loops: each track holds identical copies side by side and slides left. */
-    .street { position: relative; z-index: 1; margin-top: 36px; padding-top: 24px; overflow: hidden; }
-    .track, .lawn-track { display: flex; width: max-content; will-change: transform; }
-    .row { display: flex; align-items: flex-end; flex: none; width: 1360px; }
-    .lot, .lamp { min-width: 0; position: relative; }
-    .lot svg, .lamp svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .lawn { display: block; flex: none; width: 1360px; height: auto; }
-
-    /* Reduced motion: one still row, scrollable sideways if it doesn't fit. */
-    .street.static { overflow-x: auto; }
-    .street.static .clone, .street.static .motion-toggle { display: none; }
-    .street.paused *, .sky.paused * { animation-play-state: paused !important; }
-
-    .motion-toggle {
-      position: absolute; right: 16px; bottom: 14px; z-index: 7;
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255, 255, 255, .9); color: var(--ink); border: 0; border-radius: 999px;
-      padding: 8px 16px 8px 13px; font: inherit; font-weight: 500; font-size: .875rem; cursor: pointer;
-      box-shadow: var(--shadow); backdrop-filter: blur(8px);
+    /* ---------- Work grid ---------- */
+    .work { padding: 0 0 100px; scroll-margin-top: 80px; }
+    .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 56px; }
+    .grid li.rise { transition: opacity .35s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .grid:has(li:hover) li:not(:hover), .grid:has(a:focus-visible) li:not(:focus-within) { opacity: .4; }
+    .grid a { text-decoration: none; display: block; }
+    .shot {
+      aspect-ratio: 16 / 10.5; border-radius: 6px; overflow: hidden; display: grid; place-items: center;
+      background: var(--c);
     }
-    .motion-toggle:hover { background: #fff; box-shadow: var(--shadow-lift); }
-    .motion-toggle svg { width: 14px; height: 14px; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .shot img.contain { object-fit: contain; padding: 6%; }
+    .shot .word { font-family: var(--display); color: #fff; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 600; letter-spacing: .01em; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+    .grid li:hover .shot img, .grid li:hover .shot .word { transform: scale(1.04); }
+    .grid h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.9rem); letter-spacing: -.005em; margin: 22px 0 4px; }
+    .grid p { margin: 0; color: var(--ink-soft); font-size: 1rem; }
 
-    .house { display: block; border-radius: 6px; }
-    .house:focus-visible { outline-offset: 0; }
-    .house .lift { transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-    .house:hover .lift, .house:focus-visible .lift, .lot.open .lift { transform: translateY(-8px); }
-    .door { transition: transform .45s ease; transform-box: fill-box; transform-origin: left center; }
-    .house:hover .door, .house:focus-visible .door, .lot.open .door, .house.knock .door { transform: scaleX(.18); }
-    .house.knock .lift { animation: knock .4s ease; }
-    @keyframes knock {
-      0%, 100% { transform: translateY(-8px) rotate(0); }
-      25% { transform: translateY(-8px) rotate(-.7deg); }
-      75% { transform: translateY(-8px) rotate(.7deg); }
+    /* ---------- Footer ---------- */
+    .foot { padding: 64px 0 40px; border-top: 1px solid var(--line); }
+    .foot .wrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+    .foot h2 { margin: 0; color: var(--blue); font-size: 1.4rem; font-weight: 600; }
+    .foot p { margin: 4px 0 0; color: var(--ink-soft); font-size: .9rem; }
+    .foot .socials { font-size: 48px; margin: 0; gap: 18px; }
+    .foot .socials a { color: var(--blue); }
+
+    /* ---------- Entrance ---------- */
+    .rise { opacity: 0; transform: translateY(18px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+    .in .rise, .rise.in { opacity: 1; transform: none; }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 64px 0 72px; }
+      .grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+      .creds { flex-direction: column; }
+      .creds li { justify-content: flex-end; }
     }
-
-    .caption { display: none; }
-    .tags { color: var(--c-ink, var(--c)); }
-
-    .card {
-      position: absolute; z-index: 6; width: 280px;
-      background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--c);
-      box-shadow: var(--shadow-lift); padding: 16px 18px 14px;
-      pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% + 8px));
-      transition: opacity .18s, transform .18s;
-    }
-    .card.show { opacity: 1; transform: translate(-50%, -100%); }
-    .card h3 { margin: 0 0 2px; font-size: 1.1rem; letter-spacing: -.01em; }
-    .card p { margin: 0 0 10px; font-size: .98rem; }
-    .card .hint { margin: 10px 0 0; font-size: .82rem; color: var(--ink-soft); }
-
-    /* little motions */
-    .bob { animation: bob 3s ease-in-out infinite; }
-    .bob.d1 { animation-delay: -1s; } .bob.d2 { animation-delay: -2s; }
-    @keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
-    .swim { animation: swim 6s ease-in-out infinite alternate; }
-    @keyframes swim { to { transform: translateX(26px); } }
-    .vane { animation: vane 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    @keyframes vane { 50% { transform: rotate(6deg); } }
-    .flower { transform-box: fill-box; transform-origin: bottom center; animation: sway 4s ease-in-out infinite; }
-    .flower:nth-child(2n) { animation-delay: -2s; }
-    @keyframes sway { 50% { transform: rotate(4deg); } }
-
-    #kid { position: absolute; left: 38%; z-index: 4; pointer-events: none; transition-property: transform; transition-timing-function: ease-in-out; }
-    #kid .face { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
-    #kid.flip .face { transform: scaleX(-1); }
-    #kid .leg { transform-box: fill-box; transform-origin: top center; }
-    #kid.walking .leg.l { animation: step .35s ease-in-out infinite alternate; }
-    #kid.walking .leg.r { animation: step .35s ease-in-out infinite alternate-reverse; }
-    @keyframes step { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
-
-    /* ---------- Sections ---------- */
-    main { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    main section { padding: 88px 0 24px; scroll-margin-top: 80px; }
-    main section > h2 { font-size: 2rem; font-weight: 700; letter-spacing: -.03em; margin: 0 0 8px; }
-    .lead { color: var(--ink-soft); font-size: 1.15rem; margin: 0 0 36px; }
-
-    .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; list-style: none; padding: 0; margin: 0; }
-    .project {
-      position: relative; background: var(--surface); border-radius: var(--radius); overflow: hidden;
-      box-shadow: var(--shadow); transition: transform .25s ease, box-shadow .25s ease;
-    }
-    .project:hover, .project:focus-within { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-    .project .roof {
-      height: 6px; background: var(--c);
-    }
-    .project .body { padding: 24px 26px 26px; }
-    .project p { color: #2e3654; }
-    .project h3 { margin: 0 0 6px; font-size: 1.3rem; letter-spacing: -.02em; }
-    .project p { margin: 0 0 14px; }
-    .project a { text-decoration: none; }
-    .project a::after { content: ""; position: absolute; inset: 0; }   /* whole card is clickable */
-    .project .more { display: inline-block; margin-top: 18px; font-weight: 500; font-size: .95rem; color: var(--c-ink, var(--c)); }
-
-    .hi {
-      background: var(--ink); color: #fff; border-radius: 22px; padding: 56px 48px; text-align: center;
-    }
-    .hi h2 { margin: 0 0 10px; font-size: 2rem; letter-spacing: -.03em; }
-    .hi p { margin: 0 0 26px; font-size: 1.1rem; color: rgba(255, 255, 255, .82); }
-    .hi .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .hi .btn { background: #fff; color: var(--ink); }
-    .hi :focus-visible { outline-color: #fff; }
-
-    /* ---------- Mobile: same looping street, smaller ---------- */
-    @media (max-width: 720px) {
-      .cloud.a, .cloud.a2 { width: 90px; top: 10px; }
-      .cloud.b, .cloud.b2 { width: 60px; top: 200px; }
-      .cloud.c, .cloud.c2 { width: 70px; top: 330px; }
-      .hero-text { padding-top: 44px; }
-      .card { width: min(280px, calc(100vw - 32px)); }
-      .motion-toggle { right: 10px; bottom: 10px; font-size: .85rem; padding: 6px 12px 6px 10px; }
-      .hi { padding: 32px 20px; }
-    }
-    .cap-link { display: none; }
-
-    /* ---------- Storybook look ---------- */
-    .hero { background: linear-gradient(180deg, #fbebdf 0%, #f6dcc8 100%); }
-    .hero .sub { color: #5d5470; }
-
+    @media (prefers-reduced-motion: reduce) { .rise { opacity: 1; transform: none; } .loader { display: none; } }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to project grid</a>
+  <div class="loader" id="loader" aria-hidden="true">[ warming up the pixels<span class="dots"></span> ]</div>
+  <a class="skip-link" href="#work">Skip to the work</a>
 
-  <!-- Shared fills and textures for the street drawings -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs>
-      <clipPath id="clip-karp"><circle cx="178" cy="226" r="47"/></clipPath>
-      <path id="cloud" d="M22 64Q2 64 4 48Q6 32 24 34Q28 12 54 14Q74-2 94 16Q114 10 118 30Q138 32 136 50Q134 64 118 64Z"/>
-      <path id="heart" d="M0 8C0-4-18-6-18 6c0 10 18 20 18 24 0-4 18-14 18-24C18-6 0-4 0 8Z"/>
-      <g id="lamppost">
-        <line x1="0" y1="300" x2="0" y2="462" stroke="#56587a" stroke-width="5"/>
-        <rect x="-10" y="284" width="20" height="24" rx="3" fill="#56587a"/>
-        <circle cx="0" cy="296" r="6" fill="#efc96b"/>
-      </g>
-    </defs>
-  </svg>
-
-  <nav class="site-nav" aria-label="Main">
-    <div class="nav-inner">
-      <a class="logo" href="index.html">your name
-        <svg viewBox="-18 -6 36 36" aria-hidden="true"><use href="#heart" fill="currentColor"/></svg>
-      </a>
-      <ul class="links">
-        <li><a href="#work">work</a></li>
-        <li><a href="about.html">about</a></li>
-        <li><a href="#say-hi">say hi</a></li>
-        <li><a href="resume.pdf" class="btn-resume">résumé</a></li>
+  <nav class="topnav" aria-label="Main">
+    <div class="topnav-inner">
+      <a class="brand" href="index.html"><i aria-hidden="true"></i>[Your Name]</a>
+      <ul class="center">
+        <li><a href="#work" aria-current="page">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#say-hi">Say hi</a></li>
       </ul>
+      <a class="resume" href="resume.pdf">Résumé</a>
     </div>
   </nav>
 
-  <header class="hero paper" id="top">
-    <div class="sky" id="sky" aria-hidden="true">
-      <div class="sky-track" id="skyTrack">
-        <svg class="cloud a" viewBox="0 0 140 70"><use href="#cloud" fill="#fffaf3"/></svg>
-        <svg class="cloud b" viewBox="0 0 140 70"><use href="#cloud" fill="#fdf3ea"/></svg>
-        <svg class="cloud c" viewBox="0 0 140 70"><use href="#cloud" fill="#fff6ee"/></svg>
-        <svg class="cloud a2" viewBox="0 0 140 70"><use href="#cloud" fill="#fffaf3"/></svg>
-        <svg class="cloud b2" viewBox="0 0 140 70"><use href="#cloud" fill="#fdf3ea"/></svg>
-        <svg class="cloud c2" viewBox="0 0 140 70"><use href="#cloud" fill="#fff6ee"/></svg>
-      </div>
-    </div>
+  <header class="hero" id="top">
+    <div class="wrap">
+      <h1>
+        <span class="line rise" style="--d:.05s">
+          [Your Name]
+          <span class="pill" role="img" aria-label="Photo of [Your Name]">
+            <!-- Swap in your photo: <img src="assets/img/me.jpg" alt=""> -->
+            <span class="ph">your photo</span>
+          </span>
+          a curious,
+        </span>
+        <span class="line rise" style="--d:.18s">
+          community-minded designer
+          <span class="socials" aria-label="Elsewhere">
+            <a href="https://www.linkedin.com/in/your-profile" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v18H3V3Zm4.2 7.4H5.1V18h2.1v-7.6ZM6.15 6.9a1.22 1.22 0 1 0 0 2.44 1.22 1.22 0 0 0 0-2.44ZM18.9 13.6c0-2.2-1.2-3.4-3-3.4-1.3 0-2 .7-2.3 1.2v-1H11.5V18h2.1v-4.1c0-1.1.5-1.8 1.4-1.8.9 0 1.3.6 1.3 1.8V18h2.1v-4.4Z"/></svg></a>
+            <a href="https://github.com/your-profile" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
+            <a href="https://www.instagram.com/your-profile" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+            <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+          </span>
+        </span>
+        <span class="line soft rise" style="--d:.31s">designing the connections people need.</span>
+      </h1>
 
-    <div class="hero-text">
-      <h1>I design the connections communities need.</h1>
-      <p class="sub">UI/UX designer · four projects on one street · knock to come in</p>
-      <a class="skim" href="#work">Just skimming? Jump to the project grid ↓</a>
-    </div>
-
-    <div class="street" id="street">
-      <h2 class="visually-hidden">The street</h2>
-      <div class="track" id="track">
-      <div class="row">
-
-        <!-- ===== Karp ===== -->
-        <div class="lot" style="flex:296 1 0; --c:#22397f" data-door="178">
-          <a class="house" href="projects/karp.html" aria-label="Karp case study. Making it easy and rewarding to give back.">
-            <svg viewBox="28 0 296 460" aria-hidden="true" focusable="false">
-              <g class="lift">
-                <g class="vane">
-                  <line x1="176" y1="24" x2="176" y2="76" stroke="#56587a" stroke-width="4"/>
-                  <ellipse cx="172" cy="22" rx="28" ry="9" fill="#8fa9de"/>
-                  <path d="M196 22 220 8V36Z" fill="#8fa9de"/>
-                </g>
-                <g>
-                  <rect x="44" y="150" width="268" height="310" fill="#a9b7e8"/>
-                  <path d="M64 70H298L322 164H32Z" fill="#5a6bb0"/>
-                  <rect x="80" y="296" width="196" height="42" rx="3" fill="#fbf3e4"/>
-                  <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#f7d58b"/>
-                </g>
-                <circle cx="178" cy="226" r="52" fill="#fff" stroke="#5a6bb0" stroke-width="5"/>
-                <image href="assets/img/karp.png" x="131" y="179" width="94" height="94" preserveAspectRatio="xMidYMid slice" clip-path="url(#clip-karp)"/>
-                <text x="178" y="325" text-anchor="middle" font-size="23" font-weight="600" fill="#22336e">Karp</text>
-                <rect x="38" y="160" width="280" height="8" fill="#fbf3e4"/><rect x="44" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="56" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="68" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="80" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="92" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="104" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="116" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="128" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="140" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="152" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="164" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="176" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="188" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="200" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="212" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="224" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="236" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="248" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="260" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="272" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="284" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="296" y="168" width="6" height="4" fill="#fbf3e4"/><rect x="308" y="168" width="6" height="4" fill="#fbf3e4"/>
-                <g class="door">
-                  <path d="M145 460V392a32.5 32.5 0 0 1 65 0v68Z" fill="#5a6bb0"/>
-                  <circle cx="198" cy="430" r="4.5" fill="#efc96b"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div class="caption">
-            <h3>Karp</h3>
-            <p>Making it easy and rewarding to give back.</p>
-            <ul class="tags" aria-label="Tags"><li>Mobile app</li><li>Volunteering</li><li>[your role]</li></ul>
-            <a class="cap-link" href="projects/karp.html">Read the case study →</a>
-          </div>
-        </div>
-
-        <div class="lamp" style="flex:24 1 0" aria-hidden="true"><svg viewBox="-12 0 24 460"><use href="#lamppost"/></svg></div>
-
-        <!-- ===== Fenway Health ===== -->
-        <div class="lot" style="flex:292 1 0; --c:#3a62b0" data-door="531">
-          <a class="house" href="projects/fenway-health.html" aria-label="Fenway Health case study. One vetted database, so every patient gets the same quality of help.">
-            <svg viewBox="324 0 292 460" aria-hidden="true" focusable="false">
-              <g class="lift">
-                <g>
-                  <rect x="340" y="180" width="260" height="280" fill="#d9d6ef"/>
-                  <path d="M326 188Q330 92 470 86Q610 92 614 188Z" fill="#5a6bb0"/>
-                  <rect x="346" y="212" width="42" height="28" fill="#e58a80"/>
-                  <rect x="388" y="212" width="42" height="28" fill="#eda36a"/>
-                  <rect x="430" y="212" width="42" height="28" fill="#efc96b"/>
-                  <rect x="472" y="212" width="42" height="28" fill="#9cc79a"/>
-                  <rect x="514" y="212" width="42" height="28" fill="#93abe0"/>
-                  <rect x="556" y="212" width="40" height="28" fill="#b29ad6"/>
-                  <rect x="357" y="262" width="120" height="104" fill="#fff"/>
-                  <rect x="490" y="262" width="96" height="58" fill="#fbf3e4" stroke="#5a6bb0" stroke-width="4"/>
-                  <rect x="350" y="388" width="152" height="36" fill="#5a6bb0"/>
-                  <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#f7d58b"/>
-                </g>
-                <use href="#heart" transform="translate(470 114)" fill="#e07a6e"/>
-                <rect x="467" y="123" width="6" height="18" fill="#fff"/><rect x="461" y="129" width="18" height="6" fill="#fff"/>
-                <!-- the vetted database: the admin dashboard -->
-                <image href="assets/img/fenway-health.png" x="360" y="265" width="114" height="98" preserveAspectRatio="xMidYMid meet"/>
-                <rect x="357" y="262" width="120" height="104" fill="none" stroke="#5a6bb0" stroke-width="4"/>
-                <!-- two matching welcome desks -->
-                <circle cx="515" cy="282" r="6" fill="#f2b48c"/><rect x="508" y="289" width="14" height="11" rx="2" fill="#93abe0"/>
-                <circle cx="561" cy="282" r="6" fill="#f2b48c"/><rect x="554" y="289" width="14" height="11" rx="2" fill="#93abe0"/>
-                <rect x="497" y="299" width="36" height="14" fill="#c9a07e"/><rect x="543" y="299" width="36" height="14" fill="#c9a07e"/>
-                <text x="426" y="412" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">Fenway Health</text>
-                <rect x="336" y="186" width="268" height="7" fill="#fbf3e4"/><rect x="342" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="354" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="366" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="378" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="390" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="402" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="414" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="426" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="438" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="450" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="462" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="474" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="486" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="498" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="510" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="522" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="534" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="546" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="558" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="570" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="582" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="594" y="193" width="6" height="4" fill="#fbf3e4"/><rect x="351" y="366" width="132" height="7" rx="2" fill="#fbf3e4"/><rect x="485" y="320" width="106" height="7" rx="2" fill="#fbf3e4"/>
-                <g class="door">
-                  <path d="M512 460V378q0-10 10-10h26q10 0 10 10v82Z" fill="#5a6bb0"/>
-                  <circle cx="547" cy="418" r="4" fill="#efc96b"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div class="caption">
-            <h3>Fenway Health</h3>
-            <p>One vetted database, so every patient gets the same quality of help.</p>
-            <ul class="tags" aria-label="Tags"><li>Web database</li><li>Healthcare</li><li>[your role]</li></ul>
-            <a class="cap-link" href="projects/fenway-health.html">Read the case study →</a>
-          </div>
-        </div>
-
-        <div class="lamp" style="flex:24 1 0" aria-hidden="true"><svg viewBox="-12 0 24 460"><use href="#lamppost"/></svg></div>
-
-        <!-- ===== Securing Safe Food ===== -->
-        <div class="lot" style="flex:290 1 0; --c:#2f7a3d" data-door="804">
-          <a class="house" href="projects/securing-safe-food.html" aria-label="Securing Safe Food case study. Allergen-free food, from manufacturers to pantries.">
-            <svg viewBox="610 0 290 460" aria-hidden="true" focusable="false">
-              <g class="lift">
-                <g>
-                  <rect x="625" y="192" width="255" height="268" fill="#cfe0bf"/>
-                  <rect x="812" y="104" width="22" height="38" fill="#b97a62"/>
-                  <path d="M660 152L756 96L852 152Z" fill="#e0937a"/>
-                  <path d="M612 200 628 180H882L898 200Z" fill="#e0937a"/>
-                  <g fill="#86ad7c">
-                    <path d="M632 250h30l-2 36h-26Z"/><path d="M692 250h30l-2 36h-26Z"/><path d="M752 250h30l-2 36h-26Z"/><path d="M812 250h30l-2 36h-26Z"/>
-                  </g>
-                  <g fill="#fff">
-                    <path d="M662 250h30l-2 36h-26Z"/><path d="M722 250h30l-2 36h-26Z"/><path d="M782 250h30l-2 36h-26Z"/><path d="M842 250h32l-4 36h-26Z"/>
-                  </g>
-                  <rect x="650" y="300" width="96" height="66" fill="#fff" stroke="#86ad7c" stroke-width="4"/>
-                  <rect x="632" y="424" width="66" height="36" fill="#c99772"/>
-                  <rect x="704" y="424" width="66" height="36" fill="#c99772"/>
-                  <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#f7d58b"/>
-                </g>
-                <text x="755" y="172" text-anchor="middle" font-size="20" font-weight="600" fill="#2e5a1e">Securing Safe Food</text>
-                <use href="#heart" transform="translate(698 318) scale(.7)" fill="#e07a6e"/>
-                <circle cx="646" cy="418" r="10" fill="#e07a6e"/><circle cx="666" cy="414" r="10" fill="#e07a6e"/><circle cx="686" cy="418" r="10" fill="#e07a6e"/>
-                <circle cx="718" cy="418" r="10" fill="#eda36a"/><circle cx="738" cy="415" r="10" fill="#eda36a"/><ellipse cx="758" cy="414" rx="9" ry="12" fill="#a9cf8f"/>
-                <rect x="644" y="366" width="108" height="7" rx="2" fill="#fbf3e4"/>
-                <g class="door">
-                  <path d="M782 460V372q0-14 14-14h16q14 0 14 14v88Z" fill="#86ad7c"/>
-                  <circle cx="817" cy="414" r="4" fill="#efc96b"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div class="caption">
-            <h3>Securing Safe Food</h3>
-            <p>Allergen-free food, from manufacturers to pantries.</p>
-            <ul class="tags" aria-label="Tags"><li>Admin dashboard</li><li>Non-profit</li><li>[your role]</li></ul>
-            <a class="cap-link" href="projects/securing-safe-food.html">Read the case study →</a>
-          </div>
-        </div>
-
-        <!-- ===== sweetspot ===== -->
-        <div class="lot" style="flex:320 1 0; --c:#7b2f9e" data-door="1138">
-          <a class="house" href="projects/sweetspot.html" aria-label="sweetspot case study. A quiet way for solo studiers to say you can sit here.">
-            <svg viewBox="892 0 320 460" aria-hidden="true" focusable="false">
-              <g class="lift">
-                <g>
-                  <rect x="906" y="146" width="288" height="314" fill="#f2c49e"/>
-                  <!-- the sweetspot tool on the roof -->
-                  <path d="M1156 46Q1176 12 1196 46Z" fill="#86ad7c"/>
-                  <rect x="1168" y="46" width="16" height="56" fill="#fff" stroke="#333" stroke-width="2"/>
-                  <path d="M1158 120Q1176 92 1194 120Z" fill="#e07a6e"/>
-                  <path d="M894 116H1210V150H894Z" fill="#9b86c8"/>
-                  <rect x="934" y="190" width="152" height="120" fill="#f9f9f9"/>
-                  <rect x="1104" y="190" width="84" height="66" fill="#4e7d55"/>
-                  <path d="M1024 410h60l-8 50h-44Z" fill="#e0937a"/>
-                  <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#f7d58b"/>
-                </g>
-                <path d="M1168 58H1184M1168 70H1184M1168 82H1184M1168 94H1184" stroke="#333" stroke-width="2"/>
-                <text x="1018" y="100" text-anchor="middle" font-size="23" font-weight="600" fill="#6b4f9c">sweetspot</text>
-                <!-- the sweetspot product render -->
-                <image href="assets/img/sweetspot.jpg" x="936" y="192" width="148" height="116" preserveAspectRatio="xMidYMid meet"/>
-                <rect x="934" y="190" width="152" height="120" fill="none" stroke="#6b4f9c" stroke-width="4"/>
-                <text x="1146" y="217" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">sit</text>
-                <text x="1138" y="243" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">here</text>
-                <use href="#heart" transform="translate(1172 230) scale(.38)" fill="#fff"/>
-                <rect x="930" y="440" width="80" height="20" fill="#93abe0"/>
-                <rect x="936" y="423" width="70" height="17" fill="#e07a6e"/>
-                <rect x="932" y="405" width="76" height="18" fill="#efc96b"/>
-                <rect x="940" y="389" width="62" height="16" fill="#86ad7c"/>
-                <path d="M1054 410V368M1054 382l-12-14M1054 376l14-8" stroke="#6f9a68" stroke-width="3" fill="none"/>
-                <ellipse cx="1054" cy="360" rx="14" ry="8" fill="#86ad7c"/>
-                <ellipse cx="1036" cy="372" rx="13" ry="8" fill="#86ad7c"/>
-                <ellipse cx="1072" cy="370" rx="14" ry="8" fill="#86ad7c"/>
-                <rect x="900" y="150" width="300" height="7" fill="#fbf3e4"/><rect x="906" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="918" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="930" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="942" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="954" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="966" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="978" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="990" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1002" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1014" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1026" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1038" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1050" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1062" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1074" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1086" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1098" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1110" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1122" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1134" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1146" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1158" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1170" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1182" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="1194" y="157" width="6" height="4" fill="#fbf3e4"/><rect x="928" y="310" width="164" height="8" rx="2" fill="#fbf3e4"/><rect x="1100" y="256" width="92" height="6" rx="2" fill="#fbf3e4"/>
-                <g class="door">
-                  <path d="M1110 460V352q0-12 12-12h32q12 0 12 12v108Z" fill="#8f78c0"/>
-                  <circle cx="1154" cy="404" r="4.5" fill="#efc96b"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div class="caption">
-            <h3>sweetspot</h3>
-            <p>A quiet way for solo studiers to say “you can sit here.”</p>
-            <ul class="tags" aria-label="Tags"><li>Physical product</li><li>Study spaces</li><li>[your role]</li></ul>
-            <a class="cap-link" href="projects/sweetspot.html">Read the case study →</a>
-          </div>
-        </div>
-
-        <div class="lamp" style="flex:24 1 0" aria-hidden="true"><svg viewBox="-12 0 24 460"><use href="#lamppost"/></svg></div>
-
-        <!-- ===== About ===== -->
-        <div class="lot" style="flex:154 1 0; --c:#b8307e" data-door="1280">
-          <a class="house" href="about.html" aria-label="About me. Come inside and look around.">
-            <svg viewBox="1203 0 154 460" aria-hidden="true" focusable="false">
-              <g class="lift">
-                <g>
-                  <path d="M1214 460V296q0-8 8-8h114q8 0 8 8v164Z" fill="#f3c7d0"/>
-                  <path d="M1205 292Q1234 250 1280 212Q1326 250 1355 292Z" fill="#d98ca6"/>
-                  <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#f7d58b"/>
-                </g>
-                <use href="#heart" transform="translate(1279 306) scale(1.05)" fill="#fff"/>
-                <text x="1280" y="386" text-anchor="middle" font-size="21" font-weight="600" fill="#6e1f55">about</text>
-                <rect x="1250" y="398" width="60" height="6" rx="2" fill="#fbf3e4"/>
-                <g class="door">
-                  <path d="M1258 460v-44a22 22 0 0 1 44 0v44Z" fill="#d07e9c"/>
-                  <circle cx="1293" cy="436" r="3.5" fill="#efc96b"/>
-                </g>
-              </g>
-            </svg>
-          </a>
-          <div class="caption">
-            <h3>About me</h3>
-            <p>Come inside and look around.</p>
-            <ul class="tags" aria-label="Tags"><li>Bio</li><li>Skills</li><li>Contact</li></ul>
-            <a class="cap-link" href="about.html">Step inside →</a>
-          </div>
-        </div>
-      </div>
-      </div>
-
-      <!-- ===== Lawn: pond, sidewalk, flowers (moves a little faster) ===== -->
-      <div class="lawn-track" id="lawnTrack">
-      <svg class="lawn" viewBox="0 0 1424 200" aria-hidden="true" focusable="false">
-        <rect width="1424" height="200" fill="#aac79b"/>
-        <rect y="20" width="1424" height="34" fill="#ecdcc4"/>
-        <g transform="translate(-20 -460)">
-          <ellipse cx="182" cy="570" rx="162" ry="56" fill="#bcd5ef" stroke="#93b4e0" stroke-width="4"/>
-          <path d="M80 555q14-6 28 0M220 600q14-6 28 0M240 540q10-5 20 0" stroke="#fff" stroke-width="2.4" fill="none" opacity=".7"/>
-          <ellipse cx="52" cy="584" rx="18" ry="8" fill="#86ad7c"/>
-          <ellipse cx="306" cy="572" rx="18" ry="8" fill="#86ad7c"/><circle cx="306" cy="568" r="4" fill="#f0b9cc"/>
-          <ellipse cx="130" cy="608" rx="16" ry="7" fill="#86ad7c"/>
-          <circle cx="222" cy="562" r="7" fill="#efc96b" stroke="#d4ad55" stroke-width="2"/>
-          <circle cx="138" cy="590" r="7" fill="#efc96b" stroke="#d4ad55" stroke-width="2"/>
-          <g class="swim"><ellipse cx="146" cy="560" rx="14" ry="6" fill="#eda36a"/><path d="M130 560l-10-7v14Z" fill="#eda36a"/></g>
-          <g class="swim" style="animation-delay:-3s"><ellipse cx="252" cy="530" rx="12" ry="5" fill="#eda36a"/><path d="M266 530l9-6v12Z" fill="#eda36a"/></g>
-          <g class="bob"><path d="M78 550h28l-5 9H83Z" fill="#c99772"/><path d="M92 550V526l14 24Z" fill="#f0b9cc"/></g>
-          <g class="bob d1"><path d="M168 588h28l-5 9h-18Z" fill="#c99772"/><path d="M182 588V562l14 26Z" fill="#efc96b"/></g>
-          <g class="bob d2"><path d="M252 556h28l-5 9h-18Z" fill="#c99772"/><path d="M266 556V530l14 26Z" fill="#b8d69a"/></g>
-        </g>
-        <g>
-          <g class="flower"><line x1="440" y1="130" x2="440" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="440" cy="125" r="20" fill="#e89a88"/><circle cx="440" cy="125" r="9" fill="#f0b9cc"/></g>
-          <g class="flower"><line x1="600" y1="130" x2="600" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="600" cy="125" r="20" fill="#a6bbe6"/><circle cx="600" cy="125" r="9" fill="#efc96b"/></g>
-          <g class="flower"><line x1="760" y1="130" x2="760" y2="192" stroke="#6f9a68" stroke-width="4"/><path d="M738 120q0 26 22 26t22-26l-11 8-11-14-11 14Z" fill="#e0839a"/></g>
-          <g class="flower"><line x1="920" y1="130" x2="920" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="920" cy="125" r="20" fill="#f0b9cc"/><circle cx="920" cy="125" r="9" fill="#9d93d8"/></g>
-          <g class="flower"><line x1="1080" y1="130" x2="1080" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1080" cy="125" r="20" fill="#d8c878"/><circle cx="1080" cy="125" r="9" fill="#f0b9cc"/></g>
-          <g class="flower"><line x1="1240" y1="130" x2="1240" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1240" cy="125" r="20" fill="#e89a88"/><circle cx="1240" cy="125" r="5" fill="#e07a6e"/></g>
-          <g class="flower"><line x1="1390" y1="130" x2="1390" y2="192" stroke="#6f9a68" stroke-width="4"/><circle cx="1390" cy="125" r="20" fill="#f0b9cc"/><circle cx="1390" cy="125" r="9" fill="#eda36a"/></g>
-        </g>
-      </svg>
-      </div>
-
-      <!-- The little walker: walks in place while the street drifts by -->
-      <svg id="kid" viewBox="-30 388 60 116" aria-hidden="true" focusable="false">
-        <g class="face">
-          <line class="leg l" x1="-6" y1="466" x2="-10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
-          <line class="leg r" x1="6" y1="466" x2="10" y2="500" stroke="#22336e" stroke-width="5" stroke-linecap="round"/>
-          <path d="M-12 432l-12 22M12 432l12 22" stroke="#f5b994" stroke-width="5" stroke-linecap="round"/>
-          <path d="M-10 428h20l12 42h-44Z" fill="#93b4e0"/>
-          <circle cx="0" cy="412" r="16" fill="#f5b994"/>
-          <path d="M-16 410q0-18 16-18t16 18q-4-8-16-9-10 1-16 9Z" fill="#6b4a38"/>
-        </g>
-      </svg>
-
-      <div class="card" id="card" aria-hidden="true"></div>
-
-      <button class="motion-toggle" id="motionToggle" type="button">
-        <svg viewBox="0 0 14 14" aria-hidden="true"><path class="ico" fill="currentColor" d="M2 1h3.5v12H2zM8.5 1H12v12H8.5z"/></svg>
-        <span class="label">Pause street</span>
-      </button>
+      <ul class="creds rise" style="--d:.45s" aria-label="Highlights">
+        <li>[Currently] at [place] <b style="--c:var(--navy)" aria-hidden="true">01</b></li>
+        <li>[Role] for [organization] <b style="--c:var(--magenta)" aria-hidden="true">02</b></li>
+        <li>[Student] at Northeastern <b style="--c:var(--red)" aria-hidden="true">03</b></li>
+      </ul>
     </div>
   </header>
 
   <main>
-    <section id="work" tabindex="-1">
-      <h2>Work</h2>
-      <p class="lead">Four projects, in brief. Pick one to read the full story.</p>
-      <ul class="projects">
-        <li class="project" style="--c:#22397f">
-          <div class="roof"></div>
-          <div class="body">
-            <h3><a href="projects/karp.html">Karp</a></h3>
-            <p>Karp connects volunteers, organizations, and vendors. It makes giving back easy and rewarding.</p>
-            <ul class="tags" aria-label="Tags"><li>Mobile app</li><li>Volunteering</li><li>[your role]</li></ul>
-            <span class="more" aria-hidden="true">Read the case study →</span>
-          </div>
+    <section class="work wrap" id="work" tabindex="-1" aria-label="Selected work">
+      <ul class="grid">
+        <li class="rise">
+          <a href="projects/karp.html">
+            <div class="shot" style="--c:#22397f"><img class="contain" src="assets/img/karp.png" alt=""></div>
+            <h2>Karp</h2>
+            <p>Making it easy and rewarding to give back, for volunteers, organizations, and vendors.</p>
+          </a>
         </li>
-        <li class="project" style="--c:#3a62b0">
-          <div class="roof"></div>
-          <div class="body">
-            <h3><a href="projects/fenway-health.html">Fenway Health</a></h3>
-            <p>A central, vetted database of social services. Every patient gets the same quality of help, whoever they see.</p>
-            <ul class="tags" aria-label="Tags"><li>Web database</li><li>Healthcare</li><li>[your role]</li></ul>
-            <span class="more" aria-hidden="true">Read the case study →</span>
-          </div>
+        <li class="rise">
+          <a href="projects/fenway-health.html">
+            <div class="shot" style="--c:#3a62b0"><img class="contain" src="assets/img/fenway-health.png" alt=""></div>
+            <h2>Fenway Health</h2>
+            <p>One vetted database, so every patient gets the same quality of help.</p>
+          </a>
         </li>
-        <li class="project" style="--c:#2f7a3d">
-          <div class="roof"></div>
-          <div class="body">
-            <h3><a href="projects/securing-safe-food.html">Securing Safe Food</a></h3>
-            <p>A non-profit that connects pantries with allergen-free food from manufacturers across the U.S.</p>
-            <ul class="tags" aria-label="Tags"><li>Admin dashboard</li><li>Non-profit</li><li>[your role]</li></ul>
-            <span class="more" aria-hidden="true">Read the case study →</span>
-          </div>
+        <li class="rise">
+          <a href="projects/securing-safe-food.html">
+            <div class="shot" style="--c:#2f7a3d"><span class="word" aria-hidden="true">Securing Safe Food</span></div>
+            <h2>Securing Safe Food</h2>
+            <p>Allergen-free food, from manufacturers to pantries.</p>
+          </a>
         </li>
-        <li class="project" style="--c:#7b2f9e">
-          <div class="roof"></div>
-          <div class="body">
-            <h3><a href="projects/sweetspot.html">sweetspot</a></h3>
-            <p>A tabletop signal that lets solo studiers say “you can sit here,” so groups find space in Snell Library.</p>
-            <ul class="tags" aria-label="Tags"><li>Physical product</li><li>Study spaces</li><li>[your role]</li></ul>
-            <span class="more" aria-hidden="true">Read the case study →</span>
-          </div>
+        <li class="rise">
+          <a href="projects/sweetspot.html">
+            <div class="shot" style="--c:#7b2f9e"><img src="assets/img/sweetspot.jpg" alt=""></div>
+            <h2>sweetspot</h2>
+            <p>A quiet way for solo studiers to say “you can sit here.”</p>
+          </a>
         </li>
       </ul>
     </section>
-
-    <section id="say-hi">
-      <div class="hi">
-        <h2>Say hi</h2>
-        <p>The door's always open. I'd love to hear what you're building.</p>
-        <div class="btns">
-          <a class="btn" href="mailto:you@example.com">Email me</a>
-          <a class="btn" href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
-          <a class="btn" href="resume.pdf">Résumé</a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">Made in Boston · © <span id="year"></span> [Your Name]</footer>
+  <footer class="foot" id="say-hi">
+    <div class="wrap">
+      <div>
+        <h2>Thanks for stopping by :)</h2>
+        <p>Say hi at <a href="mailto:you@example.com">you@example.com</a> · Made in Boston · © <span id="year"></span> [Your Name]</p>
+      </div>
+      <span class="socials" aria-label="Elsewhere">
+        <a href="https://www.linkedin.com/in/your-profile" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v18H3V3Zm4.2 7.4H5.1V18h2.1v-7.6ZM6.15 6.9a1.22 1.22 0 1 0 0 2.44 1.22 1.22 0 0 0 0-2.44ZM18.9 13.6c0-2.2-1.2-3.4-3-3.4-1.3 0-2 .7-2.3 1.2v-1H11.5V18h2.1v-4.1c0-1.1.5-1.8 1.4-1.8.9 0 1.3.6 1.3 1.8V18h2.1v-4.4Z"/></svg></a>
+        <a href="https://www.instagram.com/your-profile" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+        <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
+      </span>
+    </div>
+  </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const hero = document.getElementById("top");
-    const street = document.getElementById("street");
-    const track = document.getElementById("track");
-    const lawnTrack = document.getElementById("lawnTrack");
-    const sky = document.getElementById("sky");
-    const skyTrack = document.getElementById("skyTrack");
-    const kid = document.getElementById("kid");
-    const card = document.getElementById("card");
-    const toggle = document.getElementById("motionToggle");
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    // Loader: shown once per visit, then the hero rises in.
+    const loader = document.getElementById("loader");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = sessionStorage.getItem("seenLoader");
+    const reveal = () => { loader.classList.add("done"); document.querySelector(".hero").classList.add("in"); };
+    if (reduce || seen) reveal();
+    else { sessionStorage.setItem("seenLoader", "1"); setTimeout(reveal, 1100); }
 
-    const VIEW_W = 1424;      // drawing units across one row of buildings
-    const LOOP_SECONDS = 50;  // one full trip down the street
-    const LAWN_SPEED = 1.15;  // lawn and flowers: a little faster (closer to us)
-    const SKY_SPEED = 0.3;    // clouds: much slower (far away)
-    const COPIES = 3;         // copies side by side, enough for screens up to two rows wide
-
-    // The card lives in the hero so it can float above the street without being clipped.
-    hero.appendChild(card);
-
-    // Identical copies placed end to end make the loop seamless. Copies are hidden
-    // from screen readers and skipped by Tab, but can still be hovered and tapped.
-    const row = track.querySelector(".row");
-    const lawn = lawnTrack.querySelector(".lawn");
-    for (let i = 1; i < COPIES; i++) {
-      const r = row.cloneNode(true);
-      r.classList.add("clone");
-      r.setAttribute("aria-hidden", "true");
-      r.querySelectorAll("a").forEach((a) => a.setAttribute("tabindex", "-1"));
-      track.appendChild(r);
-      const l = lawn.cloneNode(true);
-      l.classList.add("clone");
-      lawnTrack.appendChild(l);
-    }
-    const lots = [...track.querySelectorAll(".lot")];
-
-    let s = 1, rowW = VIEW_W, offset = 0, glideTo = null, lastTime = null;
-    let userPaused = false, holding = false, activeLot = null, armedLot = null, lastPointer = "mouse";
-
-    const mod = (n, m) => ((n % m) + m) % m;
-    const drifting = () => !reduce.matches && !userPaused && !holding && glideTo === null;
-
-    // ----- sizing -----
-    function layout() {
-      const vw = street.clientWidth;
-      const still = reduce.matches;
-      street.classList.toggle("static", still);
-      s = still ? Math.max(vw / VIEW_W, 0.5)
-                : vw <= 720 ? 0.5 : Math.min(Math.max(vw / VIEW_W, 0.62), 1);
-      rowW = VIEW_W * s;
-      [...track.children, ...lawnTrack.children].forEach((el) => { el.style.width = rowW + "px"; });
-      kid.style.width = 60 * s + "px";
-      kid.style.height = 116 * s + "px";
-      kid.style.marginLeft = -30 * s + "px";
-      kid.style.top = row.offsetTop + row.offsetHeight + 38 * s - 112 * s + "px";   // feet on the sidewalk
-      if (still) { offset = 0; glideTo = null; }
-      render();
-    }
-
-    // ----- drawing a frame -----
-    function render() {
-      track.style.transform = `translateX(${-mod(offset, rowW)}px)`;
-      lawnTrack.style.transform = `translateX(${-mod(offset * LAWN_SPEED, rowW)}px)`;
-      skyTrack.style.transform = `translateX(${-mod(offset * SKY_SPEED, sky.clientWidth)}px)`;
-      if (activeLot) placeCard(activeLot);
-    }
-
-    function tick(now) {
-      const dt = lastTime === null ? 0 : Math.min((now - lastTime) / 1000, 0.1);
-      lastTime = now;
-      if (glideTo !== null) {
-        const diff = glideTo - offset;
-        offset += diff * Math.min(1, dt * 8);
-        if (Math.abs(diff) < 0.5) { offset = glideTo; glideTo = null; }
-      } else if (drifting()) {
-        offset += (rowW / LOOP_SECONDS) * dt;
-      }
-      kid.classList.toggle("walking", drifting());
-      render();
-      requestAnimationFrame(tick);
-    }
-
-    // ----- project card -----
-    function placeCard(lot) {
-      const hr = hero.getBoundingClientRect();
-      const lr = lot.getBoundingClientRect();
-      const half = card.offsetWidth / 2 + 8;
-      const center = lr.left - hr.left + lr.width / 2;
-      card.style.left = Math.min(Math.max(center, half), hero.clientWidth - half) + "px";
-      card.style.top = Math.max(lr.top - hr.top + lr.height * 0.16, card.offsetHeight + 8) + "px";
-    }
-    function showCard(lot) {
-      const content = lot.querySelector(".caption").cloneNode(true);
-      content.querySelector(".cap-link")?.remove();
-      const hint = lastPointer === "touch" ? "Tap again to knock and come in." : "Click to knock and come in.";
-      card.innerHTML = content.innerHTML + `<p class="hint">${hint}</p>`;
-      card.style.setProperty("--c", lot.style.getPropertyValue("--c"));
-      lots.forEach((l) => l.classList.toggle("open", l === lot));
-      activeLot = lot;
-      holding = true;          // pause the street while the card is up
-      placeCard(lot);
-      card.classList.add("show");
-    }
-    function hideCard() {
-      card.classList.remove("show");
-      lots.forEach((l) => l.classList.remove("open"));
-      activeLot = armedLot = null;
-      holding = false;
-    }
-
-    // Keyboard focus: slide the street so the focused building is fully on screen.
-    function glideIntoView(lot) {
-      if (reduce.matches) return;   // the still row scrolls on its own
-      const vw = street.clientWidth;
-      const o = mod(offset, rowW);
-      const x = lot.offsetLeft - o;
-      const w = lot.offsetWidth;
-      if (x >= 8 && x + w <= vw - 8) return;
-      const target = Math.min(Math.max(lot.offsetLeft + w / 2 - vw / 2, 0), Math.max(rowW - vw, 0));
-      glideTo = offset - o + target;
-    }
-
-    // ----- input -----
-    document.addEventListener("pointerdown", (e) => {
-      lastPointer = e.pointerType;
-      if (activeLot && !activeLot.contains(e.target) && !toggle.contains(e.target)) hideCard();
-    });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && activeLot) hideCard(); });
-
-    lots.forEach((lot) => {
-      const house = lot.querySelector(".house");
-      house.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") showCard(lot); });
-      house.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && activeLot === lot) hideCard(); });
-      house.addEventListener("focus", () => {
-        if (!house.matches(":focus-visible")) return;   // keyboard only
-        glideIntoView(lot);
-        showCard(lot);
-      });
-      house.addEventListener("blur", () => { if (activeLot === lot && armedLot !== lot) hideCard(); });
-      house.addEventListener("click", (e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        // Touch: the first tap pauses the street and shows the card; the second tap goes in.
-        if (lastPointer === "touch" && armedLot !== lot) {
-          e.preventDefault();
-          showCard(lot);
-          armedLot = lot;
-          return;
-        }
-        if (reduce.matches) return;
-        e.preventDefault();
-        house.classList.add("knock");
-        setTimeout(() => { location.href = house.href; }, 420);
-      });
-    });
-
-    toggle.addEventListener("click", () => {
-      userPaused = !userPaused;
-      toggle.querySelector(".label").textContent = userPaused ? "Play street" : "Pause street";
-      toggle.querySelector(".ico").setAttribute("d", userPaused ? "M3 1l10 6-10 6z" : "M2 1h3.5v12H2zM8.5 1H12v12H8.5z");
-      street.classList.toggle("paused", userPaused);
-      sky.classList.toggle("paused", userPaused);
-    });
-
-    // Back button: shut the doors again.
-    addEventListener("pageshow", () => {
-      lots.forEach((l) => l.querySelector(".house").classList.remove("knock"));
-      hideCard();
-    });
-    addEventListener("resize", layout);
-    reduce.addEventListener("change", layout);
-    document.addEventListener("visibilitychange", () => { lastTime = null; });
-    document.fonts?.ready.then(layout);
-    layout();
-    requestAnimationFrame(tick);
+    // Project cards rise in as they scroll into view.
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), { threshold: .15 });
+    document.querySelectorAll(".grid .rise").forEach((el, i) => { el.style.setProperty("--d", (i % 2) * .12 + "s"); io.observe(el); });
   </script>
 </body>
 </html>
