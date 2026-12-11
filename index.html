@@ -26,14 +26,13 @@
     .hero h1 { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(2.1rem, 4.4vw, 4.1rem); line-height: 1.18; letter-spacing: -.02em; }
     .hero h1 .line { display: flex; align-items: center; flex-wrap: wrap; column-gap: .25em; }
     .hero h1 .soft { color: #bf7f87; }
-    .pill {
-      display: inline-block; height: .82em; width: 3.4em; border-radius: 10px; overflow: hidden; flex: none;
-      background: repeating-linear-gradient(135deg, #f1e0dc 0 10px, #f6eae7 10px 20px);
-      position: relative; transform: translateY(.04em);
-    }
-    .pill img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-    .pill:hover img { transform: scale(1.06); }
-    .pill .ph { position: absolute; inset: 0; display: grid; place-items: center; font: 500 .8rem var(--mono); color: #94606a; letter-spacing: .04em; }
+    /* Greeting types itself out in different languages */
+    .hello { display: inline-flex; align-items: center; }
+    .greet { display: inline-flex; align-items: center; color: var(--blue); font-weight: 700; }
+    .greet b { font-weight: inherit; white-space: pre; }
+    .caret { display: inline-block; width: .075em; height: .78em; margin-left: .06em; background: currentColor; border-radius: 1px; animation: blink 1s steps(1) infinite; }
+    .greet.typing .caret { animation: none; }
+    @keyframes blink { 50% { opacity: .2; } }
     .creds { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 40px; }
     .creds li { display: flex; flex-direction: row-reverse; align-items: center; gap: 12px; font-size: .95rem; font-weight: 500; text-transform: uppercase; letter-spacing: .01em; }
     .creds b { width: 26px; height: 26px; border-radius: 5px; display: grid; place-items: center; color: #fff; font: 600 .62rem var(--mono); background: var(--c); }
@@ -85,21 +84,17 @@
     <div class="wrap">
       <h1>
         <span class="line rise" style="--d:.05s">
-          Lydia
-          <span class="pill" role="img" aria-label="Photo of Lydia">
-            <!-- Swap in your photo: <img src="assets/img/me.jpg" alt=""> -->
-            <span class="ph">your photo</span>
-          </span>
-          a curious,
-        </span>
-        <span class="line rise" style="--d:.18s">
-          community-minded designer
+          <span class="hello"><span class="visually-hidden">Hi, </span><span class="greet" aria-hidden="true"><b>Hi</b><i class="caret"></i></span></span>
+          I’m Lydia!
           <span class="socials" aria-label="Elsewhere">
             <a href="https://www.linkedin.com/in/your-profile" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3h18v18H3V3Zm4.2 7.4H5.1V18h2.1v-7.6ZM6.15 6.9a1.22 1.22 0 1 0 0 2.44 1.22 1.22 0 0 0 0-2.44ZM18.9 13.6c0-2.2-1.2-3.4-3-3.4-1.3 0-2 .7-2.3 1.2v-1H11.5V18h2.1v-4.1c0-1.1.5-1.8 1.4-1.8.9 0 1.3.6 1.3 1.8V18h2.1v-4.4Z"/></svg></a>
             <a href="https://github.com/your-profile" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
             <a href="https://www.instagram.com/your-profile" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
             <a href="mailto:you@example.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></a>
           </span>
+        </span>
+        <span class="line rise" style="--d:.18s">
+          a curious, community-minded designer
         </span>
         <span class="line soft rise" style="--d:.31s">designing the connections people need.</span>
       </h1>
@@ -268,6 +263,27 @@
         ctx.fillStyle = "#fffbe8"; ctx.beginPath(); ctx.arc(f.x, f.y, 3.2, 0, 7); ctx.fill();
       }
     }
+
+    // Greeting: types "Hi", deletes it, and cycles through hellos from around the world.
+    (() => {
+      const greet = document.querySelector(".greet"), word = greet.querySelector("b");
+      const hellos = ["Hi", "Bonjour", "Hola", "Jambo", "Ciao", "Olá", "Hallo"];
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { greet.querySelector(".caret").style.animation = "none"; return; }
+      let i = 0;
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      (async function loop() {
+        await wait(2600);
+        for (;;) {
+          greet.classList.add("typing");
+          for (let n = word.textContent.length; n > 0; n--) { word.textContent = word.textContent.slice(0, -1); await wait(55); }
+          await wait(250);
+          i = (i + 1) % hellos.length;
+          for (const ch of hellos[i]) { word.textContent += ch; await wait(110); }
+          greet.classList.remove("typing");
+          await wait(1700);
+        }
+      })();
+    })();
 
     // Project cards rise in as they scroll into view.
     const io = new IntersectionObserver(es => es.forEach(e => {
