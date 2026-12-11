@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=7">
+  <link rel="stylesheet" href="assets/site.css?v=8">
   <style>
     .play { max-width: 960px; margin: 0 auto; padding: 0 24px; }
     .kicker { font: 500 1rem var(--mono); text-transform: uppercase; letter-spacing: .06em; margin: 0; }
     .intro { padding-block: 140px 120px; }
-    .intro p { margin: 10px 0 20px; color: #2e3654; }
+    .intro p { margin: 10px 0 20px; color: #4e1f27; }
     .chip {
       display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; text-decoration: none;
       box-shadow: inset 0 0 0 1px #cfcdc7; font-size: .95rem; font-weight: 500; color: var(--ink); transition: background .2s, box-shadow .2s;
@@ -24,9 +24,9 @@
 
     .quest { padding-bottom: 120px; }
     .quest h2 { margin: 0 0 8px; font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 1.75rem); font-weight: 600; letter-spacing: -.015em; }
-    .quest p { margin: 0 0 8px; color: #2e3654; max-width: 62ch; }
+    .quest p { margin: 0 0 8px; color: #4e1f27; max-width: 62ch; }
     .quest a.inline { color: var(--blue); }
-    .notes { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; color: #2e3654; font-size: .95rem; }
+    .notes { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 6px; color: #4e1f27; font-size: .95rem; }
     .ref { display: inline-flex; gap: 6px; align-items: center; font: 500 .85rem var(--mono); color: var(--ink); text-decoration: none; background: #e9e8e4; padding: 3px 8px; border-radius: 4px; }
     .ref:hover { background: #dedcd6; }
 
@@ -37,8 +37,8 @@
     .c-even { grid-template-columns: 1fr 1fr; }
     .m {
       border-radius: 14px; overflow: hidden; display: grid; place-items: center; position: relative;
-      background: repeating-linear-gradient(135deg, #e3e2de 0 14px, #ebeae6 14px 28px);
-      color: #8a8d97; font: 500 .8rem var(--mono); letter-spacing: .04em; text-align: center; padding: 8px;
+      background: repeating-linear-gradient(135deg, #f1e0dc 0 14px, #f6eae7 14px 28px);
+      color: #94606a; font: 500 .8rem var(--mono); letter-spacing: .04em; text-align: center; padding: 8px;
     }
     .m img, .m video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
     .m:hover img, .m:hover video { transform: scale(1.03); }
@@ -179,5 +179,6 @@
       vid.addEventListener("pause", () => btn.hidden = false);
     });
   </script>
+  <script src="assets/fairy-dust.js" defer></script>
 </body>
 </html>

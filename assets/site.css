@@ -1,24 +1,24 @@
 /* Shared styles for every page. Clean, flat, and calm. Text colors meet WCAG AA. */
 :root {
-  --bg: #f9f9f9;
+  --bg: #fbf5f3;
   --surface: #ffffff;
-  --cream: #f9f9f9;
-  --ink: #1b2340;          /* primary text: 15:1 on bg */
-  --ink-soft: #545c78;     /* secondary text: 6.4:1 on bg */
-  --line: #e4e2dc;
-  --nav-bg: rgba(249, 249, 249, .82);
-  --navy: #22397f;
-  --blue: #3a62b0;
+  --cream: #fbf5f3;
+  --ink: #3b0f17;          /* primary text: deep wine */
+  --ink-soft: #7d4650;     /* secondary text */
+  --line: #eedad5;
+  --nav-bg: rgba(251, 245, 243, .88);
+  --navy: #8f1d2c;
+  --blue: #c4162f;  /* accent: crimson */
   --green: #2f7a3d;
   --purple: #6b3fa0;
   --pink: #f2a6c9;
   --magenta: #b8307e;
   --orange: #e2643c;
   --yellow: #f2cf45;
-  --red: #e2463c;
+  --red: #d92b3a;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(27, 35, 64, .06), 0 8px 24px rgba(27, 35, 64, .06);
-  --shadow-lift: 0 2px 4px rgba(27, 35, 64, .06), 0 16px 40px rgba(27, 35, 64, .10);
+  --shadow: 0 1px 2px rgba(59, 15, 23, .06), 0 8px 24px rgba(59, 15, 23, .06);
+  --shadow-lift: 0 2px 4px rgba(59, 15, 23, .06), 0 16px 40px rgba(59, 15, 23, .10);
   --dots: none;
 }
 * { box-sizing: border-box; }
@@ -70,7 +70,7 @@ img, svg { max-width: 100%; }
 .cs-main h2 { font-size: 1.6rem; letter-spacing: -.02em; margin: 0 0 16px; }
 .cs-main h3 { font-size: 1.1rem; margin: 32px 0 8px; }
 .cs-main h3.cs-sub { font-size: 1.6rem; letter-spacing: -.02em; margin: 48px 0 16px; }
-.cs-main p, .cs-main li { font-size: 1.05rem; color: #2e3654; max-width: 64ch; }
+.cs-main p, .cs-main li { font-size: 1.05rem; color: #4e1f27; max-width: 64ch; }
 .cs-title { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -.03em; line-height: 1.05; margin: 40px 0 12px; }
 .cs-lede { font-size: 1.2rem !important; }
 
@@ -129,7 +129,7 @@ img, svg { max-width: 100%; }
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); }
 .brand i { width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, var(--ink) 0 22%, var(--orange) 24% 58%, var(--red) 60%); }
 .center { display: flex; gap: 56px; list-style: none; margin: 0; padding: 0; }
-.center a { color: #8a8d97; position: relative; padding: 4px 0; transition: color .2s; }
+.center a { color: #94606a; position: relative; padding: 4px 0; transition: color .2s; }
 .center a:hover, .center a[aria-current] { color: var(--ink); }
 .center a::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--green); transition: width .25s ease; }
 .center a:hover::after { width: 100%; }
@@ -144,7 +144,7 @@ img, svg { max-width: 100%; }
 }
 
 /* ---------- Shared: new-design building blocks ---------- */
-:root { --bg: #f9f9f9; --nav-bg: rgba(249, 249, 249, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Quicksand", "Inter", sans-serif; }
+:root { --bg: #fbf5f3; --nav-bg: rgba(251, 245, 243, .88); --mono: "IBM Plex Mono", ui-monospace, monospace; --display: "Quicksand", "Inter", sans-serif; }
 body { background: var(--bg); }
 .wrap { max-width: 1320px; margin: 0 auto; padding: 0 56px; }
 .socials { display: inline-flex; gap: .55em; margin-left: .3em; }

@@ -8,18 +8,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/site.css?v=7">
+  <link rel="stylesheet" href="assets/site.css?v=8">
   <style>
     /* ---------- Intro ---------- */
     .intro { padding: 96px 0 96px; }
     .intro .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 380px); gap: 72px; align-items: end; }
     .intro h1 { margin: 0; font-family: var(--display); font-weight: 600; letter-spacing: -.02em; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.1; }
-    .intro h1 .soft { color: #9a9ca3; }
-    .intro .lede { margin: 28px 0 0; max-width: 56ch; font-size: 1.15rem; color: #2e3654; }
+    .intro h1 .soft { color: #bf7f87; }
+    .intro .lede { margin: 28px 0 0; max-width: 56ch; font-size: 1.15rem; color: #4e1f27; }
     .portrait {
       aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; display: grid; place-items: center;
-      background: repeating-linear-gradient(135deg, #e3e2de 0 14px, #ebeae6 14px 28px);
-      font: 500 .85rem var(--mono); color: #8a8d97; letter-spacing: .04em;
+      background: repeating-linear-gradient(135deg, #f1e0dc 0 14px, #f6eae7 14px 28px);
+      font: 500 .85rem var(--mono); color: #94606a; letter-spacing: .04em;
     }
     .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
@@ -29,9 +29,9 @@
     .row { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 40px; padding: 48px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
     .row:last-child { border-bottom: 0; }
     .row h2 { margin: 0; font: 500 .85rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); padding-top: 6px; }
-    .row p { margin: 0 0 12px; font-size: 1.1rem; color: #2e3654; max-width: 62ch; }
+    .row p { margin: 0 0 12px; font-size: 1.1rem; color: #4e1f27; max-width: 62ch; }
     .moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 20px 0 0; padding: 0; }
-    .moments li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #e3e2de; }
+    .moments li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #f1e0dc; }
     .moments img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
     .moments li:hover img { transform: scale(1.04); }
     .moments .cap {
@@ -53,7 +53,7 @@
     .logo-tile img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
     .logo-tile.light { box-shadow: inset 0 0 0 1px var(--line); }
     .entry h3 { margin: 4px 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
-    .entry p { margin: 0; color: #2e3654; font-size: 1.02rem; }
+    .entry p { margin: 0; color: #4e1f27; font-size: 1.02rem; }
     .entry .when { margin-top: 4px; font: 500 .85rem var(--mono); color: var(--ink-soft); letter-spacing: .02em; }
     .tools-row { margin-top: 80px; }
     .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
@@ -64,7 +64,7 @@
     }
     .tool:hover { transform: translateY(-4px); }
     .tool svg { width: 34px; height: 52px; }
-    .tool.empty { background: transparent; box-shadow: inset 0 0 0 1.5px #c9c7c0; color: #9a9ca3; font: 500 .72rem var(--mono); border-radius: 8px; }
+    .tool.empty { background: transparent; box-shadow: inset 0 0 0 1.5px #e2c6c1; color: #bf7f87; font: 500 .72rem var(--mono); border-radius: 8px; }
     .tool::after {
       content: attr(data-name); position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%);
       font: 500 .72rem var(--mono); color: var(--ink-soft); white-space: nowrap; opacity: 0; transition: opacity .2s;
@@ -233,5 +233,6 @@
     }), { threshold: .15 });
     document.querySelectorAll(".rows .rise, .cv .rise").forEach(el => io.observe(el));
   </script>
+  <script src="assets/fairy-dust.js" defer></script>
 </body>
 </html>
