@@ -23,14 +23,6 @@
     }
     .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* ---------- Now ---------- */
-    .now { border-block: 1px solid var(--line); padding: 28px 0; scroll-margin-top: 80px; }
-    .now .wrap { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
-    .now .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(47, 122, 61, .5); animation: pulse 2s infinite; flex: none; align-self: center; }
-    @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(47, 122, 61, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 122, 61, 0); } }
-    .label { font: 500 .8rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
-    .now strong { font-weight: 600; }
-    .now p { margin: 0; color: #2e3654; }
 
     /* ---------- Rows ---------- */
     .rows { padding-block: 40px 96px; }
@@ -38,8 +30,6 @@
     .row:last-child { border-bottom: 0; }
     .row h2 { margin: 0; font: 500 .85rem var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); padding-top: 6px; }
     .row p { margin: 0 0 12px; font-size: 1.1rem; color: #2e3654; max-width: 62ch; }
-    .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
-    .chips li { padding: 8px 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: .98rem; }
     .moments { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 20px 0 0; padding: 0; }
     .moments li { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 4px; background: #e3e2de; }
     .moments img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -65,7 +55,6 @@
     .entry h3 { margin: 4px 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
     .entry p { margin: 0; color: #2e3654; font-size: 1.02rem; }
     .entry .when { margin-top: 4px; font: 500 .85rem var(--mono); color: var(--ink-soft); letter-spacing: .02em; }
-    .entry .badge { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .06em; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green); vertical-align: 2px; }
     .tools-row { margin-top: 80px; }
     .tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 20px; }
     .tool {
@@ -92,7 +81,6 @@
       .moments { grid-template-columns: minmax(0, 1fr); gap: 16px; }
       .moments .cap { font-size: .92rem; padding: 10px 14px; }
     }
-    @media (prefers-reduced-motion: reduce) { .now .dot { animation: none; } }
   </style>
 </head>
 <body>
@@ -126,14 +114,6 @@
     </div>
   </header>
 
-  <section class="now" id="now" aria-label="What I'm doing now">
-    <div class="wrap">
-      <span class="dot" aria-hidden="true"></span>
-      <span class="label">Now</span>
-      <p><strong>UI/UX Designer at Sports Excitement.</strong> [What you're working on, who it's for, and one thing you've learned so far.]</p>
-    </div>
-  </section>
-
   <section class="cv wrap" aria-label="Experience, education, and tools">
     <div class="cv-cols">
       <div class="rise">
@@ -142,7 +122,7 @@
           <li class="entry">
             <span class="logo-tile light" style="--c:#fff"><img src="assets/img/logo-sports-excitement.png" alt="Sports Excitement logo"></span>
             <div>
-              <h3>Sports Excitement <span class="badge">Now</span></h3>
+              <h3>Sports Excitement</h3>
               <p>UI/UX Designer</p>
               <p class="when">[Month Year] – Present</p>
             </div>
@@ -204,19 +184,6 @@
   </section>
 
   <main class="rows wrap" id="content" tabindex="-1">
-    <section class="row rise" id="skills" aria-labelledby="skills-h">
-      <h2 id="skills-h">Skills</h2>
-      <div>
-        <ul class="chips">
-          <li>User research &amp; interviews</li>
-          <li>Wireframing</li>
-          <li>Information architecture</li>
-          <li>Prototyping</li>
-          <li>Usability testing</li>
-        </ul>
-      </div>
-    </section>
-
     <section class="row rise" id="interests" aria-labelledby="loves-h">
       <h2 id="loves-h">What I love</h2>
       <div>
